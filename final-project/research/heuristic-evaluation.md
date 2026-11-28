@@ -6,9 +6,9 @@
 - **Halaman yang diriset:** Halaman Utama (Beranda, Layanan Publik, Informasi Berita Daerah, dan Transparansi Anggaran)
 - **Tanggal Riset:** 28 November 2026
 - **Anggota Kelompok:**
-  - Najwa Murassa Haq — Ketua Kelompok, Concept & Design System (Color Palette & Layout), serta Front-End Developer (Bagian Beranda & Transparansi TPAD)
-  - Achmad Affandi — UI/UX Researcher & Front-End Developer (Bagian Laman Berita / Informasi Publik)
-  - Siti Ayunda Fatimatun Najah — UI/UX Researcher & Front-End Developer (Bagian Layanan Publik & Footer)
+  - Najwa Murassa Haq (3126521043) — Ketua Kelompok, Concept & Design System (Color Palette & Layout), serta Front-End Developer (Bagian Beranda & Transparansi TPAD)
+  - Achmad Affandi (3126521055) — UI/UX Researcher & Front-End Developer (Bagian Laman Berita / Informasi Publik)
+  - Siti Ayunda Fatimatun Najah (3126521041) — UI/UX Researcher & Front-End Developer (Bagian Layanan Publik & Footer)
 
 ---
 
