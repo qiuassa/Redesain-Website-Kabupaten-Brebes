@@ -1,74 +1,85 @@
-/* ================= SLIDER SHOWCASE WISATA ================= */
-const wisataData = [
+/* ================= 1. SLIDER GALERI WISATA KABUPATEN BREBES ================= */
+const wisataSlides = [
     {
-        src: "./assets/kebun-teh-kaligua-asli.jpg",
-        alt: "Hamparan perkebunan teh Kaligua di Brebes",
-        kategori: "WISATA ALAM & AGROWISATA",
-        subLabel: "Pesona Alam Brebes",
-        judul: "KEBUN TEH KALIGUA – BREBES"
+        category: "WISATA DANAU BUATAN",
+        tag: "Pesona Alam Brebes",
+        title: "WADUK MALAHAYU – BANJARHARJO",
+        image: "./assets/waduk malahayu.jpg"
     },
     {
-        src: "./assets/curug-putri-brebes.jpg",
-        alt: "Curug Putri, air terjun di kawasan Brebes",
-        kategori: "WISATA AIR TERJUN",
-        subLabel: "Pesona Alam Brebes",
-        judul: "CURUG PUTRI – BREBES"
+        category: "WISATA ALAM & AGROWISATA",
+        tag: "Pesona Alam Brebes",
+        title: "KEBUN TEH KALIGUA – BREBES",
+        image: "./assets/kebun-teh-kaligua-asli.jpg"
     },
     {
-        src: "./assets/tugu-bawang-brebes.jpg",
-        alt: "Tugu Bawang Brebes",
-        kategori: "LANDMARK & IKON DAERAH",
-        subLabel: "Ikon Kota Brebes",
-        judul: "TUGU BAWANG – BREBES"
+        category: "WISATA AIR TERJUN",
+        tag: "Pesona Alam Brebes",
+        title: "CURUG PUTRI – SIRAMPOG",
+        image: "./assets/curug-putri-brebes.jpg"
     },
     {
-        src: "./assets/gedung-kpt-brebes.jpg",
-        alt: "Gedung Kantor Pemerintahan Terpadu Kabupaten Brebes",
-        kategori: "PUSAT PEMERINTAHAN",
-        subLabel: "Infrastruktur Daerah",
-        judul: "GEDUNG KPT – BREBES"
+        category: "WISATA KETINGGIAN",
+        tag: "Panorama Perbukitan",
+        title: "KALIBAYA / GUNUNG LIO – BREBES",
+        image: "./assets/gunung lio brebes.jpg"
+    },
+    {
+        category: "EKOWISATA PESISIR",
+        tag: "Pesona Bahari Brebes",
+        title: "HUTAN MANGROVE PANDANSARI – BREBES",
+        image: "./assets/hutan mangrove.jpg"
+    },
+    {
+        category: "WISATA SUSUR SUNGAI",
+        tag: "Petualangan Alam",
+        title: "RANTO CANYON – SALEM BREBES",
+        image: "./assets/ranto canyon salem brebes.jpg"
     }
 ];
 
-let currentIndex = 0;
-
+let currentWisataIndex = 0;
 const showcaseImg = document.querySelector(".showcase-img");
-const badgeKategori = document.querySelector(".badge-top-left");
-const badgeSubLabel = document.querySelector(".badge-top-right");
-const badgeJudul = document.querySelector(".badge-bottom-center");
-const btnPrev = document.querySelector(".slider-btn.prev");
-const btnNext = document.querySelector(".slider-btn.next");
+const showcaseTitle = document.querySelector(".badge-bottom-center");
+const showcaseCategory = document.querySelector(".badge-top-left");
+const showcaseTag = document.querySelector(".badge-top-right");
+const prevWisataBtn = document.querySelector(".slider-btn.prev");
+const nextWisataBtn = document.querySelector(".slider-btn.next");
 
-function updateShowcase(index) {
-    if (!showcaseImg) return;
-    const item = wisataData[index];
-    showcaseImg.style.opacity = "0.4";
+function updateWisataSlide(index, instant = false) {
+    if (!wisataSlides.length || !showcaseImg) return;
+    currentWisataIndex = (index + wisataSlides.length) % wisataSlides.length;
+    const slide = wisataSlides[currentWisataIndex];
 
-    setTimeout(() => {
-        showcaseImg.src = item.src;
-        showcaseImg.alt = item.alt;
-        if (badgeKategori) badgeKategori.textContent = item.kategori;
-        if (badgeSubLabel) badgeSubLabel.textContent = item.subLabel;
-        if (badgeJudul) badgeJudul.textContent = item.judul;
+    const applySlide = () => {
+        showcaseImg.src = slide.image;
+        showcaseImg.alt = slide.title;
+        if (showcaseTitle) showcaseTitle.textContent = slide.title;
+        if (showcaseCategory) showcaseCategory.textContent = slide.category;
+        if (showcaseTag) showcaseTag.textContent = slide.tag;
         showcaseImg.style.opacity = "1";
-    }, 150);
+    };
+
+    if (instant) {
+        applySlide();
+    } else {
+        showcaseImg.style.opacity = "0.4";
+        setTimeout(applySlide, 120);
+    }
 }
 
-if (btnPrev && btnNext) {
-    btnPrev.addEventListener("click", () => {
-        currentIndex = (currentIndex - 1 + wisataData.length) % wisataData.length;
-        updateShowcase(currentIndex);
-    });
-
-    btnNext.addEventListener("click", () => {
-        currentIndex = (currentIndex + 1) % wisataData.length;
-        updateShowcase(currentIndex);
-    });
+if (prevWisataBtn) {
+    prevWisataBtn.addEventListener("click", () => updateWisataSlide(currentWisataIndex - 1));
+}
+if (nextWisataBtn) {
+    nextWisataBtn.addEventListener("click", () => updateWisataSlide(currentWisataIndex + 1));
 }
 
-/* ================= DATA & FITUR INFORMASI PUBLIK (BERITA) ================= */
+// Tampilkan slide pertama (Waduk Malahayu) saat halaman pertama kali dibuka
+updateWisataSlide(0, true);
+
+/* ================= 2. DATA & FITUR INFORMASI PUBLIK (BERITA) ================= */
 const daftarBerita = [
-    // Halaman 1 (Format PNG sesuai folder assets/laman berita)
     {
         judul: "Panen Raya Jagung di Wlahar, Petani Didorong Tingkatkan Produktivitas dan Pendapatan",
         tanggal: "29 Oktober 2026",
@@ -105,7 +116,6 @@ const daftarBerita = [
         gambar: "./assets/laman%20berita/pemkabbrebes.png",
         ringkasan: "Pemerintah Kabupaten Brebes menggelar rapat koordinasi pengarusutamaan gender guna memastikan seluruh program pembangunan daerah bersifat inklusif dan berkeadilan bagi seluruh lapisan warga."
     },
-    // Halaman 2 (Data tambahan agar tombol pagination 2 & 3 berfungsi)
     {
         judul: "Percepatan Infrastruktur Jalan Penghubung Wilayah Selatan Kabupaten Brebes",
         tanggal: "20 Oktober 2026",
@@ -229,3 +239,404 @@ if (beritaGrid && newsModal) {
 }
 
 renderBerita();
+
+/* ================= 3. NAVIGASI AKTIF (KLIK & SCROLL SPY) ================= */
+const navItems = document.querySelectorAll(".nav-menu .nav-item");
+let isClickScrolling = false;
+let clickScrollTimer = null;
+
+function setActiveNav(targetLink) {
+    navItems.forEach((item) => item.classList.remove("active"));
+    if (targetLink) targetLink.classList.add("active");
+}
+
+navItems.forEach((link) => {
+    link.addEventListener("click", () => {
+        setActiveNav(link);
+        isClickScrolling = true;
+        clearTimeout(clickScrollTimer);
+        clickScrollTimer = setTimeout(() => {
+            isClickScrolling = false;
+        }, 800);
+    });
+});
+
+const observedSections = Array.from(navItems)
+    .map((link) => {
+        const targetId = link.getAttribute("href");
+        const section = targetId && targetId.startsWith("#") ? document.querySelector(targetId) : null;
+        return section ? { link, section } : null;
+    })
+    .filter(Boolean);
+
+window.addEventListener("scroll", () => {
+    if (isClickScrolling) return;
+    const scrollPos = window.scrollY + 150;
+    for (let i = observedSections.length - 1; i >= 0; i--) {
+        const { link, section } = observedSections[i];
+        if (scrollPos >= section.offsetTop) {
+            setActiveNav(link);
+            break;
+        }
+    }
+}, { passive: true });
+
+/* ================= 4. TRANSPARANSI TPAD (2 HALAMAN: 5 + 5 FILE ASLI) ================= */
+const daftarDokumenTPAD = [
+    {
+        nama: "RPJMD KAB. BREBES TAHUN 2025–2029",
+        ukuran: "PDF (6.85 MB)",
+        tahun: "2025",
+        tglUpload: "16/10/2026",
+        keterangan: "Rencana Pembangunan Jangka Menengah Daerah Kabupaten Brebes Tahun 2025–2029.",
+        fileUrl: "./dokumen/RPJMDKABBREBES25_29.pdf"
+    },
+    {
+        nama: "Daftar Rencana Umum Pengadaan Barang Jasa 2025",
+        ukuran: "PDF (220 KB)",
+        tahun: "2025",
+        tglUpload: "16/10/2026",
+        keterangan: "IPKD 2025 — Rencana paket pengadaan barang dan jasa Pemerintah Kabupaten Brebes.",
+        fileUrl: "./dokumen/Daftar_Rencana_Umum_Pengadaan_BarangJasa2025.pdf"
+    },
+    {
+        nama: "DAFTAR TINDAK LANJUT DUKUNGAN PEMDA ATAS KEBIJAKAN PRIORITAS NASIONAL",
+        ukuran: "PDF (674 KB)",
+        tahun: "2025",
+        tglUpload: "16/10/2026",
+        keterangan: "Daftar tindak lanjut dukungan pemerintah daerah atas kebijakan prioritas nasional.",
+        fileUrl: "./dokumen/DAFTAR_TINDAK_LANJUT_DUKUNGAN_PEMDA_ATAS_KEBIJAKAN_PRIORITAS_NASIONAL.pdf"
+    },
+    {
+        nama: "RKPD KABUPATEN BREBES TAHUN 2025",
+        ukuran: "PDF (39.8 MB)",
+        tahun: "2025",
+        tglUpload: "16/10/2026",
+        keterangan: "Dokumen Rencana Kerja Pemerintah Daerah Kabupaten Brebes Tahun 2025.",
+        fileUrl: "./dokumen/RKPD2025.pdf"
+    },
+    {
+        nama: "Laporan Evaluasi KUA PPAS Kab. Brebes 2025",
+        ukuran: "PDF (7.07 KB)",
+        tahun: "2025",
+        tglUpload: "24/09/2026",
+        keterangan: "Laporan evaluasi Kebijakan Umum Anggaran & Prioritas Plafon Anggaran Sementara 2025.",
+        fileUrl: "./dokumen/Laporan_Evaluasi_KUA_PPAS_kab_Brebes2025.pdf"
+    },
+    {
+        nama: "Laporan Evaluasi KUA PPAS Kab. Brebes 2026",
+        ukuran: "PDF (12.4 KB)",
+        tahun: "2026",
+        tglUpload: "24/09/2026",
+        keterangan: "Laporan evaluasi Kebijakan Umum Anggaran & Prioritas Plafon Anggaran Sementara 2026.",
+        fileUrl: "./dokumen/Laporan_Evaluasi_KUA_PPAS_kab_Brebes2026.pdf"
+    },
+    {
+        nama: "KUA 2025",
+        ukuran: "PDF (1.14 MB)",
+        tahun: "2025",
+        tglUpload: "24/09/2026",
+        keterangan: "2025 Penetapan — Kebijakan Umum Anggaran Kabupaten Brebes Tahun Anggaran 2025.",
+        fileUrl: "./dokumen/KUA_TA_2025.pdf"
+    },
+    {
+        nama: "PPAS 2025",
+        ukuran: "PDF (8.24 MB)",
+        tahun: "2025",
+        tglUpload: "24/09/2026",
+        keterangan: "2025 Penetapan — Prioritas dan Plafon Anggaran Sementara Tahun Anggaran 2025.",
+        fileUrl: "./dokumen/PPAS_TA_2025.pdf"
+    },
+    {
+        nama: "Laporan Belanja-Belanja Wajib yang Didanai dari Penerimaan Pajak Daerah TA 2025",
+        ukuran: "PDF (3.29 MB)",
+        tahun: "2025",
+        tglUpload: "24/09/2026",
+        keterangan: "Laporan alokasi belanja wajib bersumber dari penerimaan pajak daerah tahun anggaran 2025.",
+        fileUrl: "./dokumen/Laporan_belanja_belanja_wajib_yang_didanai_dari_penerimaan_pajak_daerah_Ta_2025.pdf"
+    },
+    {
+        nama: "SE Penyusunan RKA SKPD 2027",
+        ukuran: "PDF (3.76 MB)",
+        tahun: "2027",
+        tglUpload: "17/09/2026",
+        keterangan: "Surat Edaran pedoman penyusunan Rencana Kerja dan Anggaran (RKA) SKPD Tahun 2027.",
+        fileUrl: "./dokumen/SE_Penyusunan_RKA_SKPD_2027.pdf"
+    }
+];
+
+let tpadCurrentPage = 1;
+const tpadPerPage = 5;
+let tpadKeyword = "";
+
+const tpadTableBody = document.getElementById("tpad-table-body");
+const tpadSearchInput = document.getElementById("tpad-search-input");
+const tpadEntriesInfo = document.getElementById("tpad-entries-info");
+const tpadPageButtons = document.querySelectorAll(".page-btn[data-tpad-page]");
+const tpadPrevBtn = document.getElementById("tpad-prev-btn");
+const tpadNextBtn = document.getElementById("tpad-next-btn");
+
+function renderTabelTPAD() {
+    if (!tpadTableBody) return;
+
+    const filteredDocs = daftarDokumenTPAD.filter((doc) => {
+        const q = tpadKeyword.toLowerCase();
+        return (
+            doc.nama.toLowerCase().includes(q) ||
+            doc.keterangan.toLowerCase().includes(q) ||
+            doc.tahun.includes(q) ||
+            doc.tglUpload.includes(q)
+        );
+    });
+
+    const totalItems = filteredDocs.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / tpadPerPage));
+    if (tpadCurrentPage > totalPages) tpadCurrentPage = totalPages;
+
+    const startIdx = (tpadCurrentPage - 1) * tpadPerPage;
+    const pageItems = filteredDocs.slice(startIdx, startIdx + tpadPerPage);
+
+    if (pageItems.length === 0) {
+        tpadTableBody.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center; padding:24px; color:var(--color-text-muted);">
+                    Dokumen dengan kata kunci "<strong>${tpadKeyword}</strong>" tidak ditemukan.
+                </td>
+            </tr>
+        `;
+    } else {
+        tpadTableBody.innerHTML = pageItems.map((doc, idx) => `
+            <tr>
+                <td class="col-no">${startIdx + idx + 1}</td>
+                <td>
+                    <div class="doc-file-cell">
+                        <span class="pdf-badge-icon">PDF</span>
+                        <div>
+                            <span class="doc-title-text">${doc.nama}</span>
+                            <span class="doc-size-text">${doc.ukuran}</span>
+                        </div>
+                    </div>
+                </td>
+                <td class="col-year"><span class="year-pill">${doc.tahun}</span></td>
+                <td class="col-date">${doc.tglUpload}</td>
+                <td class="doc-desc-cell">${doc.keterangan}</td>
+                <td class="col-action">
+                    <a href="${doc.fileUrl}" download target="_blank" rel="noopener noreferrer" class="btn-download-pdf" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download
+                    </a>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    const fromNum = totalItems === 0 ? 0 : startIdx + 1;
+    const toNum = Math.min(startIdx + tpadPerPage, totalItems);
+    if (tpadEntriesInfo) {
+        tpadEntriesInfo.innerHTML = `Showing <strong>${fromNum}</strong> to <strong>${toNum}</strong> of <strong>${totalItems}</strong> entries`;
+    }
+
+    tpadPageButtons.forEach((btn) => {
+        const pageNum = Number(btn.dataset.tpadPage);
+        btn.classList.toggle("active", pageNum === tpadCurrentPage);
+        btn.style.display = pageNum <= totalPages ? "inline-block" : "none";
+    });
+
+    if (tpadPrevBtn) tpadPrevBtn.disabled = tpadCurrentPage === 1;
+    if (tpadNextBtn) tpadNextBtn.disabled = tpadCurrentPage >= totalPages;
+}
+
+if (tpadSearchInput) {
+    tpadSearchInput.addEventListener("input", (e) => {
+        tpadKeyword = e.target.value.trim();
+        tpadCurrentPage = 1;
+        renderTabelTPAD();
+    });
+}
+
+tpadPageButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        tpadCurrentPage = Number(btn.dataset.tpadPage);
+        renderTabelTPAD();
+    });
+});
+
+if (tpadPrevBtn) {
+    tpadPrevBtn.addEventListener("click", () => {
+        if (tpadCurrentPage > 1) {
+            tpadCurrentPage--;
+            renderTabelTPAD();
+        }
+    });
+}
+
+if (tpadNextBtn) {
+    tpadNextBtn.addEventListener("click", () => {
+        const maxPage = Math.ceil(daftarDokumenTPAD.length / tpadPerPage);
+        if (tpadCurrentPage < maxPage) {
+            tpadCurrentPage++;
+            renderTabelTPAD();
+        }
+    });
+}
+
+renderTabelTPAD();
+
+/* ================= 5. PENCARIAN LOKAL DI HALAMAN BERANDA ================= */
+const heroSearchForm = document.getElementById("hero-search-form");
+const heroSearchInput = document.getElementById("hero-search-input");
+const heroSearchResults = document.getElementById("hero-search-results");
+
+const indeksStatisBrebes = [
+    {
+        kategori: "PROFIL WILAYAH",
+        judul: "Kabupaten Brebes – Jawa Tengah (Profil & Potensi Daerah)",
+        deskripsi: "Penghasil bawang merah terbesar & telur asin khas jalur pantura barat.",
+        target: "#tentang-brebes"
+    },
+    {
+        kategori: "DATA STATISTIK",
+        judul: "Total Penduduk Kabupaten Brebes (2.01 Juta Jiwa)",
+        deskripsi: "Data kependudukan resmi BPS Tahun 2024.",
+        target: "#tentang-brebes"
+    },
+    {
+        kategori: "DATA STATISTIK",
+        judul: "Luas Wilayah & Administrasi (1.756 KM², 17 Kecamatan, 297 Desa/Kelurahan)",
+        deskripsi: "Terdiri dari 292 desa dan 5 kelurahan di Kabupaten Brebes.",
+        target: "#tentang-brebes"
+    },
+    {
+        kategori: "TRANSPARANSI",
+        judul: "Transparansi Pengelolaan Anggaran Daerah (TPAD)",
+        deskripsi: "Buka halaman dokumen RPJMD, RKPD, KUA-PPAS, dan laporan keuangan BPKAD.",
+        target: "./transparansi.html"
+    }
+];
+
+function jalankanPencarianBeranda(kataKunci) {
+    if (!heroSearchResults) return;
+    const q = kataKunci.trim().toLowerCase();
+
+    if (!q) {
+        heroSearchResults.hidden = true;
+        heroSearchResults.innerHTML = "";
+        return;
+    }
+
+    const hasil = [];
+
+    indeksStatisBrebes.forEach((item) => {
+        if (
+            item.judul.toLowerCase().includes(q) ||
+            item.deskripsi.toLowerCase().includes(q) ||
+            item.kategori.toLowerCase().includes(q)
+        ) {
+            hasil.push(item);
+        }
+    });
+
+    wisataSlides.forEach((wisata, idx) => {
+        if (
+            wisata.title.toLowerCase().includes(q) ||
+            wisata.category.toLowerCase().includes(q) ||
+            wisata.tag.toLowerCase().includes(q)
+        ) {
+            hasil.push({
+                kategori: "DESTINASI WISATA",
+                judul: wisata.title,
+                deskripsi: `${wisata.category} — ${wisata.tag}`,
+                target: "#tentang-brebes",
+                wisataIndex: idx
+            });
+        }
+    });
+
+    daftarBerita.forEach((berita, idx) => {
+        if (
+            berita.judul.toLowerCase().includes(q) ||
+            berita.ringkasan.toLowerCase().includes(q)
+        ) {
+            hasil.push({
+                kategori: "INFORMASI PUBLIK",
+                judul: berita.judul,
+                deskripsi: berita.tanggal,
+                target: "#informasi-publik",
+                newsIndex: idx
+            });
+        }
+    });
+
+    daftarDokumenTPAD.forEach((doc) => {
+        if (
+            doc.nama.toLowerCase().includes(q) ||
+            doc.keterangan.toLowerCase().includes(q) ||
+            doc.tahun.includes(q)
+        ) {
+            hasil.push({
+                kategori: `DOKUMEN TPAD (${doc.tahun})`,
+                judul: doc.nama,
+                deskripsi: doc.keterangan,
+                target: "./transparansi.html"
+            });
+        }
+    });
+
+    if (hasil.length === 0) {
+        heroSearchResults.innerHTML = `
+            <div class="search-empty-msg">
+                Tidak ada hasil untuk "<strong>${kataKunci}</strong>" di portal ini.
+            </div>
+        `;
+    } else {
+        heroSearchResults.innerHTML = hasil.slice(0, 8).map((item, i) => `
+            <a href="${item.target}" class="search-result-item" data-result-idx="${i}">
+                <div>
+                    <span class="search-result-badge">${item.kategori}</span>
+                    <span class="search-result-title">${item.judul}</span>
+                    <span class="search-result-desc">${item.deskripsi}</span>
+                </div>
+                <span class="search-result-arrow">&rarr;</span>
+            </a>
+        `).join("");
+
+        heroSearchResults.querySelectorAll(".search-result-item").forEach((el, i) => {
+            el.addEventListener("click", () => {
+                const chosen = hasil[i];
+                heroSearchResults.hidden = true;
+
+                if (typeof chosen.wisataIndex === "number") {
+                    updateWisataSlide(chosen.wisataIndex);
+                }
+                if (typeof chosen.newsIndex === "number") {
+                    currentNewsPage = Math.floor(chosen.newsIndex / newsPerPage) + 1;
+                    renderBerita();
+                }
+            });
+        });
+    }
+
+    heroSearchResults.hidden = false;
+}
+
+if (heroSearchForm && heroSearchInput) {
+    heroSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        jalankanPencarianBeranda(heroSearchInput.value);
+    });
+
+    heroSearchInput.addEventListener("input", (e) => {
+        jalankanPencarianBeranda(e.target.value);
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".hero-search-wrapper") && heroSearchResults) {
+            heroSearchResults.hidden = true;
+        }
+    });
+}
+
