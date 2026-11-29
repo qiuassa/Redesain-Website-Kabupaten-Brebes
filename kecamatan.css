@@ -1,0 +1,204 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #064e43;
+    color: #104e43;
+    padding: 20px;
+}
+
+/* CONTAINER UTAMA */
+.page-container {
+    background-color: #b5d0c2;
+    min-height: calc(100vh - 40px);
+    border-radius: 24px;
+    padding: 45px 50px;
+}
+
+/* HEADER */
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #104e43;
+    margin-bottom: 35px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #547f70;
+    transform: translateX(-4px);
+}
+
+.header-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.page-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.header-description {
+    color: #7289a3;
+    font-size: 16px;
+}
+
+/* BAGIAN DAFTAR */
+.kecamatan-section {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #7289a3;
+}
+
+/* GRID KARTU */
+.kecamatan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+/* KARTU KECAMATAN */
+.kecamatan-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    background-color: #ffffff;
+    padding: 30px 32px;
+    border-radius: 22px;
+    text-decoration: none;
+    color: #104e43;
+    min-height: 165px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* EFEK SAAT KURSOR DIARAHKAN */
+.kecamatan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(16, 78, 67, 0.12);
+}
+
+/* ICON */
+.icon-box {
+    background-color: #edf4f0;
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    border-radius: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+}
+
+/* ISI KARTU */
+.card-info h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    font-size: 15px;
+    color: #7289a3;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+/* LINK WEBSITE */
+.visit-link {
+    display: inline-block;
+    color: #07594c;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.kecamatan-card:hover .visit-link {
+    color: #0b8068;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .page-container {
+        padding: 35px 25px;
+    }
+
+    .kecamatan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+    }
+}
+
+/* HP */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .page-container {
+        padding: 30px 16px;
+        border-radius: 18px;
+    }
+
+    .page-header h1 {
+        font-size: 26px;
+    }
+
+    .header-description {
+        font-size: 14px;
+    }
+
+    .kecamatan-card {
+        padding: 22px 18px;
+        gap: 14px;
+        min-height: auto;
+        border-radius: 16px;
+    }
+
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 22px;
+        border-radius: 13px;
+    }
+
+    .card-info h3 {
+        font-size: 16px;
+    }
+
+    .card-info p {
+        font-size: 13px;
+    }
+}

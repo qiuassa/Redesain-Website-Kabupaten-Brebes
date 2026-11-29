@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./brebes.css">
+    <link rel="stylesheet" href="./footer.css">
 </head>
 <body>
 
@@ -348,7 +349,119 @@
         </section>
         
 
+            <!-- Pagination Berita -->
+            <div class="berita-pagination" id="berita-pagination">
+                <button type="button" class="news-page-btn" id="news-prev-btn" aria-label="Halaman sebelumnya">&lt;</button>
+                <button type="button" class="news-page-btn active" data-news-page="1">1</button>
+                <button type="button" class="news-page-btn" data-news-page="2">2</button>
+                <button type="button" class="news-page-btn" data-news-page="3">3</button>
+                <button type="button" class="news-page-btn" id="news-next-btn" aria-label="Halaman berikutnya">&gt;</button>
+            </div>
+            <!-- Modal Detail Berita -->
+    <div class="news-modal-backdrop" id="news-modal" hidden>
+        <div class="news-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-news-title">
+            <button type="button" class="news-modal-close" id="news-modal-close" aria-label="Tutup berita">&times;</button>
+            <img src="" alt="" class="news-modal-img" id="modal-news-img">
+            <div class="news-modal-body">
+                <span class="news-modal-date" id="modal-news-date"></span>
+                <h3 class="news-modal-title" id="modal-news-title"></h3>
+                <p class="news-modal-content" id="modal-news-content"></p>
+            </div>
+        </div>
     </div>
-<script src="./brebes.js"></script>
+        </section>
+<!-- Section: Layanan Publik -->
+<section class="layanan-section" id="layanan-publik" aria-label="Layanan Publik Kabupaten Brebes">
+    <div class="layanan-grid" id="layanan-grid">
+        <!-- Diisi otomatis oleh brebes.js -->
+    </div>
+    <main class="container">
+        <!-- KARTU LAYANAN -->
+        <div class="card-grid">
+
+            <!-- CARD 1 -->
+            <a href="direktori-instansi.html"
+               class="card"
+               data-category="pemerintahan">
+
+                <div class="icon">▤</div>
+
+                <h3>Direktori Website Instansi</h3>
+
+                <p>
+                    Akses website resmi instansi
+                    Kabupaten Brebes.
+                </p>
+
+                <span class="card-link">Kunjungi →</span>
+            </a>
+
+            <!-- CARD 2 -->
+            <a href="https://brebeskab.go.id/index.php/pages/view/viewportal/9"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="card"
+               data-category="administrasi">
+
+                <div class="icon">⌂</div>
+
+                <h3>Sistem Informasi Desa</h3>
+
+                <p>
+                    Informasi desa dan layanan
+                    administrasi desa.
+                </p>
+
+                <span class="card-link">Kunjungi →</span>
+            </a>
+
+            <!-- CARD 3 -->
+            <a href="feedback.html"
+             rel="noopener noreferrer" 
+            class="card">
+
+                <div class="icon">♧</div>
+
+                <h3>Feedback Masyarakat</h3>
+
+                <p>
+                    Berikan feedback ,saran atau pengaduan untuk meningkatkan pelayanan publik
+                    di Kabupaten Brebes.
+                </p>
+
+                <span class="card-link">Kunjungi →</span>
+            </a>
+
+            <!-- CARD 4 -->
+            <a href="https://dinbudpar.brebeskab.go.id/"
+                target="_blank"
+               class="card"
+               rel="noopener noreferrer"
+               data-category="semua">
+
+                <div class="icon">▧</div>
+
+                <h3>Pariwisata Brebes</h3>
+
+                <p>
+                    Informasi destinasi wisata, tempat rekreasi,
+                    dan potensi wisata daerah.
+                </p>
+
+                <span class="card-link">Kunjungi →</span>
+            </a>
+
+        </div>
+
+    </main>
+</section>
+    </div>
+<!-- FOOTER -->
+    <div id="footer-placeholder"></div>
+
+    <script src="./footer.js"></script>
+
+    <script src="./brebes.js"></script>
+
 </body>
 </html>

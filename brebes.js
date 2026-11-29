@@ -624,4 +624,44 @@ if (heroSearchForm && heroSearchInput) {
         }
     });
 }
+// Mengambil semua tombol kategori
+const filterButtons = document.querySelectorAll(".filter-menu button");
 
+// Mengambil semua kartu
+const cards = document.querySelectorAll(".card");
+
+// Fungsi filter kategori
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        // Menghapus status aktif dari semua tombol
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        // Memberikan status aktif pada tombol yang diklik
+        this.classList.add("active");
+
+        // Mengambil kategori yang dipilih
+        const selectedCategory = this.dataset.filter;
+
+        // Memeriksa setiap kartu
+        cards.forEach(card => {
+
+            const cardCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "semua" ||
+                cardCategory === selectedCategory
+            ) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+
+        });
+
+    });
+
+});
