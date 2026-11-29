@@ -1,24 +1,18 @@
-// Lokasi file footer.js
 const footerScript = document.currentScript;
 
-// Folder tempat footer.js berada
 const footerBase = new URL("./", footerScript.src);
 
-// Lokasi HTML footer
-const footerHTML = new URL("components/footer.html", footerBase);
+const footerHTML = new URL("footer.html", footerBase);
 
-// Lokasi CSS footer
-const footerCSS = new URL("style-footer.css", footerBase);
+const footerCSS = new URL("footer.css", footerBase);
 
 
-// Memanggil CSS footer otomatis
 const css = document.createElement("link");
 css.rel = "stylesheet";
 css.href = footerCSS.href;
 document.head.appendChild(css);
 
 
-// Memasukkan footer ke halaman
 const footerPlaceholder = document.getElementById("footer-placeholder");
 
 if (footerPlaceholder) {
