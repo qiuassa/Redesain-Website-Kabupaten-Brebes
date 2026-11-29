@@ -556,21 +556,6 @@ function jalankanPencarianBeranda(kataKunci) {
         }
     });
 
-    daftarBerita.forEach((berita, idx) => {
-        if (
-            berita.judul.toLowerCase().includes(q) ||
-            berita.ringkasan.toLowerCase().includes(q)
-        ) {
-            hasil.push({
-                kategori: "INFORMASI PUBLIK",
-                judul: berita.judul,
-                deskripsi: berita.tanggal,
-                target: "#informasi-publik",
-                newsIndex: idx
-            });
-        }
-    });
-
     daftarDokumenTPAD.forEach((doc) => {
         if (
             doc.nama.toLowerCase().includes(q) ||
