@@ -1,0 +1,189 @@
+
+/* ===== BACKGROUND ===== */
+body {
+    margin: 0;
+    background-color: #0b4d40;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== CONTAINER ===== */
+.directory-container {
+    background-color: #b4d0c2;
+    margin: 24px;
+    padding: 50px;
+    border-radius: 24px;
+    min-height: 100vh;
+}
+
+/* ===== TOMBOL KEMBALI ===== */
+.back-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #0b4d40;
+    margin-bottom: 40px;
+}
+
+/* ===== HEADER ===== */
+.directory-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.header-label {
+    color: #0b4d40;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.directory-header h1 {
+    color: #0b4d40;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.directory-header p {
+    color: #748ca5;
+    font-size: 16px;
+}
+
+/* ===== KONTEN ===== */
+.directory-content {
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* ===== JUDUL BAGIAN ===== */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.section-number {
+    background-color: #edf5f0;
+    color: #0b4d40;
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    color: #0b4d40;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 0;
+}
+
+.section-heading p {
+    color: #748ca5;
+    margin-top: 8px;
+}
+
+/* ===== GRID KARTU ===== */
+.agency-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* ===== KARTU WEBSITE ===== */
+.agency-card {
+    background-color: white;
+    padding: 35px;
+    border-radius: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.agency-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(11, 77, 64, 0.12);
+}
+
+/* ===== ICON ===== */
+.agency-icon {
+    min-width: 65px;
+    height: 65px;
+    background-color: #edf5f0;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0b4d40;
+    font-size: 28px;
+}
+
+/* ===== INFORMASI KARTU ===== */
+.agency-info h3 {
+    color: #064c40;
+    font-size: 20px;
+    margin: 5px 0 12px;
+}
+
+.agency-info p {
+    color: #748ca5;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.website-link {
+    display: inline-block;
+    color: #07594b;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* ===== RESPONSIVE TABLET ===== */
+@media (max-width: 900px) {
+    .agency-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .directory-container {
+        margin: 15px;
+        padding: 30px;
+    }
+}
+
+/* ===== RESPONSIVE HP ===== */
+@media (max-width: 480px) {
+    .directory-container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .directory-header h1 {
+        font-size: 28px;
+    }
+
+    .agency-card {
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .agency-icon {
+        min-width: 50px;
+        height: 50px;
+        font-size: 23px;
+    }
+
+    .agency-info h3 {
+        font-size: 16px;
+    }
+
+    .agency-info p {
+        font-size: 13px;
+    }
+}

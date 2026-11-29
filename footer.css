@@ -1,0 +1,172 @@
+.footer-brebes {
+    width: 100%;
+    background: #173f35;
+    color: #ffffff;
+    padding: 50px 7% 25px;
+    box-sizing: border-box;
+    margin-top: 60px;
+    font-family: inherit;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* BAGIAN ATAS */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* IDENTITAS */
+.footer-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #c5d8ce;
+}
+
+.footer-identity h2 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.footer-contact span {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #e2ebe6;
+}
+
+/* SOCIAL MEDIA */
+.footer-social h4 {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    margin: 0 0 15px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.social-links a:hover {
+    color: #a8d5bd;
+}
+
+.social-links span {
+    color: #91b2a3;
+}
+
+/* GARIS */
+.footer-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.22);
+    margin: 35px 0 22px;
+}
+
+/* BAGIAN BAWAH */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-copyright {
+    font-size: 13px;
+    color: #d1dfd8;
+    margin: 0;
+}
+
+.footer-bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.footer-bottom-links a {
+    color: #d1dfd8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.footer-bottom-links a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom-links span {
+    color: #91b2a3;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 768px) {
+
+    .footer-brebes {
+        padding: 35px 6% 22px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-identity h2 {
+        font-size: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* HP KECIL */
+@media (max-width: 480px) {
+
+    .footer-contact span {
+        font-size: 12px;
+    }
+
+    .social-links a {
+        font-size: 13px;
+    }
+
+    .footer-copyright,
+    .footer-bottom-links a {
+        font-size: 12px;
+    }
+
+}
