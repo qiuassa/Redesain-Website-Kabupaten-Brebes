@@ -22,11 +22,11 @@
             </div>
 
             <nav class="nav-menu" aria-label="Navigasi utama">
-                <a href="#mengenal" class="nav-item active">MENGENAL BREBES <span class="chevron" aria-hidden="true"></span></a>
-                <a href="#tentang-brebes" class="nav-item">LAYANAN PUBLIK <span class="chevron" aria-hidden="true"></span></a>
-                <a href="#informasi-publik" class="nav-item">INFORMASI PUBLIK <span class="chevron" aria-hidden="true"></span></a>
-                <a href="#tentang-brebes" class="nav-item">TRANSPARANSI <span class="chevron" aria-hidden="true"></span></a>
-            </nav>
+    <a href="#mengenal" class="nav-item active">MENGENAL BREBES <span class="chevron" aria-hidden="true"></span></a>
+    <a href="#layanan-publik" class="nav-item">LAYANAN PUBLIK <span class="chevron" aria-hidden="true"></span></a>
+    <a href="#informasi-publik" class="nav-item">INFORMASI PUBLIK <span class="chevron" aria-hidden="true"></span></a>
+    <a href="./transparansi.html" class="nav-item">TRANSPARANSI <span class="chevron" aria-hidden="true"></span></a>
+</nav>
 
             <div class="toggle-container">
                 <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Ganti mode tampilan gelap atau terang">
@@ -87,30 +87,143 @@
                 </div>
             </div>
         </main>
-
+        
         <!-- Section 2: Profil Wilayah & Potensi Daerah -->
         <section class="profile-section" id="tentang-brebes" aria-label="Profil Wilayah dan Potensi Daerah">
             
             <!-- Kolom Kiri: Peta Wisata -->
             <aside class="bento-card map-card">
                 <div class="map-image-box">
-                    <!-- Ganti blok svg ini dengan <img src="./assets/nama-file-peta.jpg"> jika gambar peta sudah ada di folder assets -->
-                    <div class="map-placeholder">
-                        <span class="map-badge-top">Peta Wisata<br><strong>Kabupaten Brebes</strong></span>
-                        <svg viewBox="0 0 200 280" class="map-vector" aria-hidden="true">
-                            <path d="M55,20 L135,25 L145,75 L125,115 L140,165 L120,235 L75,260 L45,215 L60,155 L40,95 Z" fill="#59985a" stroke="#ffffff" stroke-width="3"/>
-                            <path d="M60,95 Q95,110 125,115 M55,165 Q95,155 135,165" stroke="#88c488" stroke-width="2" fill="none"/>
-                            <circle cx="95" cy="50" r="6" fill="#e2ba6e" stroke="#075b53" stroke-width="2"/>
-                            <circle cx="105" cy="135" r="6" fill="#e2ba6e" stroke="#075b53" stroke-width="2"/>
-                            <circle cx="85" cy="210" r="6" fill="#e2ba6e" stroke="#075b53" stroke-width="2"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="map-caption">
-                    <h3 class="map-title">PETA WISATA</h3>
-                    <span class="map-subtitle">KABUPATEN BREBES</span>
-                    <p class="map-desc">"TEMUKAN DESTINASI WISATA ALAM, SEJARAH, DAN KULINER KHAS KABUPATEN BREBES SECARA LENGKAP."</p>
-                </div>
+    <div class="map-placeholder">
+        <!-- Header Peta -->
+        <div class="map-header-overlay">
+            <span class="map-badge-top">Peta Wisata<br><strong>Kabupaten Brebes</strong></span>
+            <span class="map-compass" title="Arah Utara">U</span>
+        </div>
+
+        <!-- Legenda Mini Topografi -->
+        <div class="map-legend">
+            <span><i class="dot-coast"></i>Pesisir</span>
+            <span><i class="dot-valley"></i>Dataran</span>
+            <span><i class="dot-hill"></i>Pegunungan</span>
+        </div>
+
+        <span class="map-hint-badge">Klik pin untuk Google Maps ↗</span>
+
+        <svg viewBox="16 28 228 286" preserveAspectRatio="xMidYMid meet" class="map-vector" role="img" aria-label="Peta Wisata Interaktif Kabupaten Brebes">
+            <defs>
+                <!-- Gradasi Alam Brebes (Utara Pesisir ke Selatan Pegunungan) -->
+                <linearGradient id="brebesTerrain" x1="0%" y1="0%" x2="20%" y2="100%">
+                    <stop offset="0%" stop-color="#3b8d7a" />
+                    <stop offset="45%" stop-color="#2e7d5b" />
+                    <stop offset="100%" stop-color="#19533f" />
+                </linearGradient>
+
+                <!-- Pola Grid Kartografi Halus -->
+                <pattern id="mapGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(7, 91, 83, 0.08)" stroke-width="0.6" />
+                </pattern>
+
+                <!-- Efek Bayangan Tebal 3D Pulau/Wilayah -->
+                <filter id="regionDepth" x="-15%" y="-15%" width="130%" height="135%">
+                    <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#04332d" flood-opacity="0.32" />
+                </filter>
+            </defs>
+
+            <!-- Latar Grid Peta -->
+            <rect x="10" y="20" width="240" height="300" fill="url(#mapGrid)" />
+
+            <!-- Bayangan Dasar Wilayah (Efek 3D Extrude) -->
+            <path class="brebes-extrude" transform="translate(0, 5)" d="M 88,24 L 98,38 L 106,62 L 136,56 L 166,46 L 188,36 L 196,42 L 188,68 L 194,96 L 182,114 L 186,132 L 154,132 L 146,158 L 152,182 L 128,196 L 144,218 L 162,216 L 178,210 L 184,228 L 176,244 L 210,256 L 236,264 L 216,280 L 188,292 L 172,306 L 154,296 L 134,294 L 116,268 L 88,266 L 76,244 L 38,238 L 22,224 L 36,204 L 56,196 L 66,162 L 54,132 L 52,102 L 68,84 L 74,62 L 82,36 Z" />
+
+            <!-- Siluet Utama Wilayah Kabupaten Brebes -->
+            <path class="brebes-region" filter="url(#regionDepth)" d="M 88,24 L 98,38 L 106,62 L 136,56 L 166,46 L 188,36 L 196,42 L 188,68 L 194,96 L 182,114 L 186,132 L 154,132 L 146,158 L 152,182 L 128,196 L 144,218 L 162,216 L 178,210 L 184,228 L 176,244 L 210,256 L 236,264 L 216,280 L 188,292 L 172,306 L 154,296 L 134,294 L 116,268 L 88,266 L 76,244 L 38,238 L 22,224 L 36,204 L 56,196 L 66,162 L 54,132 L 52,102 L 68,84 L 74,62 L 82,36 Z" />
+
+            <!-- Garis Kontur Topografi Pegunungan Selatan & Aliran Sungai Pemali -->
+            <path class="topo-line" d="M 42,222 Q 75,205 112,228 T 195,268" />
+            <path class="topo-line" d="M 60,240 Q 105,235 142,262 T 185,292" />
+            <path class="river-line" d="M 122,52 Q 114,112 118,168 T 158,274" />
+            <path class="road-line" d="M 55,102 Q 122,95 192,92" />
+
+            <!-- Label Wilayah Geografis Halus -->
+            <text x="128" y="38" class="geo-watermark">LAUT JAWA</text>
+            <text x="126" y="135" class="geo-zone">BREBES TENGAH</text>
+            <text x="135" y="246" class="geo-zone">DATARAN TINGGI</text>
+
+            <!-- 1. Hutan Mangrove Pandansari (Brebes Utara) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Wisata+Hutan+Mangrove+Pandansari+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                <title>Hutan Mangrove Pandansari — Ekowisata pesisir &amp; jembatan kayu di utara Brebes (Klik buka Google Maps)</title>
+                <g class="map-pin" transform="translate(174, 52)">
+                    <circle r="14" class="pin-radar" />
+                    <circle r="9.5" class="pin-bg" />
+                    <path d="M-4,3 L0,-4.5 L4,3 Z M0,3 L0,5" class="pin-icon" />
+                    <rect x="-34" y="11.5" width="68" height="12.5" rx="4" class="pin-label-bg" />
+                    <text y="20" text-anchor="middle" class="pin-label">Hutan Mangrove</text>
+                </g>
+            </a>
+
+            <!-- 2. Waduk Malahayu (Banjarharjo) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Waduk+Malahayu+Banjarharjo+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                <title>Waduk Malahayu (Banjarharjo) — Wisata danau buatan dengan latar perbukitan hijau</title>
+                <g class="map-pin" transform="translate(76, 150)">
+                    <circle r="14" class="pin-radar delay-1" />
+                    <circle r="9.5" class="pin-bg" />
+                    <path d="M-4.5,1 Q-2,-2 0,1 T4.5,1 M-3.5,4 Q0,2 3.5,4" class="pin-icon" />
+                    <rect x="-35" y="11.5" width="70" height="12.5" rx="4" class="pin-label-bg" />
+                    <text y="20" text-anchor="middle" class="pin-label">Waduk Malahayu</text>
+                </g>
+            </a>
+
+            <!-- 3. Kalibaya / Gunung Lio (Salem / Banjarharjo) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Kalibaya+Park+Gunung+Lio+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                <title>Kalibaya / Gunung Lio — Gardu pandang ketinggian dengan panorama Waduk Malahayu</title>
+                <g class="map-pin" transform="translate(68, 192)">
+                    <circle r="14" class="pin-radar delay-2" />
+                    <circle r="9.5" class="pin-bg" />
+                    <path d="M-5,4 L-1,-3.5 L2,1 L4,-1.5 L6,4 Z" class="pin-icon" />
+                    <rect x="-36" y="11.5" width="72" height="12.5" rx="4" class="pin-label-bg" />
+                    <text y="20" text-anchor="middle" class="pin-label">Kalibaya / Gn. Lio</text>
+                </g>
+            </a>
+
+            <!-- 4. Ranto Canyon (Salem) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Ranto+Canyon+Salem+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                <title>Ranto Canyon (Salem) — Wisata alam tebing ngarai dan susur sungai</title>
+                <g class="map-pin" transform="translate(46, 224)">
+                    <circle r="14" class="pin-radar" />
+                    <circle r="9.5" class="pin-bg" />
+                    <path d="M-3,-4.5 C-1,-1 -4,1 -2,4.5 M2,-4.5 C4,-1 1,1 3,4.5" class="pin-icon" />
+                    <rect x="-30" y="11.5" width="60" height="12.5" rx="4" class="pin-label-bg" />
+                    <text y="20" text-anchor="middle" class="pin-label">Ranto Canyon</text>
+                </g>
+            </a>
+
+            <!-- 5. Curug Putri (Sirampog) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Curug+Putri+Sirampog+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                <title>Curug Putri (Sirampog) — Air terjun alami di kawasan perbukitan asri</title>
+                <g class="map-pin" transform="translate(198, 256)">
+                    <circle r="14" class="pin-radar delay-1" />
+                    <circle r="9.5" class="pin-bg" />
+                    <path d="M-2.5,-4 L-2.5,3 M0,-4 L0,3 M2.5,-4 L2.5,3 M-4.5,4 L4.5,4" class="pin-icon" />
+                    <rect x="-27" y="11.5" width="54" height="12.5" rx="4" class="pin-label-bg" />
+                    <text y="20" text-anchor="middle" class="pin-label">Curug Putri</text>
+                </g>
+            </a>
+
+            <!-- 6. Agrowisata Kaligua & Waduk Penjalin (Paguyangan) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Agrowisata+Kebun+Teh+Kaligua+Paguyangan+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                <title>Agrowisata Kaligua &amp; Waduk Penjalin (Paguyangan) — Perkebunan teh sejuk &amp; Goa Jepang</title>
+                <g class="map-pin" transform="translate(166, 286)">
+                    <circle r="14" class="pin-radar delay-2" />
+                    <circle r="9.5" class="pin-bg" />
+                    <path d="M-4,3 C-4,-2.5 1,-4.5 4.5,-4.5 C4.5,1 1,4 -4,3 Z M-4,3 L2,-2" class="pin-icon" />
+                    <rect x="-38" y="11.5" width="76" height="12.5" rx="4" class="pin-label-bg" />
+                    <text y="20" text-anchor="middle" class="pin-label">Agrowisata Kaligua</text>
+                </g>
+            </a>
+        </svg>
+    </div>
+</div>
             </aside>
 
             <!-- Pembatas Vertikal Kiri -->
@@ -233,6 +346,7 @@
                 </div>
             </div>
         </section>
+        
         
     <!-- Section: Informasi Publik / Laman Berita -->
         <section class="berita-section" id="informasi-publik" aria-label="Informasi Publik dan Berita Daerah">
