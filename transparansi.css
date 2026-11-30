@@ -1,0 +1,332 @@
+/* ================= TRANSPARANSI TPAD: BG HIJAU TUA, KONTEN HIJAU MUDA ================= */
+.chevron {
+    width: 5px;
+    height: 5px;
+    flex: 0 0 auto;
+    display: inline-block;
+}
+
+/* Latar paling belakang (frame luar) -> Hijau Tua */
+html,
+body,
+.dashboard-wrapper {
+    background: #06483f !important;
+    background-image: none !important;
+}
+
+/* Section & Kartu Konten Utama -> Hijau Muda */
+.transparansi-section {
+    background: #c8dcd1 !important;
+    background-image: none !important;
+    padding: 20px !important;
+    border-radius: 18px !important;
+    color: #06483f !important;
+}
+
+.transparansi-card,
+.transparansi-panel,
+.transparansi-container {
+    background: #c8dcd1 !important;
+    background-image: none !important;
+    border-radius: 16px !important;
+    padding: 24px 28px !important;
+    box-shadow: none !important;
+    color: #06483f !important;
+}
+
+.transparansi-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.transparansi-title {
+    margin: 0 !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: clamp(18px, 2vw, 24px) !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #06483f !important;
+}
+
+.transparansi-subtitle {
+    margin: 6px 0 0 !important;
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    color: #2b5c52 !important;
+}
+
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #d7e7de !important;
+    border: 1px solid #9ec0ae;
+    color: #06483f !important;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.verified-badge svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Search Dokumen -> Hijau Muda */
+.doc-search-box {
+    width: min(100%, 300px) !important;
+    height: 36px !important;
+    margin: 18px 0 20px !important;
+    padding: 0 12px !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px !important;
+    border: 1px solid #9ec0ae !important;
+    background: #d7e7de !important;
+    box-shadow: none !important;
+}
+
+.doc-search-box svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #06483f !important;
+}
+
+.doc-search-box input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent !important;
+    color: #06483f !important;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 12px;
+}
+
+.doc-search-box input::placeholder {
+    color: #3b695f !important;
+}
+
+/* Tabel Dokumen -> Hijau Muda */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: #d7e7de !important;
+    border-radius: 10px !important;
+    border: 1px solid #9ec0ae !important;
+    box-shadow: none !important;
+}
+
+.doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 12px;
+}
+
+.doc-table thead th {
+    padding: 12px 14px !important;
+    background: #c8dcd1 !important;
+    color: #06483f !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #9ec0ae !important;
+    white-space: nowrap;
+}
+
+.doc-table tbody td {
+    padding: 14px !important;
+    background: #d7e7de !important;
+    color: #06483f !important;
+    font-size: 12px;
+    line-height: 1.45;
+    border-bottom: 1px solid #b5cfc0 !important;
+    vertical-align: middle;
+}
+
+.doc-table tbody tr:last-child td {
+    border-bottom: 0 !important;
+}
+
+.doc-table tbody tr:hover td {
+    background: #c3dacd !important;
+}
+
+.col-no,
+.col-year,
+.col-date,
+.col-action {
+    white-space: nowrap;
+}
+
+.doc-title-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* Badge PDF Merah */
+.doc-table .pdf-badge,
+.doc-table .badge-pdf,
+.doc-table .doc-type,
+.doc-table .file-type,
+.doc-table .pdf-icon,
+.doc-table .file-badge-pdf,
+.doc-table [class*="pdf"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    background: #e53935 !important;
+    color: #ffffff !important;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.doc-meta-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    color: #2b5c52 !important;
+}
+
+.year-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #c8dcd1 !important;
+    border: 1px solid #9ec0ae;
+    color: #06483f !important;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Tombol Download Biru */
+.doc-table td.col-action a,
+.doc-table td:last-child a,
+.doc-table td:last-child button,
+.doc-action-btn,
+.btn-download,
+.download-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 12px !important;
+    border-radius: 6px !important;
+    border: 0 !important;
+    background: #1976d2 !important;
+    color: #ffffff !important;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.doc-table td.col-action a:hover,
+.doc-table td:last-child a:hover,
+.doc-table td:last-child button:hover,
+.doc-action-btn:hover,
+.btn-download:hover,
+.download-btn:hover {
+    background: #125aa3 !important;
+    transform: translateY(-1px);
+}
+
+/* Footer & Pagination -> Hijau Muda */
+.transparansi-footer {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.entries-info {
+    font-size: 12px;
+    color: #2b5c52 !important;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #9ec0ae !important;
+    background: #d7e7de !important;
+    color: #06483f !important;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.page-btn:hover {
+    background: #c3dacd !important;
+}
+
+.page-btn.active {
+    background: #06483f !important;
+    color: #e6f2ec !important;
+    border-color: #06483f !important;
+}
+
+.transparansi-section svg {
+    max-width: 100%;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .transparansi-section {
+        padding: 14px !important;
+    }
+
+    .transparansi-card,
+    .transparansi-panel,
+    .transparansi-container {
+        padding: 18px 16px !important;
+    }
+
+    .doc-search-box {
+        width: 100% !important;
+    }
+
+    .doc-table thead th,
+    .doc-table tbody td {
+        padding: 11px 12px !important;
+    }
+
+    .transparansi-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

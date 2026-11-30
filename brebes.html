@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="./brebes.css">
+    <link rel="stylesheet" href="./berita.css">
     <link rel="stylesheet" href="./footer.css">
 </head>
 <body>
@@ -20,14 +21,20 @@
             <div class="logo-container">
                 <img class="logo-img" src="./assets/logo-brebes.webp" alt="Lambang Kabupaten Brebes">
                 <span class="tag-kabupaten">KABUPATEN BREBES</span>
+                <!-- Tombol Gulir ke Atas -->
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Gulir ke atas" title="Kembali ke atas" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 15l-6-6-6 6" />
+    </svg>
+</button>
             </div>
 
             <nav class="nav-menu" aria-label="Navigasi utama">
-    <a href="#mengenal" class="nav-item active">MENGENAL BREBES <span class="chevron" aria-hidden="true"></span></a>
-    <a href="#layanan-publik" class="nav-item">LAYANAN PUBLIK <span class="chevron" aria-hidden="true"></span></a>
-    <a href="#informasi-publik" class="nav-item">INFORMASI PUBLIK <span class="chevron" aria-hidden="true"></span></a>
-    <a href="./transparansi.html" class="nav-item">TRANSPARANSI <span class="chevron" aria-hidden="true"></span></a>
-</nav>
+                <a href="#mengenal" class="nav-item active">MENGENAL BREBES <span class="chevron" aria-hidden="true"></span></a>
+                <a href="#layanan-publik" class="nav-item">LAYANAN PUBLIK <span class="chevron" aria-hidden="true"></span></a>
+                <a href="#berita" class="nav-item">INFORMASI PUBLIK <span class="chevron" aria-hidden="true"></span></a>
+                <a href="./transparansi.html" class="nav-item">TRANSPARANSI <span class="chevron" aria-hidden="true"></span></a>
+            </nav>
 
             <div class="toggle-container">
                 <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Ganti mode tampilan gelap atau terang">
@@ -45,14 +52,19 @@
                 <span class="line"></span>
             </div>
 
-            <form class="search-bar" action="https://www.google.com/search" method="get" role="search">
-                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                    <circle cx="10.8" cy="10.8" r="6.3" />
-                    <path d="m16 16 4.5 4.5" />
-                </svg>
-                <input type="search" name="q" aria-label="Cari informasi" placeholder="Cari layanan, transparansi, informasi publik daerah Brebes...">
-                <button class="btn-cari" type="submit">CARI</button>
-            </form>
+            <div class="search-wrapper" style="position: relative; width: min(100%, 480px); margin-bottom: 28px; z-index: 30;">
+                <div class="search-bar" id="portalSearchBox" role="search" style="margin-bottom: 0; width: 100%;">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.3" />
+                        <path d="m16 16 4.5 4.5" />
+                    </svg>
+                    <input type="search" id="portalSearchInput" name="q" autocomplete="off" aria-label="Cari informasi" placeholder="Cari layanan, transparansi, informasi publik daerah Brebes...">
+                    <button class="btn-cari" id="btnPortalCari" type="button">CARI</button>
+                </div>
+
+                <!-- Dropdown hasil pencarian instan -->
+                <div id="portalSearchDropdown" hidden style="position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #ffffff; border: 1.5px solid rgba(7, 91, 83, 0.2); border-radius: 14px; box-shadow: 0 12px 28px rgba(0,0,0,0.18); max-height: 260px; overflow-y: auto; text-align: left; padding: 6px; z-index: 40;"></div>
+            </div>
 
             <div class="gallery-cards">
                 <div class="card card-left-outer">
@@ -88,143 +100,122 @@
                 </div>
             </div>
         </main>
-        
+
         <!-- Section 2: Profil Wilayah & Potensi Daerah -->
         <section class="profile-section" id="tentang-brebes" aria-label="Profil Wilayah dan Potensi Daerah">
-            
             <!-- Kolom Kiri: Peta Wisata -->
             <aside class="bento-card map-card">
                 <div class="map-image-box">
-    <div class="map-placeholder">
-        <!-- Header Peta -->
-        <div class="map-header-overlay">
-            <span class="map-badge-top">Peta Wisata<br><strong>Kabupaten Brebes</strong></span>
-            <span class="map-compass" title="Arah Utara">U</span>
-        </div>
+                    <div class="map-placeholder">
+                        <div class="map-header-overlay">
+                            <span class="map-badge-top">Peta Wisata<br><strong>Kabupaten Brebes</strong></span>
+                            <span class="map-compass" title="Arah Utara">U</span>
+                        </div>
 
-        <!-- Legenda Mini Topografi -->
-        <div class="map-legend">
-            <span><i class="dot-coast"></i>Pesisir</span>
-            <span><i class="dot-valley"></i>Dataran</span>
-            <span><i class="dot-hill"></i>Pegunungan</span>
-        </div>
+                        <div class="map-legend">
+                            <span><i class="dot-coast"></i>Pesisir</span>
+                            <span><i class="dot-valley"></i>Dataran</span>
+                            <span><i class="dot-hill"></i>Pegunungan</span>
+                        </div>
 
-        <span class="map-hint-badge">Klik pin untuk Google Maps ↗</span>
+                        <span class="map-hint-badge">Klik pin untuk Google Maps ↗</span>
 
-        <svg viewBox="16 28 228 286" preserveAspectRatio="xMidYMid meet" class="map-vector" role="img" aria-label="Peta Wisata Interaktif Kabupaten Brebes">
-            <defs>
-                <!-- Gradasi Alam Brebes (Utara Pesisir ke Selatan Pegunungan) -->
-                <linearGradient id="brebesTerrain" x1="0%" y1="0%" x2="20%" y2="100%">
-                    <stop offset="0%" stop-color="#3b8d7a" />
-                    <stop offset="45%" stop-color="#2e7d5b" />
-                    <stop offset="100%" stop-color="#19533f" />
-                </linearGradient>
+                        <svg viewBox="16 28 228 286" preserveAspectRatio="xMidYMid meet" class="map-vector" role="img" aria-label="Peta Wisata Interaktif Kabupaten Brebes">
+                            <defs>
+                                <linearGradient id="brebesTerrain" x1="0%" y1="0%" x2="20%" y2="100%">
+                                    <stop offset="0%" stop-color="#3b8d7a" />
+                                    <stop offset="45%" stop-color="#2e7d5b" />
+                                    <stop offset="100%" stop-color="#19533f" />
+                                </linearGradient>
+                                <pattern id="mapGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                                    <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(7, 91, 83, 0.08)" stroke-width="0.6" />
+                                </pattern>
+                                <filter id="regionDepth" x="-15%" y="-15%" width="130%" height="135%">
+                                    <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#04332d" flood-opacity="0.32" />
+                                </filter>
+                            </defs>
 
-                <!-- Pola Grid Kartografi Halus -->
-                <pattern id="mapGrid" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(7, 91, 83, 0.08)" stroke-width="0.6" />
-                </pattern>
+                            <rect x="10" y="20" width="240" height="300" fill="url(#mapGrid)" />
+                            <path class="brebes-extrude" transform="translate(0, 5)" d="M 88,24 L 98,38 L 106,62 L 136,56 L 166,46 L 188,36 L 196,42 L 188,68 L 194,96 L 182,114 L 186,132 L 154,132 L 146,158 L 152,182 L 128,196 L 144,218 L 162,216 L 178,210 L 184,228 L 176,244 L 210,256 L 236,264 L 216,280 L 188,292 L 172,306 L 154,296 L 134,294 L 116,268 L 88,266 L 76,244 L 38,238 L 22,224 L 36,204 L 56,196 L 66,162 L 54,132 L 52,102 L 68,84 L 74,62 L 82,36 Z" />
+                            <path class="brebes-region" filter="url(#regionDepth)" d="M 88,24 L 98,38 L 106,62 L 136,56 L 166,46 L 188,36 L 196,42 L 188,68 L 194,96 L 182,114 L 186,132 L 154,132 L 146,158 L 152,182 L 128,196 L 144,218 L 162,216 L 178,210 L 184,228 L 176,244 L 210,256 L 236,264 L 216,280 L 188,292 L 172,306 L 154,296 L 134,294 L 116,268 L 88,266 L 76,244 L 38,238 L 22,224 L 36,204 L 56,196 L 66,162 L 54,132 L 52,102 L 68,84 L 74,62 L 82,36 Z" />
 
-                <!-- Efek Bayangan Tebal 3D Pulau/Wilayah -->
-                <filter id="regionDepth" x="-15%" y="-15%" width="130%" height="135%">
-                    <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#04332d" flood-opacity="0.32" />
-                </filter>
-            </defs>
+                            <path class="topo-line" d="M 42,222 Q 75,205 112,228 T 195,268" />
+                            <path class="topo-line" d="M 60,240 Q 105,235 142,262 T 185,292" />
+                            <path class="river-line" d="M 122,52 Q 114,112 118,168 T 158,274" />
+                            <path class="road-line" d="M 55,102 Q 122,95 192,92" />
 
-            <!-- Latar Grid Peta -->
-            <rect x="10" y="20" width="240" height="300" fill="url(#mapGrid)" />
+                            <text x="128" y="38" class="geo-watermark">LAUT JAWA</text>
+                            <text x="126" y="135" class="geo-zone">BREBES TENGAH</text>
+                            <text x="135" y="246" class="geo-zone">DATARAN TINGGI</text>
 
-            <!-- Bayangan Dasar Wilayah (Efek 3D Extrude) -->
-            <path class="brebes-extrude" transform="translate(0, 5)" d="M 88,24 L 98,38 L 106,62 L 136,56 L 166,46 L 188,36 L 196,42 L 188,68 L 194,96 L 182,114 L 186,132 L 154,132 L 146,158 L 152,182 L 128,196 L 144,218 L 162,216 L 178,210 L 184,228 L 176,244 L 210,256 L 236,264 L 216,280 L 188,292 L 172,306 L 154,296 L 134,294 L 116,268 L 88,266 L 76,244 L 38,238 L 22,224 L 36,204 L 56,196 L 66,162 L 54,132 L 52,102 L 68,84 L 74,62 L 82,36 Z" />
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wisata+Hutan+Mangrove+Pandansari+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                                <title>Hutan Mangrove Pandansari</title>
+                                <g class="map-pin" transform="translate(174, 52)">
+                                    <circle r="14" class="pin-radar" />
+                                    <circle r="9.5" class="pin-bg" />
+                                    <path d="M-4,3 L0,-4.5 L4,3 Z M0,3 L0,5" class="pin-icon" />
+                                    <rect x="-34" y="11.5" width="68" height="12.5" rx="4" class="pin-label-bg" />
+                                    <text y="20" text-anchor="middle" class="pin-label">Hutan Mangrove</text>
+                                </g>
+                            </a>
 
-            <!-- Siluet Utama Wilayah Kabupaten Brebes -->
-            <path class="brebes-region" filter="url(#regionDepth)" d="M 88,24 L 98,38 L 106,62 L 136,56 L 166,46 L 188,36 L 196,42 L 188,68 L 194,96 L 182,114 L 186,132 L 154,132 L 146,158 L 152,182 L 128,196 L 144,218 L 162,216 L 178,210 L 184,228 L 176,244 L 210,256 L 236,264 L 216,280 L 188,292 L 172,306 L 154,296 L 134,294 L 116,268 L 88,266 L 76,244 L 38,238 L 22,224 L 36,204 L 56,196 L 66,162 L 54,132 L 52,102 L 68,84 L 74,62 L 82,36 Z" />
+                            <a href="https://www.google.com/maps/search/?api=1&query=Waduk+Malahayu+Banjarharjo+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                                <title>Waduk Malahayu (Banjarharjo)</title>
+                                <g class="map-pin" transform="translate(76, 150)">
+                                    <circle r="14" class="pin-radar delay-1" />
+                                    <circle r="9.5" class="pin-bg" />
+                                    <path d="M-4.5,1 Q-2,-2 0,1 T4.5,1 M-3.5,4 Q0,2 3.5,4" class="pin-icon" />
+                                    <rect x="-35" y="11.5" width="70" height="12.5" rx="4" class="pin-label-bg" />
+                                    <text y="20" text-anchor="middle" class="pin-label">Waduk Malahayu</text>
+                                </g>
+                            </a>
 
-            <!-- Garis Kontur Topografi Pegunungan Selatan & Aliran Sungai Pemali -->
-            <path class="topo-line" d="M 42,222 Q 75,205 112,228 T 195,268" />
-            <path class="topo-line" d="M 60,240 Q 105,235 142,262 T 185,292" />
-            <path class="river-line" d="M 122,52 Q 114,112 118,168 T 158,274" />
-            <path class="road-line" d="M 55,102 Q 122,95 192,92" />
+                            <a href="https://www.google.com/maps/search/?api=1&query=Kalibaya+Park+Gunung+Lio+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                                <title>Kalibaya / Gunung Lio</title>
+                                <g class="map-pin" transform="translate(68, 192)">
+                                    <circle r="14" class="pin-radar delay-2" />
+                                    <circle r="9.5" class="pin-bg" />
+                                    <path d="M-5,4 L-1,-3.5 L2,1 L4,-1.5 L6,4 Z" class="pin-icon" />
+                                    <rect x="-36" y="11.5" width="72" height="12.5" rx="4" class="pin-label-bg" />
+                                    <text y="20" text-anchor="middle" class="pin-label">Kalibaya / Gn. Lio</text>
+                                </g>
+                            </a>
 
-            <!-- Label Wilayah Geografis Halus -->
-            <text x="128" y="38" class="geo-watermark">LAUT JAWA</text>
-            <text x="126" y="135" class="geo-zone">BREBES TENGAH</text>
-            <text x="135" y="246" class="geo-zone">DATARAN TINGGI</text>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Ranto+Canyon+Salem+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                                <title>Ranto Canyon (Salem)</title>
+                                <g class="map-pin" transform="translate(46, 224)">
+                                    <circle r="14" class="pin-radar" />
+                                    <circle r="9.5" class="pin-bg" />
+                                    <path d="M-3,-4.5 C-1,-1 -4,1 -2,4.5 M2,-4.5 C4,-1 1,1 3,4.5" class="pin-icon" />
+                                    <rect x="-30" y="11.5" width="60" height="12.5" rx="4" class="pin-label-bg" />
+                                    <text y="20" text-anchor="middle" class="pin-label">Ranto Canyon</text>
+                                </g>
+                            </a>
 
-            <!-- 1. Hutan Mangrove Pandansari (Brebes Utara) -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Wisata+Hutan+Mangrove+Pandansari+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
-                <title>Hutan Mangrove Pandansari — Ekowisata pesisir &amp; jembatan kayu di utara Brebes (Klik buka Google Maps)</title>
-                <g class="map-pin" transform="translate(174, 52)">
-                    <circle r="14" class="pin-radar" />
-                    <circle r="9.5" class="pin-bg" />
-                    <path d="M-4,3 L0,-4.5 L4,3 Z M0,3 L0,5" class="pin-icon" />
-                    <rect x="-34" y="11.5" width="68" height="12.5" rx="4" class="pin-label-bg" />
-                    <text y="20" text-anchor="middle" class="pin-label">Hutan Mangrove</text>
-                </g>
-            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Curug+Putri+Sirampog+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                                <title>Curug Putri (Sirampog)</title>
+                                <g class="map-pin" transform="translate(198, 256)">
+                                    <circle r="14" class="pin-radar delay-1" />
+                                    <circle r="9.5" class="pin-bg" />
+                                    <path d="M-2.5,-4 L-2.5,3 M0,-4 L0,3 M2.5,-4 L2.5,3 M-4.5,4 L4.5,4" class="pin-icon" />
+                                    <rect x="-27" y="11.5" width="54" height="12.5" rx="4" class="pin-label-bg" />
+                                    <text y="20" text-anchor="middle" class="pin-label">Curug Putri</text>
+                                </g>
+                            </a>
 
-            <!-- 2. Waduk Malahayu (Banjarharjo) -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Waduk+Malahayu+Banjarharjo+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
-                <title>Waduk Malahayu (Banjarharjo) — Wisata danau buatan dengan latar perbukitan hijau</title>
-                <g class="map-pin" transform="translate(76, 150)">
-                    <circle r="14" class="pin-radar delay-1" />
-                    <circle r="9.5" class="pin-bg" />
-                    <path d="M-4.5,1 Q-2,-2 0,1 T4.5,1 M-3.5,4 Q0,2 3.5,4" class="pin-icon" />
-                    <rect x="-35" y="11.5" width="70" height="12.5" rx="4" class="pin-label-bg" />
-                    <text y="20" text-anchor="middle" class="pin-label">Waduk Malahayu</text>
-                </g>
-            </a>
-
-            <!-- 3. Kalibaya / Gunung Lio (Salem / Banjarharjo) -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Kalibaya+Park+Gunung+Lio+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
-                <title>Kalibaya / Gunung Lio — Gardu pandang ketinggian dengan panorama Waduk Malahayu</title>
-                <g class="map-pin" transform="translate(68, 192)">
-                    <circle r="14" class="pin-radar delay-2" />
-                    <circle r="9.5" class="pin-bg" />
-                    <path d="M-5,4 L-1,-3.5 L2,1 L4,-1.5 L6,4 Z" class="pin-icon" />
-                    <rect x="-36" y="11.5" width="72" height="12.5" rx="4" class="pin-label-bg" />
-                    <text y="20" text-anchor="middle" class="pin-label">Kalibaya / Gn. Lio</text>
-                </g>
-            </a>
-
-            <!-- 4. Ranto Canyon (Salem) -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Ranto+Canyon+Salem+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
-                <title>Ranto Canyon (Salem) — Wisata alam tebing ngarai dan susur sungai</title>
-                <g class="map-pin" transform="translate(46, 224)">
-                    <circle r="14" class="pin-radar" />
-                    <circle r="9.5" class="pin-bg" />
-                    <path d="M-3,-4.5 C-1,-1 -4,1 -2,4.5 M2,-4.5 C4,-1 1,1 3,4.5" class="pin-icon" />
-                    <rect x="-30" y="11.5" width="60" height="12.5" rx="4" class="pin-label-bg" />
-                    <text y="20" text-anchor="middle" class="pin-label">Ranto Canyon</text>
-                </g>
-            </a>
-
-            <!-- 5. Curug Putri (Sirampog) -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Curug+Putri+Sirampog+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
-                <title>Curug Putri (Sirampog) — Air terjun alami di kawasan perbukitan asri</title>
-                <g class="map-pin" transform="translate(198, 256)">
-                    <circle r="14" class="pin-radar delay-1" />
-                    <circle r="9.5" class="pin-bg" />
-                    <path d="M-2.5,-4 L-2.5,3 M0,-4 L0,3 M2.5,-4 L2.5,3 M-4.5,4 L4.5,4" class="pin-icon" />
-                    <rect x="-27" y="11.5" width="54" height="12.5" rx="4" class="pin-label-bg" />
-                    <text y="20" text-anchor="middle" class="pin-label">Curug Putri</text>
-                </g>
-            </a>
-
-            <!-- 6. Agrowisata Kaligua & Waduk Penjalin (Paguyangan) -->
-            <a href="https://www.google.com/maps/search/?api=1&query=Agrowisata+Kebun+Teh+Kaligua+Paguyangan+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
-                <title>Agrowisata Kaligua &amp; Waduk Penjalin (Paguyangan) — Perkebunan teh sejuk &amp; Goa Jepang</title>
-                <g class="map-pin" transform="translate(166, 286)">
-                    <circle r="14" class="pin-radar delay-2" />
-                    <circle r="9.5" class="pin-bg" />
-                    <path d="M-4,3 C-4,-2.5 1,-4.5 4.5,-4.5 C4.5,1 1,4 -4,3 Z M-4,3 L2,-2" class="pin-icon" />
-                    <rect x="-38" y="11.5" width="76" height="12.5" rx="4" class="pin-label-bg" />
-                    <text y="20" text-anchor="middle" class="pin-label">Agrowisata Kaligua</text>
-                </g>
-            </a>
-        </svg>
-    </div>
-</div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Agrowisata+Kebun+Teh+Kaligua+Paguyangan+Brebes" target="_blank" rel="noopener noreferrer" class="map-pin-link">
+                                <title>Agrowisata Kaligua (Paguyangan)</title>
+                                <g class="map-pin" transform="translate(166, 286)">
+                                    <circle r="14" class="pin-radar delay-2" />
+                                    <circle r="9.5" class="pin-bg" />
+                                    <path d="M-4,3 C-4,-2.5 1,-4.5 4.5,-4.5 C4.5,1 1,4 -4,3 Z M-4,3 L2,-2" class="pin-icon" />
+                                    <rect x="-38" y="11.5" width="76" height="12.5" rx="4" class="pin-label-bg" />
+                                    <text y="20" text-anchor="middle" class="pin-label">Agrowisata Kaligua</text>
+                                </g>
+                            </a>
+                        </svg>
+                    </div>
+                </div>
             </aside>
 
             <!-- Pembatas Vertikal Kiri -->
@@ -245,15 +236,15 @@
                 </article>
 
                 <div class="bento-card showcase-card">
-                    <img src="./assets/kebun-teh-kaligua-asli.jpg" alt="Kebun Teh Kaligua Brebes" class="showcase-img">
-                    
-                    <span class="badge-top-left">WISATA ALAM &amp; AGROWISATA</span>
+                    <img src="./assets/waduk malahayu.jpg" alt="Waduk Malahayu – Banjarharjo" class="showcase-img">
+
+                    <span class="badge-top-left">WISATA DANAU BUATAN</span>
                     <span class="badge-top-right">Pesona Alam Brebes</span>
 
                     <button type="button" class="slider-btn prev" aria-label="Slide sebelumnya">&#10094;</button>
                     <button type="button" class="slider-btn next" aria-label="Slide berikutnya">&#10095;</button>
 
-                    <div class="badge-bottom-center">KEBUN TEH KALIGUA – BREBES</div>
+                    <div class="badge-bottom-center">WADUK MALAHAYU – BANJARHARJO</div>
                 </div>
             </div>
 
@@ -347,121 +338,405 @@
                 </div>
             </div>
         </section>
-        
 
-            <!-- Pagination Berita -->
-            <div class="berita-pagination" id="berita-pagination">
-                <button type="button" class="news-page-btn" id="news-prev-btn" aria-label="Halaman sebelumnya">&lt;</button>
-                <button type="button" class="news-page-btn active" data-news-page="1">1</button>
-                <button type="button" class="news-page-btn" data-news-page="2">2</button>
-                <button type="button" class="news-page-btn" data-news-page="3">3</button>
-                <button type="button" class="news-page-btn" id="news-next-btn" aria-label="Halaman berikutnya">&gt;</button>
+        <!-- Section 3: Layanan Publik -->
+        <section class="layanan-section" id="layanan-publik" aria-label="Layanan Publik Kabupaten Brebes">
+            <div class="layanan-box">
+                <div class="layanan-grid">
+                    <a href="direktori-instansi.html" class="layanan-card" data-category="pemerintahan">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                <path d="M3 9h18"/>
+                                <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                                <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                            </svg>
+                        </div>
+                        <h3>Direktori Website Instansi</h3>
+                        <p>Akses website resmi instansi Kabupaten Brebes.</p>
+                        <span class="card-link">Kunjungi &rarr;</span>
+                    </a>
+
+                    <a href="https://brebeskab.go.id/index.php/pages/view/viewportal/9" target="_blank" rel="noopener noreferrer" class="layanan-card" data-category="administrasi">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 10.5L12 3l9 7.5"/>
+                                <path d="M5 9.5V20h14V9.5"/>
+                                <path d="M10 20v-6h4v6"/>
+                            </svg>
+                        </div>
+                        <h3>Sistem Informasi Desa</h3>
+                        <p>Informasi desa dan layanan administrasi desa.</p>
+                        <span class="card-link">Kunjungi &rarr;</span>
+                    </a>
+
+                    <a href="feedback.html" class="layanan-card">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                <path d="M8 10h8"/>
+                                <path d="M8 14h5"/>
+                            </svg>
+                        </div>
+                        <h3>Feedback Masyarakat</h3>
+                        <p>Berikan feedback, saran atau pengaduan untuk meningkatkan pelayanan publik di Kabupaten Brebes.</p>
+                        <span class="card-link">Kunjungi &rarr;</span>
+                    </a>
+
+                    <a href="https://dinbudpar.brebeskab.go.id/" target="_blank" rel="noopener noreferrer" class="layanan-card" data-category="semua">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                                <line x1="8" y1="2" x2="8" y2="18"/>
+                                <line x1="16" y1="6" x2="16" y2="22"/>
+                            </svg>
+                        </div>
+                        <h3>Pariwisata Brebes</h3>
+                        <p>Informasi destinasi wisata, tempat rekreasi, dan potensi wisata daerah.</p>
+                        <span class="card-link">Kunjungi &rarr;</span>
+                    </a>
+                </div>
             </div>
-            <!-- Modal Detail Berita -->
-    <div class="news-modal-backdrop" id="news-modal" hidden>
-        <div class="news-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-news-title">
-            <button type="button" class="news-modal-close" id="news-modal-close" aria-label="Tutup berita">&times;</button>
-            <img src="" alt="" class="news-modal-img" id="modal-news-img">
-            <div class="news-modal-body">
-                <span class="news-modal-date" id="modal-news-date"></span>
-                <h3 class="news-modal-title" id="modal-news-title"></h3>
-                <p class="news-modal-content" id="modal-news-content"></p>
-            </div>
-        </div>
-    </div>
         </section>
-<!-- Section: Layanan Publik -->
-<section class="layanan-section" id="layanan-publik" aria-label="Layanan Publik Kabupaten Brebes">
-    <div class="layanan-grid" id="layanan-grid">
-        <!-- Diisi otomatis oleh brebes.js -->
-    </div>
-    <main class="container">
-        <!-- KARTU LAYANAN -->
-        <div class="card-grid">
 
-            <!-- CARD 1 -->
-            <a href="direktori-instansi.html"
-               class="card"
-               data-category="pemerintahan">
+        <!-- Section 4: Berita Utama -->
+        <section class="berita-section" id="berita">
+            <div class="berita-featured">
+                <div class="featured-slider" id="featuredSlider">
+                    <article class="bento-card featured-main is-active"
+                             data-sumber="https://brebeskab.go.id/index.php/content/1/bawa-budaya-dan-umkm-lokal-ke-panggung-nasional-dua-model-cilik-asal-brebes-naresh-dinas-borong-penghargaan-mister-miss-klambi-2026">
+                        <div class="featured-img-wrap">
+                            <img class="featured-img" src="./assets/laman%20berita/berita-utama.png"
+                                 alt="Naresh dan Dinas, model cilik asal Brebes">
+                            <button class="slider-btn prev" type="button" aria-label="Berita sebelumnya">&#10094;</button>
+                            <button class="slider-btn next" type="button" aria-label="Berita berikutnya">&#10095;</button>
+                            <div class="featured-dots">
+                                <button type="button" class="active" aria-label="Slide 1"></button>
+                                <button type="button" aria-label="Slide 2"></button>
+                                <button type="button" aria-label="Slide 3"></button>
+                            </div>
+                        </div>
 
-                <div class="icon">▤</div>
+                        <h3 class="featured-title">Bawa Budaya dan UMKM Lokal ke Panggung Nasional, Dua Model Cilik Asal Brebes Naresh &amp; Dinas Borong Penghargaan Mister Miss Klambi 2026</h3>
 
-                <h3>Direktori Website Instansi</h3>
+                        <div class="featured-meta">
+                            <span class="news-date">01 November 2026</span>
+                            <span class="meta-sep">|</span>
+                            <span class="news-date">17.42 WIB</span>
+                        </div>
 
-                <p>
-                    Akses website resmi instansi
-                    Kabupaten Brebes.
-                </p>
+                        <button class="btn-baca" type="button">Baca Selengkapnya &rsaquo;</button>
 
-                <span class="card-link">Kunjungi →</span>
-            </a>
+                        <div class="berita-isi" hidden>
+                            <p>Dua anak asal Brebes, Naresh dan Dinas, meraih sejumlah penghargaan di ajang nasional Mister Miss Klambi 2026 yang digelar di Yogyakarta pada 24–25 Oktober 2026.</p>
+                            <p>Naresh menjadi juara 1 ICON Miss Klambi kategori Little, sedangkan Dinas meraih gelar Grand Winner kategori Mister beserta beberapa penghargaan tambahan.</p>
+                            <p>Lewat kostum bertema Mbok Jamu serta petani bawang merah dan telur asin, keduanya sekaligus memperkenalkan budaya dan produk unggulan Brebes.</p>
+                        </div>
+                    </article>
 
-            <!-- CARD 2 -->
-            <a href="https://brebeskab.go.id/index.php/pages/view/viewportal/9"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="card"
-               data-category="administrasi">
+                    <article class="bento-card featured-main"
+                             data-sumber="https://brebeskab.go.id/index.php/content/1/pemkab-brebes-percepat-penertiban-kabel-fo-provider-diminta-patuhi-aturan-daerah">
+                        <div class="featured-img-wrap">
+                            <img class="featured-img" src="./assets/laman%20berita/berita-utama1.png"
+                                 alt="Rapat penertiban kabel fiber optik di KPT Brebes">
+                            <button class="slider-btn prev" type="button" aria-label="Berita sebelumnya">&#10094;</button>
+                            <button class="slider-btn next" type="button" aria-label="Berita berikutnya">&#10095;</button>
+                            <div class="featured-dots">
+                                <button type="button" aria-label="Slide 1"></button>
+                                <button type="button" class="active" aria-label="Slide 2"></button>
+                                <button type="button" aria-label="Slide 3"></button>
+                            </div>
+                        </div>
 
-                <div class="icon">⌂</div>
+                        <h3 class="featured-title">Pemkab Brebes Percepat Penertiban Kabel FO, Provider Diminta Patuhi Aturan Daerah</h3>
 
-                <h3>Sistem Informasi Desa</h3>
+                        <div class="featured-meta">
+                            <span class="news-date">03 November 2026</span>
+                            <span class="meta-sep">|</span>
+                            <span class="news-date">14.06 WIB</span>
+                        </div>
 
-                <p>
-                    Informasi desa dan layanan
-                    administrasi desa.
-                </p>
+                        <button class="btn-baca" type="button">Baca Selengkapnya &rsaquo;</button>
 
-                <span class="card-link">Kunjungi →</span>
-            </a>
+                        <div class="berita-isi" hidden>
+                            <p>Pemkab Brebes mendorong percepatan penataan jaringan kabel fiber optik (FO) agar infrastruktur telekomunikasi lebih tertib, aman, dan tidak mengganggu kenyamanan masyarakat. Hal ini dibahas dalam rapat di Kantor Pemerintahan Terpadu pada Senin (2/11/2026).</p>
+                            <p>Bupati Brebes, Hj. Paramitha Widya Kusuma, menegaskan bahwa penertiban perlu segera ditindaklanjuti. Provider diminta mematuhi ketentuan pemanfaatan ruang publik serta kewajiban pajak dan retribusi kepada daerah.</p>
+                            <p>Pemerintah daerah tetap mendukung perluasan akses internet, namun harus sejalan dengan kepatuhan terhadap aturan. Perangkat daerah terkait diminta memperkuat koordinasi, mendata jaringan, dan mengevaluasi kepatuhan provider.</p>
+                        </div>
+                    </article>
 
-            <!-- CARD 3 -->
-            <a href="feedback.html"
-             rel="noopener noreferrer" 
-            class="card">
+                    <article class="bento-card featured-main"
+                             data-sumber="https://brebeskab.go.id/index.php/content/1/perbaikan-jembatan-sitanggal-ditargetkan-rampung-desember-akses-warga-diharapkan-kembali-normal-sebelum-natal">
+                        <div class="featured-img-wrap">
+                            <img class="featured-img" src="./assets/laman%20berita/berita-utama2.png"
+                                 alt="Perbaikan Jembatan Sitanggal di Kecamatan Larangan">
+                            <button class="slider-btn prev" type="button" aria-label="Berita sebelumnya">&#10094;</button>
+                            <button class="slider-btn next" type="button" aria-label="Berita berikutnya">&#10095;</button>
+                            <div class="featured-dots">
+                                <button type="button" aria-label="Slide 1"></button>
+                                <button type="button" aria-label="Slide 2"></button>
+                                <button type="button" class="active" aria-label="Slide 3"></button>
+                            </div>
+                        </div>
 
-                <div class="icon">♧</div>
+                        <h3 class="featured-title">Perbaikan Jembatan Sitanggal Ditargetkan Rampung Desember, Akses Warga Diharapkan Kembali Normal Sebelum Natal</h3>
 
-                <h3>Feedback Masyarakat</h3>
+                        <div class="featured-meta">
+                            <span class="news-date">03 November 2026</span>
+                            <span class="meta-sep">|</span>
+                            <span class="news-date">14.12 WIB</span>
+                        </div>
 
-                <p>
-                    Berikan feedback ,saran atau pengaduan untuk meningkatkan pelayanan publik
-                    di Kabupaten Brebes.
-                </p>
+                        <button class="btn-baca" type="button">Baca Selengkapnya &rsaquo;</button>
 
-                <span class="card-link">Kunjungi →</span>
-            </a>
+                        <div class="berita-isi" hidden>
+                            <p>Perbaikan Jembatan Sitanggal di Kecamatan Larangan ditargetkan selesai pada Desember 2026, sebelum libur Natal, agar akses transportasi warga kembali lancar.</p>
+                            <p>Bupati Brebes meninjau progres pekerjaan dan berkoordinasi dengan Kepala Dinas PU. Ia berharap pengerjaan tepat waktu tanpa mengorbankan kualitas konstruksi dan keselamatan.</p>
+                            <p>Perbaikan ini didukung anggaran bantuan dari Pemerintah Pusat. Warga dan pedagang yang terdampak diharapkan mendukung proses perbaikan hingga selesai.</p>
+                        </div>
+                    </article>
+                </div>
 
-            <!-- CARD 4 -->
-            <a href="https://dinbudpar.brebeskab.go.id/"
-                target="_blank"
-               class="card"
-               rel="noopener noreferrer"
-               data-category="semua">
+                <div class="featured-side">
+                    <article class="news-card" tabindex="0" role="button"
+                             data-sumber="https://brebeskab.go.id/index.php/content/1/mengisi-hari-santri-dengan-kepedulian-bakti-sosial-di-desa-kemukten-jangkau-anak-anak-hingga-lansia">
+                        <div class="news-thumb-box">
+                            <img src="./assets/laman%20berita/berita-1.png" alt="Bakti sosial Hari Santri di Desa Kemukten">
+                        </div>
+                        <div class="news-content">
+                            <h4 class="news-title">Mengisi Hari Santri dengan Kepedulian, Bakti Sosial di Desa Kemukten Jangkau Anak-anak hingga Lansia</h4>
+                            <span class="news-date">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                01 November 2026
+                            </span>
+                        </div>
+                        <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                        <div class="berita-isi" hidden>
+                            <p>Berita ini mengenai kegiatan bakti sosial di Desa Kemukten dalam rangka memperingati Hari Santri, yang menjangkau warga dari anak-anak hingga lansia.</p>
+                        </div>
+                    </article>
 
-                <div class="icon">▧</div>
+                    <article class="news-card" tabindex="0" role="button"
+                             data-sumber="https://brebeskab.go.id/index.php/content/1/percepat-penurunan-stunting-pemkab-brebes-perkuat-kolaborasi-lintas-sektor">
+                        <div class="news-thumb-box">
+                            <img src="./assets/laman%20berita/berita-2.png" alt="Penurunan stunting di Brebes">
+                        </div>
+                        <div class="news-content">
+                            <h4 class="news-title">Percepat Penurunan Stunting, Pemkab Brebes Perkuat Kolaborasi Lintas Sektor</h4>
+                            <span class="news-date">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                29 Oktober 2026
+                            </span>
+                        </div>
+                        <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                        <div class="berita-isi" hidden>
+                            <p>Berita ini mengenai upaya Pemkab Brebes mempercepat penurunan stunting dengan memperkuat kerja sama berbagai sektor.</p>
+                        </div>
+                    </article>
 
-                <h3>Pariwisata Brebes</h3>
+                    <article class="news-card" tabindex="0" role="button"
+                             data-sumber="https://brebeskab.go.id/index.php/content/1/bea-cukai-tegal-dan-pemkab-brebes-musnahkan-529-juta-batang-rokok-ilegal-dan-432-liter-mmea-senilai-rp793-miliar">
+                        <div class="news-thumb-box">
+                            <img src="./assets/laman%20berita/berita-3.png" alt="Pemusnahan rokok ilegal di Brebes">
+                        </div>
+                        <div class="news-content">
+                            <h4 class="news-title">Bea Cukai Tegal dan Pemkab Brebes Musnahkan 5,29 Juta Batang Rokok Ilegal dan 43,2 Liter MMEA Senilai Rp7,93 Miliar</h4>
+                            <span class="news-date">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                                29 Oktober 2026
+                            </span>
+                        </div>
+                        <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                        <div class="berita-isi" hidden>
+                            <p>Berita ini mengenai pemusnahan barang ilegal oleh Bea Cukai Tegal bersama Pemkab Brebes, berupa rokok dan minuman beralkohol (MMEA) dengan nilai sekitar Rp7,93 miliar.</p>
+                        </div>
+                    </article>
+                </div>
 
-                <p>
-                    Informasi destinasi wisata, tempat rekreasi,
-                    dan potensi wisata daerah.
-                </p>
+                <a href="./berita.html#berita-lainnya" class="btn-lainnya" id="btnLainnya">Buka berita lainnya &rarr;</a>
+            </div>
+        </section>
 
-                <span class="card-link">Kunjungi →</span>
-            </a>
+        <!-- Footer menyatu di dalam dashboard-wrapper -->
+        <div id="footer-placeholder"></div>
+    </div><!-- /dashboard-wrapper -->
 
+    <!-- Modal Detail Berita -->
+    <div class="news-modal-backdrop" id="newsModal" hidden>
+        <div class="news-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="news-modal-close" id="newsModalClose" type="button" aria-label="Tutup berita">&times;</button>
+            <img class="news-modal-img" id="modalImg" src="" alt="">
+            <div class="news-modal-body">
+                <span class="news-modal-date" id="modalDate"></span>
+                <h3 class="news-modal-title" id="modalTitle"></h3>
+                <p class="news-modal-content" id="modalContent"></p>
+            </div>
         </div>
-
-    </main>
-</section>
     </div>
-<!-- FOOTER -->
-    <div id="footer-placeholder"></div>
 
     <script src="./footer.js"></script>
-
     <script src="./brebes.js"></script>
+    <script src="./berita.js"></script>
+    <script>
+    (function () {
+        const input = document.getElementById("portalSearchInput");
+        const btn = document.getElementById("btnPortalCari");
+        const dropdown = document.getElementById("portalSearchDropdown");
+        if (!input || !btn || !dropdown) return;
 
+        const quickLinks = [
+            { title: "Transparansi Anggaran & APBD", category: "Halaman", url: "./transparansi.html" },
+            { title: "Direktori Website Instansi", category: "Layanan Publik", selector: "#layanan-publik" },
+            { title: "Sistem Informasi Desa", category: "Layanan Publik", selector: "#layanan-publik" },
+            { title: "Feedback Masyarakat & Pengaduan", category: "Layanan Publik", selector: "#layanan-publik" },
+            { title: "Pariwisata Brebes", category: "Layanan Publik", selector: "#layanan-publik" },
+            { title: "Profil Wilayah & Peta Wisata Brebes", category: "Mengenal Brebes", selector: "#tentang-brebes" },
+            { title: "Data Penduduk, Luas Wilayah & Kecamatan", category: "Statistik Daerah", selector: "#tentang-brebes" },
+            { title: "Berita & Informasi Publik Terkini", category: "Informasi Publik", selector: "#berita" }
+        ];
+
+        function resetHighlight() {
+            document.querySelectorAll("#layanan-publik a, #layanan-publik .card, #layanan-publik .layanan-card, #berita article, #berita .news-card, #berita .featured-main, #tentang-brebes .bento-card")
+                .forEach((el) => {
+                    el.style.outline = "";
+                    el.style.boxShadow = "";
+                    el.style.opacity = "";
+                });
+        }
+
+        function jalankanPencarian(langsungLompat = false) {
+            const q = input.value.trim().toLowerCase();
+            resetHighlight();
+
+            if (!q) {
+                dropdown.hidden = true;
+                dropdown.innerHTML = "";
+                return;
+            }
+
+            const semuaKartu = [
+                ...document.querySelectorAll("#layanan-publik a, #layanan-publik .card, #layanan-publik .layanan-card, #berita article, #berita .news-card, #berita .featured-main, #tentang-brebes .bento-card")
+            ];
+
+            const cocokKartu = [];
+            semuaKartu.forEach((el) => {
+                const teks = (el.innerText || el.textContent || "").toLowerCase();
+                if (teks.includes(q)) {
+                    el.style.outline = "3px solid #e2ba6e";
+                    el.style.boxShadow = "0 0 0 5px rgba(226, 186, 110, 0.35)";
+                    el.style.opacity = "1";
+                    cocokKartu.push(el);
+                } else {
+                    el.style.opacity = "0.45";
+                }
+            });
+
+            const cocokMenu = quickLinks.filter(
+                (item) => item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)
+            );
+
+            dropdown.innerHTML = "";
+
+            if (cocokMenu.length === 0 && cocokKartu.length === 0) {
+                dropdown.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:#526e68;">Tidak ditemukan hasil untuk "<strong>' + input.value.trim() + '</strong>"</div>';
+            } else {
+                cocokMenu.forEach((item) => {
+                    const row = document.createElement("button");
+                    row.type = "button";
+                    row.style.cssText = "width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-family:inherit;text-align:left;color:#075b53;";
+                    row.innerHTML = '<span style="font-size:12px;font-weight:700;">' + item.title + '</span><span style="font-size:10px;background:#e3efe9;padding:3px 8px;border-radius:10px;font-weight:700;">' + item.category + '</span>';
+                    row.onmouseenter = () => (row.style.background = "#f0f7f4");
+                    row.onmouseleave = () => (row.style.background = "transparent");
+                    row.onclick = () => {
+                        dropdown.hidden = true;
+                        if (item.url) {
+                            window.location.href = item.url;
+                        } else if (item.selector) {
+                            document.querySelector(item.selector)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }
+                    };
+                    dropdown.appendChild(row);
+                });
+
+                cocokKartu.slice(0, 4).forEach((card) => {
+                    const judul = card.querySelector("h2, h3, h4, .stat-label")?.innerText.trim() || "Konten Terkait";
+                    const row = document.createElement("button");
+                    row.type = "button";
+                    row.style.cssText = "width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-family:inherit;text-align:left;color:#075b53;";
+                    row.innerHTML = '<span style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + judul + '</span><span style="font-size:10px;color:#526e68;flex-shrink:0;">Lihat &rarr;</span>';
+                    row.onmouseenter = () => (row.style.background = "#f0f7f4");
+                    row.onmouseleave = () => (row.style.background = "transparent");
+                    row.onclick = () => {
+                        dropdown.hidden = true;
+                        card.scrollIntoView({ behavior: "smooth", block: "center" });
+                    };
+                    dropdown.appendChild(row);
+                });
+            }
+
+            dropdown.hidden = false;
+
+            if (langsungLompat) {
+                if (cocokMenu[0]?.url) {
+                    window.location.href = cocokMenu[0].url;
+                } else if (cocokKartu[0]) {
+                    dropdown.hidden = true;
+                    cocokKartu[0].scrollIntoView({ behavior: "smooth", block: "center" });
+                }
+            }
+        }
+
+        input.addEventListener("input", () => jalankanPencarian(false));
+        input.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                jalankanPencarian(true);
+            }
+        });
+        btn.addEventListener("click", () => jalankanPencarian(true));
+
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".search-wrapper")) {
+                dropdown.hidden = true;
+            }
+        });
+
+        // Pastikan klik navbar INFORMASI PUBLIK (#berita) langsung scroll ke Section 4
+        const navItems = document.querySelectorAll(".navbar .nav-item");
+        const infoLink = [...navItems].find((el) => el.getAttribute("href") === "#berita");
+        const beritaSection = document.getElementById("berita");
+
+        if (infoLink && beritaSection) {
+            infoLink.addEventListener("click", function (e) {
+                e.preventDefault();
+                navItems.forEach((item) => item.classList.remove("active"));
+                infoLink.classList.add("active");
+                beritaSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                history.replaceState(null, "", "#berita");
+            });
+        }
+    })();
+    </script>
+    <script>
+(function () {
+    const btn = document.getElementById("scrollTopBtn");
+    if (!btn) return;
+
+    function cekPosisiGulir() {
+        const posisiY = window.scrollY || document.documentElement.scrollTop || 0;
+        btn.hidden = posisiY < 320;
+    }
+
+    window.addEventListener("scroll", cekPosisiGulir, { passive: true });
+    cekPosisiGulir();
+
+    btn.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+})();
+</script>
 </body>
 </html>

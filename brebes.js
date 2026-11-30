@@ -665,3 +665,60 @@ filterButtons.forEach(button => {
     });
 
 });
+
+(function () {
+    const form = document.getElementById("portalSearchForm");
+    const input = document.getElementById("portalSearchInput");
+    if (!form || !input) return;
+
+    const searchableItems = [
+        ...document.querySelectorAll(
+            "#layanan-publik .layanan-card, #berita .featured-main, #berita .news-card, #tentang-brebes .bento-card"
+        )
+    ];
+
+    function clearHighlights() {
+        searchableItems.forEach((el) => {
+            el.classList.remove("search-match", "search-dimmed");
+        });
+    }
+
+    function runInternalSearch(rawQuery) {
+        const query = rawQuery.trim().toLowerCase();
+        clearHighlights();
+
+        if (!query) return;
+
+        if (query.includes("transparansi") || query.includes("anggaran") || query.includes("apbd")) {
+            window.location.href = "./transparansi.html";
+            return;
+        }
+
+        let firstMatch = null;
+
+        searchableItems.forEach((el) => {
+            const text = el.innerText.toLowerCase();
+            if (text.includes(query)) {
+                el.classList.add("search-match");
+                if (!firstMatch) firstMatch = el;
+            } else {
+                el.classList.add("search-dimmed");
+            }
+        });
+
+        if (firstMatch) {
+            firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    }
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        runInternalSearch(input.value);
+    });
+
+    input.addEventListener("input", function () {
+        if (!input.value.trim()) {
+            clearHighlights();
+        }
+    });
+})();

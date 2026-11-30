@@ -744,3 +744,32 @@ body {
         text-align: center;
     }
 }
+
+/* Kontras tombol "Buka berita lainnya →" di atas latar hijau gelap */
+#btnLainnya,
+.btn-lainnya {
+    background-color: #ffffff !important;
+    color: #06483f !important;
+    border: 2px solid #e2ba6e !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+#btnLainnya:hover,
+.btn-lainnya:hover {
+    background-color: #e2ba6e !important;
+    color: #06483f !important;
+    border-color: #ffffff !important;
+}
+
+/* Panah pada kartu berita samping (.news-arrow-btn) lebih tebal & tepat di tengah */
+.news-arrow-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    text-shadow: 0.4px 0 currentColor, -0.4px 0 currentColor !important;
+}
