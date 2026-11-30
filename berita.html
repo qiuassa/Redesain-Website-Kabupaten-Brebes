@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita - Portal Resmi Pemerintah Kabupaten Brebes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./berita.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Navbar -->
+        <header class="navbar">
+            <div class="logo-container">
+                <img class="logo-img" src="./assets/logo-brebes.webp" alt="Lambang Kabupaten Brebes">
+                <span class="tag-kabupaten">KABUPATEN BREBES</span>
+            </div>
+
+            
+<nav class="nav-menu" aria-label="Navigasi utama">
+    <a href="./brebes.html#mengenal" class="nav-item">
+        MENGENAL BREBES <span class="chevron" aria-hidden="true"></span>
+    </a>
+
+    <a href="./brebes.html#layanan-publik" class="nav-item">
+        LAYANAN PUBLIK <span class="chevron" aria-hidden="true"></span>
+    </a>
+
+    <a href="./berita.html" class="nav-item active">
+        INFORMASI PUBLIK <span class="chevron" aria-hidden="true"></span>
+    </a>
+
+    <a href="./transparansi.html" class="nav-item">
+        TRANSPARANSI <span class="chevron" aria-hidden="true"></span>
+    </a>
+</nav>
+
+
+
+            <div class="toggle-container">
+                <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Ganti mode tampilan gelap atau terang">
+                <label for="theme-toggle" class="toggle-switch" title="Ganti Tema"></label>
+            </div>
+        </header>
+
+<!-- ================= BERITA UTAMA ================= -->
+<section class="berita-section" id="berita">
+    <div class="berita-featured">
+
+        <!-- Slider: 3 berita utama (tampil satu per satu) -->
+        <div class="featured-slider" id="featuredSlider">
+
+            <!-- Berita utama 1 -->
+            <article class="bento-card featured-main is-active"
+                     data-sumber="https://brebeskab.go.id/index.php/content/1/bawa-budaya-dan-umkm-lokal-ke-panggung-nasional-dua-model-cilik-asal-brebes-naresh-dinas-borong-penghargaan-mister-miss-klambi-2026">
+                <div class="featured-img-wrap">
+                    <img class="featured-img" src="./assets/laman%20berita/berita-utama.png"
+                         alt="Naresh dan Dinas, model cilik asal Brebes">
+                    <button class="slider-btn prev" type="button" aria-label="Berita sebelumnya">&#10094;</button>
+                    <button class="slider-btn next" type="button" aria-label="Berita berikutnya">&#10095;</button>
+                    <div class="featured-dots">
+                        <button type="button" class="active" aria-label="Slide 1"></button>
+                        <button type="button" aria-label="Slide 2"></button>
+                        <button type="button" aria-label="Slide 3"></button>
+                    </div>
+                </div>
+
+                <h3 class="featured-title">Bawa Budaya dan UMKM Lokal ke Panggung Nasional, Dua Model Cilik Asal Brebes Naresh &amp; Dinas Borong Penghargaan Mister Miss Klambi 2026</h3>
+
+                <div class="featured-meta">
+                    <span class="news-date">01 November 2026</span>
+                    <span class="meta-sep">|</span>
+                    <span class="news-date">17.42 WIB</span>
+                </div>
+
+                <button class="btn-baca" type="button">Baca Selengkapnya &rsaquo;</button>
+
+                <!-- Isi berita (tidak tampil di halaman, hanya di modal). Satu <p> = satu paragraf -->
+                <div class="berita-isi" hidden>
+                    <p>Dua anak asal Brebes, Naresh dan Dinas, meraih sejumlah penghargaan di ajang nasional Mister Miss Klambi 2026 yang digelar di Yogyakarta pada 24–25 Oktober 2026.</p>
+                    <p>Naresh menjadi juara 1 ICON Miss Klambi kategori Little, sedangkan Dinas meraih gelar Grand Winner kategori Mister beserta beberapa penghargaan tambahan.</p>
+                    <p>Lewat kostum bertema Mbok Jamu serta petani bawang merah dan telur asin, keduanya sekaligus memperkenalkan budaya dan produk unggulan Brebes.</p>
+                </div>
+            </article>
+
+            <!-- Berita utama 2: Kabel FO -->
+            <article class="bento-card featured-main"
+                     data-sumber="https://brebeskab.go.id/index.php/content/1/pemkab-brebes-percepat-penertiban-kabel-fo-provider-diminta-patuhi-aturan-daerah">
+                <div class="featured-img-wrap">
+                    <img class="featured-img" src="./assets/laman%20berita/berita-utama1.png"
+                         alt="Rapat penertiban kabel fiber optik di KPT Brebes">
+                    <button class="slider-btn prev" type="button" aria-label="Berita sebelumnya">&#10094;</button>
+                    <button class="slider-btn next" type="button" aria-label="Berita berikutnya">&#10095;</button>
+                    <div class="featured-dots">
+                        <button type="button" aria-label="Slide 1"></button>
+                        <button type="button" class="active" aria-label="Slide 2"></button>
+                        <button type="button" aria-label="Slide 3"></button>
+                    </div>
+                </div>
+
+                <h3 class="featured-title">Pemkab Brebes Percepat Penertiban Kabel FO, Provider Diminta Patuhi Aturan Daerah</h3>
+
+                <div class="featured-meta">
+                    <span class="news-date">03 November 2026</span>
+                    <span class="meta-sep">|</span>
+                    <span class="news-date">14.06 WIB</span>
+                </div>
+
+                <button class="btn-baca" type="button">Baca Selengkapnya &rsaquo;</button>
+
+                <div class="berita-isi" hidden>
+                    <p>Pemkab Brebes mendorong percepatan penataan jaringan kabel fiber optik (FO) agar infrastruktur telekomunikasi lebih tertib, aman, dan tidak mengganggu kenyamanan masyarakat. Hal ini dibahas dalam rapat di Kantor Pemerintahan Terpadu pada Senin (2/11/2026).</p>
+                    <p>Bupati Brebes, Hj. Paramitha Widya Kusuma, menegaskan bahwa penertiban perlu segera ditindaklanjuti. Provider diminta mematuhi ketentuan pemanfaatan ruang publik serta kewajiban pajak dan retribusi kepada daerah.</p>
+                    <p>Pemerintah daerah tetap mendukung perluasan akses internet, namun harus sejalan dengan kepatuhan terhadap aturan. Perangkat daerah terkait diminta memperkuat koordinasi, mendata jaringan, dan mengevaluasi kepatuhan provider.</p>
+                </div>
+            </article>
+
+            <!-- Berita utama 3: Jembatan Sitanggal -->
+            <article class="bento-card featured-main"
+                     data-sumber="https://brebeskab.go.id/index.php/content/1/perbaikan-jembatan-sitanggal-ditargetkan-rampung-desember-akses-warga-diharapkan-kembali-normal-sebelum-natal">
+                <div class="featured-img-wrap">
+                    <img class="featured-img" src="./assets/laman%20berita/berita-utama2.png"
+                         alt="Perbaikan Jembatan Sitanggal di Kecamatan Larangan">
+                    <button class="slider-btn prev" type="button" aria-label="Berita sebelumnya">&#10094;</button>
+                    <button class="slider-btn next" type="button" aria-label="Berita berikutnya">&#10095;</button>
+                    <div class="featured-dots">
+                        <button type="button" aria-label="Slide 1"></button>
+                        <button type="button" aria-label="Slide 2"></button>
+                        <button type="button" class="active" aria-label="Slide 3"></button>
+                    </div>
+                </div>
+
+                <h3 class="featured-title">Perbaikan Jembatan Sitanggal Ditargetkan Rampung Desember, Akses Warga Diharapkan Kembali Normal Sebelum Natal</h3>
+
+                <div class="featured-meta">
+                    <span class="news-date">03 November 2026</span>
+                    <span class="meta-sep">|</span>
+                    <span class="news-date">14.12 WIB</span>
+                </div>
+
+                <button class="btn-baca" type="button">Baca Selengkapnya &rsaquo;</button>
+
+                <div class="berita-isi" hidden>
+                    <p>Perbaikan Jembatan Sitanggal di Kecamatan Larangan ditargetkan selesai pada Desember 2026, sebelum libur Natal, agar akses transportasi warga kembali lancar.</p>
+                    <p>Bupati Brebes meninjau progres pekerjaan dan berkoordinasi dengan Kepala Dinas PU. Ia berharap pengerjaan tepat waktu tanpa mengorbankan kualitas konstruksi dan keselamatan.</p>
+                    <p>Perbaikan ini didukung anggaran bantuan dari Pemerintah Pusat. Warga dan pedagang yang terdampak diharapkan mendukung proses perbaikan hingga selesai.</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Tiga berita samping -->
+        <div class="featured-side">
+
+            <article class="news-card" tabindex="0" role="button"
+                     data-sumber="https://brebeskab.go.id/index.php/content/1/mengisi-hari-santri-dengan-kepedulian-bakti-sosial-di-desa-kemukten-jangkau-anak-anak-hingga-lansia">
+                <div class="news-thumb-box">
+                    <img src="./assets/laman%20berita/berita-1.png" alt="Bakti sosial Hari Santri di Desa Kemukten">
+                </div>
+                <div class="news-content">
+                    <h4 class="news-title">Mengisi Hari Santri dengan Kepedulian, Bakti Sosial di Desa Kemukten Jangkau Anak-anak hingga Lansia</h4>
+                    <span class="news-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        01 November 2026
+                    </span>
+                </div>
+                <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                <div class="berita-isi" hidden>
+                    <p>Berita ini mengenai kegiatan bakti sosial di Desa Kemukten dalam rangka memperingati Hari Santri, yang menjangkau warga dari anak-anak hingga lansia.</p>
+                </div>
+            </article>
+
+            <article class="news-card" tabindex="0" role="button"
+                     data-sumber="https://brebeskab.go.id/index.php/content/1/percepat-penurunan-stunting-pemkab-brebes-perkuat-kolaborasi-lintas-sektor">
+                <div class="news-thumb-box">
+                    <img src="./assets/laman%20berita/berita-2.png" alt="Penurunan stunting di Brebes">
+                </div>
+                <div class="news-content">
+                    <h4 class="news-title">Percepat Penurunan Stunting, Pemkab Brebes Perkuat Kolaborasi Lintas Sektor</h4>
+                    <span class="news-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        29 Oktober 2026
+                    </span>
+                </div>
+                <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                <div class="berita-isi" hidden>
+                    <p>Berita ini mengenai upaya Pemkab Brebes mempercepat penurunan stunting dengan memperkuat kerja sama berbagai sektor.</p>
+                </div>
+            </article>
+
+            <article class="news-card" tabindex="0" role="button"
+                     data-sumber="https://brebeskab.go.id/index.php/content/1/bea-cukai-tegal-dan-pemkab-brebes-musnahkan-529-juta-batang-rokok-ilegal-dan-432-liter-mmea-senilai-rp793-miliar">
+                <div class="news-thumb-box">
+                    <img src="./assets/laman%20berita/berita-3.png" alt="Pemusnahan rokok ilegal di Brebes">
+                </div>
+                <div class="news-content">
+                    <h4 class="news-title">Bea Cukai Tegal dan Pemkab Brebes Musnahkan 5,29 Juta Batang Rokok Ilegal dan 43,2 Liter MMEA Senilai Rp7,93 Miliar</h4>
+                    <span class="news-date">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                        29 Oktober 2026
+                    </span>
+                </div>
+                <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                <div class="berita-isi" hidden>
+                    <p>Berita ini mengenai pemusnahan barang ilegal oleh Bea Cukai Tegal bersama Pemkab Brebes, berupa rokok dan minuman beralkohol (MMEA) dengan nilai sekitar Rp7,93 miliar.</p>
+                </div>
+            </article>
+        </div>
+
+        <a href="#berita-lainnya" class="btn-lainnya" id="btnLainnya">Buka berita lainnya &rarr;</a>
+    </div>
+</section>
+
+<!-- ================= BERITA LAINNYA (2 halaman, 6 berita per halaman) ================= -->
+<section class="berita-section" id="berita-lainnya" hidden>
+    <a href="#berita" class="btn-kembali" id="btnKembali">&larr; Kembali ke berita utama</a>
+
+    <!-- ===== HALAMAN 1 ===== -->
+    <div class="berita-grid berita-halaman" id="halaman-1">
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/panen-raya-jagung-di-wlahar-petani-didorong-tingkatkan-produktivitas-dan-pendapatan">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/panenraya.png" alt="Panen Raya Jagung di Wlahar, Petani Didorong Tingkatkan Produktivitas dan Pendapatan" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Panen Raya Jagung di Wlahar, Petani Didorong Tingkatkan Produktivitas dan Pendapatan</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    29 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Panen raya jagung di Desa Wlahar, Kecamatan Larangan, dirangkaikan dengan Expo Jagung Pendekar Sakti pada Rabu (28/10/2026) dan dihadiri Wakil Bupati Brebes.</p>
+                <p>Petani didorong meningkatkan produktivitas dan menjaga kualitas hasil panen, memanfaatkan harga jagung yang sedang baik, serta mengelola biaya produksi agar pendapatan lebih optimal.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/digitalisasi-pembayaran-daerah-brebes-diperluas-warga-didorong-nikmati-layanan-yang-lebih-mudah-dan-transparan">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/digitalisasi.png" alt="Digitalisasi Pembayaran Daerah Brebes Diperluas, Warga Didorong Nikmati Layanan yang Lebih Mudah dan Transparan" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Digitalisasi Pembayaran Daerah Brebes Diperluas, Warga Didorong Nikmati Layanan yang Lebih Mudah dan Transparan</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    27 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Pemkab Brebes memperluas pembayaran digital, antara lain pajak bumi dan bangunan lewat kode QR, QRIS di 17 pasar daerah, serta retribusi sampah dan wisata. Hal ini dibahas dalam High Level Meeting Elektronifikasi Transaksi Pemerintah Daerah.</p>
+                <p>Porsi transaksi nontunai diperkirakan naik dari 35 persen pada 2023 menjadi 82 persen pada 2026, dan peta jalan digitalisasi disusun hingga 2030.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/libatkan-komunitas-kreatif-dinkominfotik-brebes-perluas-edukasi-pencegahan-rokok-ilegal">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/komunitaskreatif.png" alt="Libatkan Komunitas Kreatif, Dinkominfotik Brebes Perluas Edukasi Pencegahan Rokok Ilegal" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Libatkan Komunitas Kreatif, Dinkominfotik Brebes Perluas Edukasi Pencegahan Rokok Ilegal</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    27 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Dinkominfotik Brebes menggelar sosialisasi rokok ilegal untuk 50 peserta dari komunitas seni, sineas, dan konten kreator di Grand Dian Hotel Brebes pada Selasa (27/10/2026).</p>
+                <p>Narasumber dari Bea Cukai Tegal dan Satpol PP menjelaskan ciri rokok ilegal, sanksinya, dan peran masyarakat. Para peserta diharapkan menyebarkan edukasi lewat karya kreatif dan media digital.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/becak-listrik-bawa-harapan-baru-bagi-sugiman-pengayuh-becak-berusia-70-tahun-di-brebes">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/becaklistrik.png" alt="Becak Listrik Bawa Harapan Baru bagi Sugiman, Pengayuh Becak Berusia 70 Tahun di Brebes" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Becak Listrik Bawa Harapan Baru bagi Sugiman, Pengayuh Becak Berusia 70 Tahun di Brebes</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    26 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Sugiman, pengayuh becak berusia 70 tahun di Kelurahan Brebes, menerima bantuan becak listrik dan merasa terbantu karena tenaganya tak lagi sekuat dulu.</p>
+                <p>Para penerima mengikuti pelatihan di halaman KPT Brebes tentang cara mengoperasikan, mengisi daya, merawat kendaraan, dan menjaga keselamatan berlalu lintas.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/hari-sumpah-pemuda-di-brebes-pengabdian-linmas-hingga-ketahanan-pangan-diperkuat">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/sumpahpemuda.png" alt="Hari Sumpah Pemuda di Brebes, Pengabdian Linmas hingga Ketahanan Pangan Diperkuat" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Hari Sumpah Pemuda di Brebes, Pengabdian Linmas hingga Ketahanan Pangan Diperkuat</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    29 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Peringatan Hari Sumpah Pemuda ke-98 di halaman KPT Brebes pada Rabu (28/10/2026) diisi penyerahan premi asuransi bagi anggota Satlinmas, pembagian bibit cabai, dan pemusnahan rokok ilegal.</p>
+                <p>Sekda Brebes mengajak masyarakat mewujudkan semangat Sumpah Pemuda lewat pengabdian, kepedulian, dan gotong royong.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/pemkab-brebes-perkuat-pembangunan-responsif-gender-pastikan-manfaatnya-dirasakan-masyarakat">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/pemkabbrebes.png" alt="Pemkab Brebes Perkuat Pembangunan Responsif Gender, Pastikan Manfaatnya Dirasakan Masyarakat" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Pemkab Brebes Perkuat Pembangunan Responsif Gender, Pastikan Manfaatnya Dirasakan Masyarakat</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    23 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Pemkab Brebes memperkuat pengarusutamaan gender melalui perencanaan berbasis data dan penganggaran responsif gender. Hal ini disampaikan dalam verifikasi lapangan penilaian Penghargaan Parahita Ekapraya 2026 pada Jumat (23/10/2026).</p>
+                <p>Indeks Pembangunan Gender Brebes tercatat 87,61 pada 2024 dengan target 89,21 pada 2029.</p>
+            </div>
+        </article>
+    </div>
+
+    <!-- ===== HALAMAN 2 ===== -->
+    <div class="berita-grid berita-halaman" id="halaman-2" hidden>
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/senyum-siti-hanifah-hingga-harapan-mahasiswa-bantuan-baznas-brebes-menjangkau-warga">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/berita-lainnya-7.png" alt="Senyum Siti Hanifah hingga Harapan Mahasiswa, Bantuan Baznas Brebes Menjangkau Warga" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Senyum Siti Hanifah hingga Harapan Mahasiswa, Bantuan Baznas Brebes Menjangkau Warga</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    26 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Baznas Kabupaten Brebes menyalurkan berbagai bantuan, mulai dari kaki dan tangan palsu untuk 20 penerima, beasiswa Satu Keluarga Satu Sarjana untuk 65 mahasiswa, bantuan rumah tidak layak huni, hingga air bersih bagi warga terdampak kekeringan.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/bukan-sekadar-unggah-kegiatan-medsos-pemkab-brebes-didorong-jadi-sumber-informasi-yang-berguna-bagi-warga">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/berita-lainnya-8.png" alt="Bukan Sekadar Unggah Kegiatan, Medsos Pemkab Brebes Didorong Jadi Sumber Informasi yang Berguna bagi Warga" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Bukan Sekadar Unggah Kegiatan, Medsos Pemkab Brebes Didorong Jadi Sumber Informasi yang Berguna bagi Warga</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    23 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Dinkominfotik Brebes membekali admin media sosial perangkat daerah agar konten yang dibagikan lebih informatif, humanis, dan menjawab kebutuhan warga, termasuk memanfaatkan data dan kecerdasan buatan.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/aset-bank-brebes-tumbuh-21-persen-perkuat-dukungan-bagi-ekonomi-masyarakat">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/berita-lainnya-9.png" alt="Aset Bank Brebes Tumbuh 21 Persen, Perkuat Dukungan bagi Ekonomi Masyarakat" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Aset Bank Brebes Tumbuh 21 Persen, Perkuat Dukungan bagi Ekonomi Masyarakat</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    23 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Dalam peringatan HUT ke-75, PT BPR Bank Brebes melaporkan aset naik dari Rp115 miliar menjadi Rp139 miliar. Tabungan dan dana nasabah juga tumbuh, sementara rasio kredit bermasalah membaik.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/267-ribu-batang-rokok-ilegal-ditindak-di-brebes-masyarakat-diajak-aktif-melapor">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/berita-lainnya-10.png" alt="267 Ribu Batang Rokok Ilegal Ditindak di Brebes, Masyarakat Diajak Aktif Melapor" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">267 Ribu Batang Rokok Ilegal Ditindak di Brebes, Masyarakat Diajak Aktif Melapor</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    21 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Satpol PP Brebes bersama Bea Cukai Tegal menindak 267.380 batang rokok ilegal hingga minggu kedua Oktober 2026 dan mengajak warga ikut melapor jika mengetahui peredarannya.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/respons-aspirasi-warga-pemkab-brebes-kawal-penanganan-titik-kritis-banjir-sungai-babakan">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/berita-lainnya-11.png" alt="Respons Aspirasi Warga, Pemkab Brebes Kawal Penanganan Titik Kritis Banjir Sungai Babakan" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Respons Aspirasi Warga, Pemkab Brebes Kawal Penanganan Titik Kritis Banjir Sungai Babakan</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    21 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>Pemkab Brebes dan BBWS Cimanuk-Cisanggarung menyiapkan proyek penanganan banjir Sungai Babakan senilai Rp270 miliar untuk 2026 sampai 2028, dengan prioritas pada titik-titik paling kritis.</p>
+            </div>
+        </article>
+
+        <article class="news-card" tabindex="0" role="button"
+                 data-sumber="https://brebeskab.go.id/index.php/content/1/cegah-perundungan-dari-rumah-pkk-brebes-diajak-jadi-penggerak-perlindungan-anak-dan-ketahanan-keluarga">
+            <div class="news-thumb-box">
+                <img src="./assets/laman%20berita/berita-lainnya-12.png" alt="Cegah Perundungan dari Rumah, PKK Brebes Diajak Jadi Penggerak Perlindungan Anak dan Ketahanan Keluarga" loading="lazy">
+            </div>
+            <div class="news-content">
+                <h4 class="news-title">Cegah Perundungan dari Rumah, PKK Brebes Diajak Jadi Penggerak Perlindungan Anak dan Ketahanan Keluarga</h4>
+                <span class="news-date">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    19 Oktober 2026
+                </span>
+            </div>
+            <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+            <div class="berita-isi" hidden>
+                <p>TP PKK Brebes mengajak para kader lebih peka terhadap persoalan keluarga dan mencegah perundungan anak, lewat evaluasi 10 Program Pokok PKK dan sosialisasi Keluarga Sadar Hukum.</p>
+            </div>
+        </article>
+    </div>
+
+    <!-- Tombol halaman -->
+    <div class="berita-pagination" id="beritaPagination">
+        <button class="news-page-btn arrow" data-go="prev" type="button" disabled>&#10094;</button>
+        <button class="news-page-btn active" data-go="1" type="button">1</button>
+        <button class="news-page-btn" data-go="2" type="button">2</button>
+        <button class="news-page-btn arrow" data-go="next" type="button">&#10095;</button>
+    </div>
+</section>
+
+    </div><!-- /dashboard-wrapper -->
+
+<!-- ================= MODAL DETAIL BERITA ================= -->
+<div class="news-modal-backdrop" id="newsModal" hidden>
+    <div class="news-modal-card" role="dialog"
+         aria-modal="true" aria-labelledby="modalTitle">
+
+        <button class="news-modal-close" id="newsModalClose"
+                type="button" aria-label="Tutup berita">
+            &times;
+        </button>
+
+        <img class="news-modal-img" id="modalImg" src="" alt="">
+
+        <div class="news-modal-body">
+            <span class="news-modal-date" id="modalDate"></span>
+            <h3 class="news-modal-title" id="modalTitle"></h3>
+            <p class="news-modal-content" id="modalContent"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= PEMANGGILAN JAVASCRIPT ================= -->
+<script src="./berita.js"></script>
+
+</body>
+</html>
