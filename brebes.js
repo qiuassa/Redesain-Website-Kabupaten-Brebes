@@ -680,3 +680,16 @@ filterButtons.forEach(button => {
     });
 
 });
+
+// Klik kartu yang halaman tujuannya belum dibuat
+cards.forEach(card => {
+    card.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const cardTitle = this.querySelector("h3").textContent;
+
+        alert("Halaman " + cardTitle + " sedang dikembangkan.");
+
+    });
+});
