@@ -64,6 +64,8 @@ body {
 }
 
 body {
+    min-width: 320px;
+    background: var(--color-frame-end);
     color: var(--color-green);
     font-family: Inter, Arial, sans-serif;
 }
@@ -1534,3 +1536,568 @@ body,
         height: 40px;
     }
 }
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   PANEL UTAMA
+========================= */
+.container {
+    background-color: #b4cfc1;
+    border-radius: 20px;
+    padding: 30px 25px;
+    min-height: 550px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 35px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* =========================
+   BAGIAN KIRI
+========================= */
+.left-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* FILTER / TAB */
+.filter-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.filter-menu button {
+    border: none;
+    background-color: #ffffff;
+    color: #315f55;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-menu button:hover {
+    background-color: #dcebe4;
+}
+
+.filter-menu button.active {
+    background-color: #0c5044;
+    color: white;
+}
+
+/* GRID CARD */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+/* CARD */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    min-height: 190px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* ICON CARD */
+.icon {
+    width: 38px;
+    height: 38px;
+    background-color: #edf4f0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+/* JUDUL CARD */
+.card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 13px;
+    margin-bottom: 7px;
+    color: #164c42;
+}
+
+/* DESKRIPSI CARD */
+.card p {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #78899a;
+    margin-bottom: 12px;
+}
+
+/* LINK CARD */
+.card a {
+    color: #164c42;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   BAGIAN KANAN
+========================= */
+.right-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 5px 10px;
+}
+
+.small-title {
+    font-size: 9px;
+    font-weight: bold;
+    color: #164c42;
+}
+
+.header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    color: #164c42;
+}
+
+.header p {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #667f8b;
+}
+
+/* =========================
+   KATEGORI
+========================= */
+.category-section h4 {
+    font-size: 10px;
+    color: #164c42;
+    margin-bottom: 10px;
+}
+
+/* LIST KATEGORI */
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ITEM KATEGORI */
+.category-item {
+    background-color: #ffffff;
+    border-radius: 12px;
+    min-height: 68px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-item:hover {
+    background-color: #f0f8f3;
+    transform: translateX(8px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.category-item:active {
+    transform: scale(0.98);
+}
+
+/* ICON KATEGORI */
+.category-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    background-color: #edf4f0;
+    border: 1px solid #e0ebe5;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    color: #164c42;
+}
+
+/* TEKS KATEGORI */
+.category-text {
+    flex: 1;
+}
+
+.category-text h3 {
+    font-size: 12px;
+    color: #164c42;
+    margin-bottom: 5px;
+}
+
+.category-text p {
+    font-size: 10px;
+    color: #78899a;
+    line-height: 1.5;
+}
+
+/* PANAH */
+.category-item .arrow {
+    font-size: 22px;
+    color: #8ba1b4;
+    margin-left: auto;
+    margin-right: 3px;
+    transition: transform 0.3s ease;
+}
+
+.category-item:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* =========================
+   LINK TPAD DAN IPKD
+========================= */
+.agency-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.agency-links a {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #164c42;
+    text-decoration: none;
+    font-size: 11px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.agency-links a:hover {
+    background-color: #0c5044;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   EFEK FOKUS LINK
+========================= */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #0c5044;
+    outline-offset: 3px;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .right-section {
+        width: 100%;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+}
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    .container {
+        padding: 20px 15px;
+        border-radius: 15px;
+    }
+
+    .filter-menu button {
+        padding: 7px 11px;
+        font-size: 10px;
+    }
+
+    .card-grid {
+        gap: 10px;
+    }
+
+    .card {
+        min-height: 175px;
+        padding: 13px 7px;
+    }
+
+    .card h3 {
+        font-size: 12px;
+    }
+
+    .card p {
+        font-size: 10px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .category-item {
+        padding: 10px;
+    }
+}
+
+/* BAGIAN AKSES INFORMASI KEUANGAN */
+.agency-section h4 {
+    font-size: 10px;
+    color: #164c42;
+    margin-bottom: 10px;
+}
+
+.agency-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.agency-links a {
+    background-color: #ffffff;
+    border-radius: 12px;
+    min-height: 85px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #164c42;
+    transition: 0.3s;
+}
+
+.agency-links a:hover {
+    background-color: #f0f8f3;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.agency-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    background-color: #edf4f0;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.agency-text {
+    flex: 1;
+}
+
+.agency-text strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.agency-text small {
+    display: block;
+    font-size: 9px;
+    line-height: 1.5;
+    color: #78899a;
+}
+
+.agency-links .arrow {
+    font-size: 20px;
+    color: #8ba1b4;
+}
+
+@media (max-width: 480px) {
+    .agency-links {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   MERAPIKAN BAGIAN KANAN
+========================= */
+
+/* Naikkan posisi judul dan rapatkan jarak */
+.right-section {
+    gap: 12px;
+}
+
+.header {
+    padding: 0 10px;
+    margin-top: -5px;
+}
+
+.header h1 {
+    margin-top: 4px;
+    margin-bottom: 6px;
+    font-size: 23px;
+}
+
+.header p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* Rapatkan jarak kategori */
+.category-section {
+    margin-top: 0;
+}
+
+.category-section h4 {
+    margin-bottom: 8px;
+}
+
+/* Samakan bentuk TPAD dan IPKD dengan kategori lain */
+.agency-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.agency-links a {
+    width: 100%;
+    min-height: 68px;
+    padding: 12px;
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Ikon TPAD dan IPKD */
+.agency-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+}
+
+/* Tulisan TPAD dan IPKD */
+.agency-text {
+    flex: 1;
+}
+
+.agency-text strong {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.agency-text small {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Panah di sebelah kanan */
+.agency-links .arrow {
+    margin-left: auto;
+    font-size: 22px;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .agency-links a {
+        min-height: 65px;
+    }
+}
+
+/* =========================
+   POSISI 4 CARD BAGIAN KIRI
+========================= */
+
+.left-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Pusatkan kelompok card */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 740px;
+    margin: auto;
+}
+
+/* Samakan ukuran card */
+.card {
+    width: 100%;
+    min-height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 850px) {
+    .left-section {
+        justify-content: center;
+    }
+
+    .card-grid {
+        max-width: 650px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .card {
+        min-height: 175px;
+    }
+}
+

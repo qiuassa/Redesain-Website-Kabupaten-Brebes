@@ -1,0 +1,296 @@
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0c463c;
+    color: #164c42;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* =========================
+   CONTAINER UTAMA
+========================= */
+.page-container {
+    max-width: 1250px;
+    min-height: 550px;
+    margin: auto;
+    padding: 35px;
+    background-color: #b4cfc1;
+    border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   HEADER
+========================= */
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* LINK KEMBALI */
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #104e43;
+    margin-bottom: 35px;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #547f70;
+    transform: translateX(-4px);
+}
+
+/* LABEL HEADER */
+.header-label {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #52796e;
+    margin-bottom: 10px;
+}
+
+/* JUDUL */
+.page-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    line-height: 1.4;
+    color: #164c42;
+    margin-bottom: 8px;
+}
+
+/* DESKRIPSI HEADER */
+.header-description {
+    font-size: 12px;
+    color: #667f8b;
+    line-height: 1.6;
+}
+
+/* =========================
+   KONTEN DIREKTORI
+========================= */
+.directory-content {
+    width: 100%;
+    flex: 1;
+}
+
+.directory-section {
+    width: 100%;
+}
+
+/* GRID CARD */
+.agency-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+
+    max-width: 850px;
+    width: 100%;
+    margin: auto;
+}
+
+/* =========================
+   CARD KEUANGAN
+========================= */
+.agency-detail-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    transition: 0.3s;
+}
+
+.agency-detail-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ICON CARD */
+.agency-detail-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    background-color: #edf4f0;
+    border: 1px solid #e0ebe5;
+    border-radius: 13px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 25px;
+    color: #164c42;
+}
+
+/* INFORMASI CARD */
+.agency-detail-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* JUDUL CARD */
+.agency-detail-info h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: #164c42;
+    margin-bottom: 10px;
+}
+
+/* DESKRIPSI CARD */
+.agency-detail-info p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #78899a;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   LINK TPAD DAN IPKD
+========================= */
+.agency-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.agency-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 55px;
+    padding: 13px 16px;
+
+    background-color: #f2f7f4;
+    border: 1px solid #e0ebe5;
+    border-radius: 10px;
+
+    color: #164c42;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.6;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.agency-links a:hover {
+    background-color: #0c5044;
+    color: #ffffff;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.directory-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(22, 76, 66, 0.15);
+}
+
+.directory-footer p {
+    font-size: 10px;
+    color: #667f8b;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media (max-width: 850px) {
+    .page-container {
+        padding: 28px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .agency-detail-grid {
+        max-width: 100%;
+    }
+}
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    .page-container {
+        padding: 22px 15px;
+        border-radius: 15px;
+        min-height: 550px;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .back-link {
+        margin-bottom: 25px;
+        font-size: 11px;
+    }
+
+    .page-header h1 {
+        font-size: 21px;
+    }
+
+    .header-description {
+        font-size: 11px;
+    }
+
+    .agency-detail-card {
+        padding: 18px 14px;
+        gap: 12px;
+    }
+
+    .agency-detail-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+
+    .agency-detail-info h3 {
+        font-size: 15px;
+    }
+
+    .agency-detail-info p {
+        font-size: 11px;
+    }
+
+    .agency-links a {
+        font-size: 10px;
+        padding: 12px;
+    }
+
+    .directory-footer {
+        margin-top: 30px;
+    }
+}
