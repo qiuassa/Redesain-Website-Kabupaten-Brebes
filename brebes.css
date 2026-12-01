@@ -57,7 +57,7 @@ html {
 
 body {
     min-width: 320px;
-    background: var(--color-page);
+    background: var(--color-frame-end);
     color: var(--color-green);
     font-family: Inter, Arial, sans-serif;
 }
@@ -1729,16 +1729,6 @@ html, body {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-/* =========================
-   BODY
-========================= */
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #0c463c;
-    padding: 15px;
-    color: #164c42;
 }
 
 /* =========================
