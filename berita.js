@@ -1,208 +1,194 @@
-/* =====================================================
-   BERITA KABUPATEN BREBES  (versi: isi berita ada di HTML)
+document.addEventListener("DOMContentLoaded", () => {
+    /* ================= 1. SLIDER BERITA UTAMA ================= */
+    const mainSlides = Array.from(document.querySelectorAll("#featuredSlider .featured-main"));
+    let currentMainSlide = Math.max(0, mainSlides.findIndex((el) => el.classList.contains("is-active")));
 
-   File ini hanya mengurus:
-   1. Jendela detail berita (modal)
-   2. Slider berita utama
-   3. Pindah laman: Berita Utama <-> Berita Lainnya
-   4. Tombol halaman (1 dan 2) di Berita Lainnya
+    function showMainSlide(index) {
+        if (!mainSlides.length) return;
+        currentMainSlide = (index + mainSlides.length) % mainSlides.length;
 
-   Foto, judul, tanggal, dan isi berita ditulis di berita.html
-===================================================== */
-
-const $ = (id) => document.getElementById(id);
-
-/* ================= MODAL DETAIL ================= */
-
-const modal = $("newsModal");
-
-function bukaModal(item) {
-    if (!modal || !item) return;
-
-    const gambar = $("modalImg");
-    gambar.style.display = "";
-    gambar.onerror = () => { gambar.style.display = "none"; };
-    gambar.src = item.img;
-    gambar.alt = item.judul;
-
-    $("modalDate").textContent =
-        item.tanggal + (item.jam ? " | " + item.jam : "");
-    $("modalTitle").textContent = item.judul;
-    $("modalContent").textContent = item.isi;
-
-    /* Tombol ke artikel asli (jika ada sumbernya) */
-    const body = $("modalContent").parentNode;
-    body.querySelector(".news-sumber")?.remove();
-
-    if (item.sumber) {
-        const a = document.createElement("a");
-        a.className = "news-sumber";
-        a.href = item.sumber;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = "Baca berita lengkap di situs resmi \u2192";
-        body.appendChild(a);
+        mainSlides.forEach((slide, idx) => {
+            const active = idx === currentMainSlide;
+            slide.classList.toggle("is-active", active);
+            slide.querySelectorAll(".featured-dots button").forEach((dot, dIdx) => {
+                dot.classList.toggle("active", dIdx === currentMainSlide);
+            });
+        });
     }
 
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-}
-
-function tutupModal() {
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
-}
-
-if (modal) {
-    $("newsModalClose")?.addEventListener("click", tutupModal);
-
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal) tutupModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") tutupModal();
-    });
-}
-
-/* Mengubah elemen berita di HTML menjadi data untuk modal */
-function ambilItem(el) {
-    const tgl = el.querySelectorAll(".news-date");
-    const paragraf = [...el.querySelectorAll(".berita-isi p")]
-        .map((p) => p.textContent.trim());
-
-    return {
-        img: el.querySelector("img").getAttribute("src"),
-        judul: el.querySelector(".featured-title, .news-title").textContent.trim(),
-        tanggal: tgl[0] ? tgl[0].textContent.trim() : "",
-        jam: tgl[1] ? tgl[1].textContent.trim() : "",
-        isi: paragraf.join("\n\n"),
-        sumber: el.dataset.sumber
-    };
-}
-
-/* ================= SLIDER BERITA UTAMA ================= */
-
-const slides = [...document.querySelectorAll("#featuredSlider .featured-main")];
-let idxUtama = 0;
-let timerUtama;
-
-function tampilUtama(i) {
-    idxUtama = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => s.classList.toggle("is-active", n === idxUtama));
-}
-
-function mulaiAutoSlide() {
-    clearInterval(timerUtama);
-    timerUtama = setInterval(() => tampilUtama(idxUtama + 1), 6000);
-}
-
-slides.forEach((slide) => {
-    slide.querySelector(".prev").addEventListener("click", () => {
-        tampilUtama(idxUtama - 1);
-        mulaiAutoSlide();
-    });
-
-    slide.querySelector(".next").addEventListener("click", () => {
-        tampilUtama(idxUtama + 1);
-        mulaiAutoSlide();
-    });
-
-    slide.querySelectorAll(".featured-dots button").forEach((dot, n) => {
-        dot.addEventListener("click", () => {
-            tampilUtama(n);
-            mulaiAutoSlide();
+    mainSlides.forEach((slide) => {
+        slide.querySelector(".slider-btn.prev")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showMainSlide(currentMainSlide - 1);
+        });
+        slide.querySelector(".slider-btn.next")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showMainSlide(currentMainSlide + 1);
+        });
+        slide.querySelectorAll(".featured-dots button").forEach((dot, dIdx) => {
+            dot.addEventListener("click", (e) => {
+                e.stopPropagation();
+                showMainSlide(dIdx);
+            });
         });
     });
 
-    /* Klik foto, judul, atau tombol -> buka modal */
-    slide.querySelectorAll(".featured-img, .featured-title, .btn-baca").forEach((el) => {
-        el.addEventListener("click", () => bukaModal(ambilItem(slide)));
+    /* ================= 2. BUKA / TUTUP BERITA LAINNYA & SLIDE HALAMAN ================= */
+    const sectionUtama = document.getElementById("berita");
+    const sectionLainnya = document.getElementById("berita-lainnya");
+    const btnLainnya = document.getElementById("btnLainnya");
+    const btnKembali = document.getElementById("btnKembali");
+
+    const pages = Array.from(document.querySelectorAll("#berita-lainnya .berita-halaman"));
+    const paginationWrap = document.getElementById("beritaPagination");
+    const slideIndicator = document.getElementById("slideIndicator");
+    let currentLainnyaPage = 1;
+
+    function goToLainnyaPage(pageNum, animate = true) {
+        if (!pages.length) return;
+        const totalPages = pages.length;
+        currentLainnyaPage = Math.min(Math.max(1, pageNum), totalPages);
+
+        pages.forEach((pageEl, idx) => {
+            const isTarget = idx === currentLainnyaPage - 1;
+            pageEl.hidden = !isTarget;
+            pageEl.classList.toggle("is-active", isTarget);
+            if (isTarget && animate) {
+                pageEl.classList.remove("slide-enter");
+                void pageEl.offsetWidth;
+                pageEl.classList.add("slide-enter");
+            }
+        });
+
+        if (slideIndicator) {
+            slideIndicator.textContent = `Halaman ${currentLainnyaPage} dari ${totalPages}`;
+        }
+
+        if (paginationWrap) {
+            const prevBtn = paginationWrap.querySelector('[data-go="prev"]');
+            const nextBtn = paginationWrap.querySelector('[data-go="next"]');
+            const numBtns = paginationWrap.querySelectorAll("[data-go]:not(.arrow)");
+
+            if (prevBtn) prevBtn.disabled = currentLainnyaPage <= 1;
+            if (nextBtn) nextBtn.disabled = currentLainnyaPage >= totalPages;
+
+            numBtns.forEach((btn) => {
+                btn.classList.toggle("active", Number(btn.dataset.go) === currentLainnyaPage);
+            });
+        }
+    }
+
+    function bukaBeritaLainnya(startPage = 1) {
+        if (!sectionLainnya) return;
+        sectionLainnya.hidden = false;
+        if (sectionUtama) sectionUtama.hidden = true;
+        goToLainnyaPage(startPage, true);
+        sectionLainnya.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function tutupBeritaLainnya() {
+        if (!sectionLainnya) return;
+        sectionLainnya.hidden = true;
+        if (sectionUtama) sectionUtama.hidden = false;
+        sectionUtama?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    btnLainnya?.addEventListener("click", (e) => {
+        e.preventDefault();
+        bukaBeritaLainnya(1);
     });
-});
 
-if (slides.length) mulaiAutoSlide();
+    btnKembali?.addEventListener("click", (e) => {
+        e.preventDefault();
+        tutupBeritaLainnya();
+    });
 
-/* ================= KARTU BERITA (3 samping + semua Berita Lainnya) ================= */
+    paginationWrap?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-go]");
+        if (!btn || btn.disabled) return;
+        const target = btn.dataset.go;
 
-document.querySelectorAll(".news-card").forEach((kartu) => {
-    const buka = () => bukaModal(ambilItem(kartu));
+        if (target === "prev") goToLainnyaPage(currentLainnyaPage - 1, true);
+        else if (target === "next") goToLainnyaPage(currentLainnyaPage + 1, true);
+        else goToLainnyaPage(Number(target), true);
 
-    kartu.addEventListener("click", buka);
+        sectionLainnya?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
-    kartu.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            buka();
+    // Jika dibuka langsung dengan hash #berita-lainnya
+    if (window.location.hash === "#berita-lainnya") {
+        bukaBeritaLainnya(1);
+    } else {
+        goToLainnyaPage(1, false);
+    }
+
+    /* ================= 3. MODAL DETAIL BERITA ================= */
+    const modal = document.getElementById("newsModal");
+    const modalClose = document.getElementById("newsModalClose");
+    const modalImg = document.getElementById("modalImg");
+    const modalDate = document.getElementById("modalDate");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalContent = document.getElementById("modalContent");
+
+    function openNewsModal(card) {
+        if (!modal || !card) return;
+        const img = card.querySelector("img");
+        const title = card.querySelector(".featured-title, .news-title");
+        const date = card.querySelector(".featured-meta .news-date, .news-date");
+        const isiParagraphs = Array.from(card.querySelectorAll(".berita-isi p"))
+            .map((p) => p.textContent.trim())
+            .filter(Boolean);
+
+        if (modalImg && img) {
+            modalImg.src = img.currentSrc || img.src;
+            modalImg.alt = img.alt || "";
+        }
+        if (modalDate) modalDate.textContent = date ? date.textContent.trim() : "";
+        if (modalTitle) modalTitle.textContent = title ? title.textContent.trim() : "";
+        if (modalContent) {
+            modalContent.innerHTML = isiParagraphs.length
+                ? isiParagraphs.map((t) => `<p>${t}</p>`).join("")
+                : "";
+        }
+
+        modal.hidden = false;
+    }
+
+    document.addEventListener("click", (e) => {
+        const bacaBtn = e.target.closest(".btn-baca");
+        if (bacaBtn) {
+            const card = bacaBtn.closest("article");
+            openNewsModal(card);
+            return;
+        }
+
+        const arrowBtn = e.target.closest(".news-arrow-btn");
+        if (arrowBtn) {
+            e.stopPropagation();
+            openNewsModal(arrowBtn.closest(".news-card"));
+            return;
+        }
+
+        const card = e.target.closest(".news-card");
+        if (card) {
+            openNewsModal(card);
         }
     });
-});
 
-/* ================= HALAMAN 1 DAN 2 DI BERITA LAINNYA ================= */
-
-const daftarHalaman = [...document.querySelectorAll(".berita-halaman")];
-let halaman = 1;
-
-function tampilHalaman(n) {
-    halaman = Math.max(1, Math.min(n, daftarHalaman.length));
-
-    daftarHalaman.forEach((h, i) => { h.hidden = i !== halaman - 1; });
-
-    document.querySelectorAll("#beritaPagination [data-go]").forEach((tombol) => {
-        const go = tombol.dataset.go;
-
-        if (go === "prev") tombol.disabled = halaman === 1;
-        else if (go === "next") tombol.disabled = halaman === daftarHalaman.length;
-        else tombol.classList.toggle("active", Number(go) === halaman);
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.matches(".news-card")) {
+            e.preventDefault();
+            openNewsModal(e.target);
+        } else if (e.key === "Escape" && modal && !modal.hidden) {
+            modal.hidden = true;
+        }
     });
-}
 
-$("beritaPagination")?.addEventListener("click", (e) => {
-    const tombol = e.target.closest("button[data-go]");
-    if (!tombol || tombol.disabled) return;
+    modalClose?.addEventListener("click", () => {
+        if (modal) modal.hidden = true;
+    });
 
-    const go = tombol.dataset.go;
-
-    if (go === "prev") tampilHalaman(halaman - 1);
-    else if (go === "next") tampilHalaman(halaman + 1);
-    else tampilHalaman(Number(go));
-});
-
-tampilHalaman(1);
-
-/* ================= PINDAH LAMAN: BERITA UTAMA <-> BERITA LAINNYA ================= */
-
-const sectionUtama = $("berita");
-const sectionLainnya = $("berita-lainnya");
-
-function bukaBeritaLainnya() {
-    if (!sectionUtama || !sectionLainnya) return;
-    sectionUtama.hidden = true;
-    sectionLainnya.hidden = false;
-    sectionLainnya.scrollIntoView({ block: "start" });
-}
-
-function kembaliKeUtama() {
-    if (!sectionUtama || !sectionLainnya) return;
-    sectionLainnya.hidden = true;
-    sectionUtama.hidden = false;
-    sectionUtama.scrollIntoView({ block: "start" });
-}
-
-$("btnLainnya")?.addEventListener("click", (e) => {
-    e.preventDefault();
-    bukaBeritaLainnya();
-});
-
-/* Tombol Kembali + menu navbar "Informasi Publik" (href="./berita.html").
-   Karena sudah di halaman berita, menu ini cukup kembali ke berita utama. */
-document.querySelectorAll('a[href="#berita"], a[href="./berita.html"]').forEach((a) => {
-    a.addEventListener("click", (e) => {
-        e.preventDefault();
-        kembaliKeUtama();
+    modal?.addEventListener("click", (e) => {
+        if (e.target === modal) modal.hidden = true;
     });
 });
-
-/* Jika halaman dibuka langsung dengan alamat ...#berita-lainnya */
-if (location.hash === "#berita-lainnya") bukaBeritaLainnya();

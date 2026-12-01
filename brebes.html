@@ -21,12 +21,6 @@
             <div class="logo-container">
                 <img class="logo-img" src="./assets/logo-brebes.webp" alt="Lambang Kabupaten Brebes">
                 <span class="tag-kabupaten">KABUPATEN BREBES</span>
-                <!-- Tombol Gulir ke Atas -->
-<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Gulir ke atas" title="Kembali ke atas" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 15l-6-6-6 6" />
-    </svg>
-</button>
             </div>
 
             <nav class="nav-menu" aria-label="Navigasi utama">
@@ -52,8 +46,8 @@
                 <span class="line"></span>
             </div>
 
-            <div class="search-wrapper" style="position: relative; width: min(100%, 480px); margin-bottom: 28px; z-index: 30;">
-                <div class="search-bar" id="portalSearchBox" role="search" style="margin-bottom: 0; width: 100%;">
+            <div class="search-wrapper">
+                <div class="search-bar" id="portalSearchBox" role="search">
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                         <circle cx="10.8" cy="10.8" r="6.3" />
                         <path d="m16 16 4.5 4.5" />
@@ -63,7 +57,7 @@
                 </div>
 
                 <!-- Dropdown hasil pencarian instan -->
-                <div id="portalSearchDropdown" hidden style="position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #ffffff; border: 1.5px solid rgba(7, 91, 83, 0.2); border-radius: 14px; box-shadow: 0 12px 28px rgba(0,0,0,0.18); max-height: 260px; overflow-y: auto; text-align: left; padding: 6px; z-index: 40;"></div>
+                <div id="portalSearchDropdown" class="search-dropdown" hidden></div>
             </div>
 
             <div class="gallery-cards">
@@ -235,17 +229,17 @@
                     </p>
                 </article>
 
-                <div class="bento-card showcase-card">
-                    <img src="./assets/waduk malahayu.jpg" alt="Waduk Malahayu – Banjarharjo" class="showcase-img">
+                <div class="bento-card showcase-card" id="showcaseSlider">
+    <img src="./assets/waduk malahayu.jpg" alt="Waduk Malahayu – Banjarharjo" class="showcase-img" id="showcaseImg">
 
-                    <span class="badge-top-left">WISATA DANAU BUATAN</span>
-                    <span class="badge-top-right">Pesona Alam Brebes</span>
+    <span class="badge-top-left" id="showcaseBadgeLeft">WISATA DANAU BUATAN</span>
+    <span class="badge-top-right" id="showcaseBadgeRight">Pesona Alam Brebes</span>
 
-                    <button type="button" class="slider-btn prev" aria-label="Slide sebelumnya">&#10094;</button>
-                    <button type="button" class="slider-btn next" aria-label="Slide berikutnya">&#10095;</button>
+    <button type="button" class="slider-btn prev" id="showcasePrev" aria-label="Slide sebelumnya">&#10094;</button>
+    <button type="button" class="slider-btn next" id="showcaseNext" aria-label="Slide berikutnya">&#10095;</button>
 
-                    <div class="badge-bottom-center">WADUK MALAHAYU – BANJARHARJO</div>
-                </div>
+    <div class="badge-bottom-center" id="showcaseCaption">WADUK MALAHAYU – BANJARHARJO</div>
+</div>
             </div>
 
             <!-- Pembatas Vertikal Kanan -->
@@ -342,59 +336,136 @@
         <!-- Section 3: Layanan Publik -->
         <section class="layanan-section" id="layanan-publik" aria-label="Layanan Publik Kabupaten Brebes">
             <div class="layanan-box">
-                <div class="layanan-grid">
-                    <a href="direktori-instansi.html" class="layanan-card" data-category="pemerintahan">
-                        <div class="icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="16" rx="2"/>
-                                <path d="M3 9h18"/>
-                                <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
-                                <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
-                            </svg>
-                        </div>
-                        <h3>Direktori Website Instansi</h3>
-                        <p>Akses website resmi instansi Kabupaten Brebes.</p>
-                        <span class="card-link">Kunjungi &rarr;</span>
-                    </a>
+                <div class="layanan-split-layout">
 
-                    <a href="https://brebeskab.go.id/index.php/pages/view/viewportal/9" target="_blank" rel="noopener noreferrer" class="layanan-card" data-category="administrasi">
-                        <div class="icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 10.5L12 3l9 7.5"/>
-                                <path d="M5 9.5V20h14V9.5"/>
-                                <path d="M10 20v-6h4v6"/>
-                            </svg>
-                        </div>
-                        <h3>Sistem Informasi Desa</h3>
-                        <p>Informasi desa dan layanan administrasi desa.</p>
-                        <span class="card-link">Kunjungi &rarr;</span>
-                    </a>
+                    <!-- Kolom Kiri: 4 Kartu Layanan Utama -->
+                    <div class="layanan-grid">
+                        <a href="dinas-badan.html" class="layanan-card" data-category="pemerintahan">
+                            <div class="icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <path d="M3 9h18"/>
+                                    <circle cx="7" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                                    <circle cx="10" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </div>
+                            <h3>Direktori Website Instansi</h3>
+                            <p>Akses website resmi instansi Kabupaten Brebes (Dinas &amp; Badan, Kecamatan, Puskesmas, Keuangan).</p>
+                            <span class="card-link">Kunjungi &rarr;</span>
+                        </a>
 
-                    <a href="feedback.html" class="layanan-card">
-                        <div class="icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                                <path d="M8 10h8"/>
-                                <path d="M8 14h5"/>
-                            </svg>
-                        </div>
-                        <h3>Feedback Masyarakat</h3>
-                        <p>Berikan feedback, saran atau pengaduan untuk meningkatkan pelayanan publik di Kabupaten Brebes.</p>
-                        <span class="card-link">Kunjungi &rarr;</span>
-                    </a>
+                        <a href="https://brebeskab.go.id/index.php/pages/view/viewportal/9" target="_blank" rel="noopener noreferrer" class="layanan-card" data-category="administrasi">
+                            <div class="icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 10.5L12 3l9 7.5"/>
+                                    <path d="M5 9.5V20h14V9.5"/>
+                                    <path d="M10 20v-6h4v6"/>
+                                </svg>
+                            </div>
+                            <h3>Sistem Informasi Desa</h3>
+                            <p>Informasi desa dan layanan administrasi desa di Kabupaten Brebes.</p>
+                            <span class="card-link">Kunjungi &rarr;</span>
+                        </a>
 
-                    <a href="https://dinbudpar.brebeskab.go.id/" target="_blank" rel="noopener noreferrer" class="layanan-card" data-category="semua">
-                        <div class="icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
-                                <line x1="8" y1="2" x2="8" y2="18"/>
-                                <line x1="16" y1="6" x2="16" y2="22"/>
-                            </svg>
+                        <a href="aduan-aspirasi.html" class="layanan-card" data-category="aspirasi">
+                            <div class="icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    <path d="M8 10h8"/>
+                                    <path d="M8 14h5"/>
+                                </svg>
+                            </div>
+                            <h3>Layanan Publik Brebes</h3>
+                            <p>Berikan feedback, saran atau pengaduan untuk meningkatkan pelayanan publik di Kabupaten Brebes.</p>
+                            <span class="card-link">Kunjungi &rarr;</span>
+                        </a>
+
+                        <a href="https://dinbudpar.brebeskab.go.id/" target="_blank" rel="noopener noreferrer" class="layanan-card" data-category="wisata">
+                            <div class="icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                                    <line x1="8" y1="2" x2="8" y2="18"/>
+                                    <line x1="16" y1="6" x2="16" y2="22"/>
+                                </svg>
+                            </div>
+                            <h3>Pariwisata Brebes</h3>
+                            <p>Informasi destinasi wisata, tempat rekreasi, dan potensi wisata daerah.</p>
+                            <span class="card-link">Kunjungi &rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Kolom Kanan: Direktori Website Instansi -->
+                    <aside class="instansi-panel" aria-label="Direktori Website Instansi Kabupaten Brebes">
+                        <div class="instansi-header">
+                            <span class="instansi-kicker">WEBSITE LAYANAN PENGGABUNGAN</span>
+                            <h2 class="instansi-title">Direktori Website Instansi</h2>
+                            <p class="instansi-subtitle">Temukan berbagai website resmi instansi dan lembaga pemerintah di Kabupaten Brebes.</p>
                         </div>
-                        <h3>Pariwisata Brebes</h3>
-                        <p>Informasi destinasi wisata, tempat rekreasi, dan potensi wisata daerah.</p>
-                        <span class="card-link">Kunjungi &rarr;</span>
-                    </a>
+
+                        <div class="instansi-section-label">
+                            <span class="instansi-bar" aria-hidden="true"></span>
+                            <span>PILIH KATEGORI INSTANSI</span>
+                        </div>
+
+                        <div class="instansi-list">
+                            <a href="dinas-badan.html" class="instansi-item">
+                                <span class="instansi-item-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                        <path d="M3 9h18"/>
+                                    </svg>
+                                </span>
+                                <span class="instansi-item-text">
+                                    <strong>Dinas dan Badan</strong>
+                                    <small>Website Dinas Pendidikan, Dinas Kesehatan, Dinas Sosial, dan lainnya.</small>
+                                </span>
+                                <span class="instansi-chevron" aria-hidden="true">&rsaquo;</span>
+                            </a>
+
+                            <a href="kecamatan.html" class="instansi-item">
+                                <span class="instansi-item-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 10.5L12 3l9 7.5"/>
+                                        <path d="M5 9.5V20h14V9.5"/>
+                                    </svg>
+                                </span>
+                                <span class="instansi-item-text">
+                                    <strong>Kecamatan</strong>
+                                    <small>Website Kecamatan di Kabupaten Brebes.</small>
+                                </span>
+                                <span class="instansi-chevron" aria-hidden="true">&rsaquo;</span>
+                            </a>
+
+                            <a href="puskesmas.html" class="instansi-item">
+                                <span class="instansi-item-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M12 8v8M8 12h8"/>
+                                    </svg>
+                                </span>
+                                <span class="instansi-item-text">
+                                    <strong>Puskesmas</strong>
+                                    <small>Website dan informasi fasilitas kesehatan.</small>
+                                </span>
+                                <span class="instansi-chevron" aria-hidden="true">&rsaquo;</span>
+                            </a>
+
+                            <a href="keuangan.html" class="instansi-item">
+                                <span class="instansi-item-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                        <path d="M7 15v-3M12 15V9M17 15v-5"/>
+                                    </svg>
+                                </span>
+                                <span class="instansi-item-text">
+                                    <strong>Keuangan</strong>
+                                    <small>Informasi anggaran, perencanaan, laporan keuangan, dan pertanggungjawaban pemerintah daerah.</small>
+                                </span>
+                                <span class="instansi-chevron" aria-hidden="true">&rsaquo;</span>
+                            </a>
+                        </div>
+                    </aside>
+
                 </div>
             </div>
         </section>
@@ -557,8 +628,244 @@
             </div>
         </section>
 
+        <!-- Berita Lainnya -->
+        <section class="berita-section" id="berita-lainnya" hidden>
+            <div class="berita-lainnya-toolbar">
+                <a href="#berita" class="btn-kembali" id="btnKembali">&larr; Kembali ke berita utama</a>
+                <span class="berita-slide-indicator" id="slideIndicator">Halaman 1 dari 2</span>
+            </div>
+
+            <div class="berita-grid berita-halaman is-active" id="halaman-1">
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/panenraya.png" alt="Panen Raya Jagung di Wlahar" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Panen Raya Jagung di Wlahar, Petani Didorong Tingkatkan Produktivitas dan Pendapatan</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            29 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Panen raya jagung di Desa Wlahar, Kecamatan Larangan, dirangkaikan dengan Expo Jagung Pendekar Sakti pada Rabu (28/10/2026) dan dihadiri Wakil Bupati Brebes.</p>
+                        <p>Petani didorong meningkatkan produktivitas dan menjaga kualitas hasil panen, memanfaatkan harga jagung yang sedang baik, serta mengelola biaya produksi agar pendapatan lebih optimal.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/digitalisasi.png" alt="Digitalisasi Pembayaran Daerah Brebes Diperluas" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Digitalisasi Pembayaran Daerah Brebes Diperluas, Warga Didorong Nikmati Layanan yang Lebih Mudah dan Transparan</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            27 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Pemkab Brebes memperluas pembayaran digital, antara lain pajak bumi dan bangunan lewat kode QR, QRIS di 17 pasar daerah, serta retribusi sampah dan wisata.</p>
+                        <p>Porsi transaksi nontunai diperkirakan naik dari 35 persen pada 2023 menjadi 82 persen pada 2026, dan peta jalan digitalisasi disusun hingga 2030.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/komunitaskreatif.png" alt="Dinkominfotik Brebes Perluas Edukasi Pencegahan Rokok Ilegal" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Libatkan Komunitas Kreatif, Dinkominfotik Brebes Perluas Edukasi Pencegahan Rokok Ilegal</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            27 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Dinkominfotik Brebes menggelar sosialisasi rokok ilegal untuk 50 peserta dari komunitas seni, sineas, dan konten kreator di Grand Dian Hotel Brebes.</p>
+                        <p>Narasumber dari Bea Cukai Tegal dan Satpol PP menjelaskan ciri rokok ilegal, sanksinya, dan peran masyarakat.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/becaklistrik.png" alt="Bantuan Becak Listrik di Brebes" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Becak Listrik Bawa Harapan Baru bagi Sugiman, Pengayuh Becak Berusia 70 Tahun di Brebes</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            26 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Sugiman, pengayuh becak berusia 70 tahun di Kelurahan Brebes, menerima bantuan becak listrik dan merasa terbantu karena tenaganya tak lagi sekuat dulu.</p>
+                        <p>Para penerima mengikuti pelatihan di halaman KPT Brebes tentang cara mengoperasikan, mengisi daya, dan merawat kendaraan.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/sumpahpemuda.png" alt="Hari Sumpah Pemuda di Brebes" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Hari Sumpah Pemuda di Brebes, Pengabdian Linmas hingga Ketahanan Pangan Diperkuat</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            29 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Peringatan Hari Sumpah Pemuda ke-98 di halaman KPT Brebes diisi penyerahan premi asuransi bagi anggota Satlinmas, pembagian bibit cabai, dan pemusnahan rokok ilegal.</p>
+                        <p>Sekda Brebes mengajak masyarakat mewujudkan semangat Sumpah Pemuda lewat pengabdian dan gotong royong.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/pemkabbrebes.png" alt="Pemkab Brebes Perkuat Pembangunan Responsif Gender" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Pemkab Brebes Perkuat Pembangunan Responsif Gender, Pastikan Manfaatnya Dirasakan Masyarakat</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            23 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Pemkab Brebes memperkuat pengarusutamaan gender melalui perencanaan berbasis data dan penganggaran responsif gender.</p>
+                        <p>Indeks Pembangunan Gender Brebes tercatat 87,61 pada 2024 dengan target 89,21 pada 2029.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="berita-grid berita-halaman" id="halaman-2" hidden>
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/berita-lainnya-7.png" alt="Bantuan Baznas Brebes" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Senyum Siti Hanifah hingga Harapan Mahasiswa, Bantuan Baznas Brebes Menjangkau Warga</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            26 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Baznas Kabupaten Brebes menyalurkan bantuan kaki dan tangan palsu, beasiswa Satu Keluarga Satu Sarjana, bantuan rumah tidak layak huni, serta air bersih.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/berita-lainnya-8.png" alt="Medsos Pemkab Brebes" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Bukan Sekadar Unggah Kegiatan, Medsos Pemkab Brebes Didorong Jadi Sumber Informasi yang Berguna bagi Warga</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            23 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Dinkominfotik Brebes membekali admin media sosial perangkat daerah agar konten lebih informatif, humanis, dan menjawab kebutuhan warga.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/berita-lainnya-9.png" alt="Aset Bank Brebes" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Aset Bank Brebes Tumbuh 21 Persen, Perkuat Dukungan bagi Ekonomi Masyarakat</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            23 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Dalam peringatan HUT ke-75, PT BPR Bank Brebes melaporkan pertumbuhan aset, tabungan, serta perbaikan rasio kredit bermasalah.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/berita-lainnya-10.png" alt="Penindakan Rokok Ilegal di Brebes" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">267 Ribu Batang Rokok Ilegal Ditindak di Brebes, Masyarakat Diajak Aktif Melapor</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            21 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Satpol PP Brebes bersama Bea Cukai Tegal menindak ratusan ribu batang rokok ilegal dan mengajak warga ikut melapor.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/berita-lainnya-11.png" alt="Penanganan Banjir Sungai Babakan" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Respons Aspirasi Warga, Pemkab Brebes Kawal Penanganan Titik Kritis Banjir Sungai Babakan</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            21 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>Pemkab Brebes dan BBWS Cimanuk-Cisanggarung menyiapkan penanganan banjir Sungai Babakan dengan prioritas pada titik kritis.</p>
+                    </div>
+                </article>
+
+                <article class="news-card" tabindex="0" role="button">
+                    <div class="news-thumb-box">
+                        <img src="./assets/laman%20berita/berita-lainnya-12.png" alt="Cegah Perundungan dari Rumah" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h4 class="news-title">Cegah Perundungan dari Rumah, PKK Brebes Diajak Jadi Penggerak Perlindungan Anak dan Ketahanan Keluarga</h4>
+                        <span class="news-date">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                            19 Oktober 2026
+                        </span>
+                    </div>
+                    <button class="news-arrow-btn" type="button" aria-label="Baca berita">&rarr;</button>
+                    <div class="berita-isi" hidden>
+                        <p>TP PKK Brebes mengajak kader lebih peka terhadap persoalan keluarga dan mencegah perundungan anak.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="berita-pagination" id="beritaPagination">
+                <button class="news-page-btn arrow" data-go="prev" type="button" aria-label="Halaman sebelumnya" disabled>&#10094;</button>
+                <button class="news-page-btn active" data-go="1" type="button">1</button>
+                <button class="news-page-btn" data-go="2" type="button">2</button>
+                <button class="news-page-btn arrow" data-go="next" type="button" aria-label="Halaman berikutnya">&#10095;</button>
+            </div>
+        </section>
+
         <!-- Footer menyatu di dalam dashboard-wrapper -->
         <div id="footer-placeholder"></div>
+
+        <!-- Tombol Gulir ke Atas -->
+        <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Gulir ke atas" title="Kembali ke atas" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 15l-6-6-6 6" />
+            </svg>
+        </button>
     </div><!-- /dashboard-wrapper -->
 
     <!-- Modal Detail Berita -->
@@ -570,400 +877,15 @@
                 <span class="news-modal-date" id="modalDate"></span>
                 <h3 class="news-modal-title" id="modalTitle"></h3>
                 <p class="news-modal-content" id="modalContent"></p>
+                <a class="news-modal-source" id="modalSource" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                    Baca sumber berita asli &rarr;
+                </a>
             </div>
         </div>
-    </div>
-        </section>
-<!-- Section: Layanan Publik -->
-<section class="layanan-section" id="layanan-publik" aria-label="Layanan Publik Kabupaten Brebes">
-    <div class="layanan-grid" id="layanan-grid">
-        <!-- Diisi otomatis oleh brebes.js -->
-    </div>
-    <main class="container">
-         <!-- ================= BAGIAN KIRI ================= -->
-        <div class="left-section">
-
-            <div class="card-grid">
-
-                <!-- CARD 1 -->
-                <a href="dinas-badan.html"
-                   class="card"
-                   data-category="pemerintahan">
-
-                    <div class="icon">▤</div>
-
-                    <h3>Direktori Website Instansi</h3>
-
-                    <p>
-                        Akses website resmi instansi
-                        Kabupaten Brebes.
-                    </p>
-
-                    <span class="card-link">Kunjungi →</span>
-                </a>
-
-
-                <!-- CARD 2 -->
-                <a href="https://brebeskab.go.id/index.php/pages/view/viewportal/9"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="card"
-                   data-category="administrasi">
-
-                    <div class="icon">⌂</div>
-
-                    <h3>Sistem Informasi Desa</h3>
-
-                    <p>
-                        Informasi desa dan layanan
-                        administrasi desa.
-                    </p>
-
-                    <span class="card-link">Kunjungi →</span>
-                </a>
-
-
-                <!-- CARD 3 -->
-                <a href="aduan-aspirasi.html"
-                   class="card">
-
-                    <div class="icon">♧</div>
-
-                    <h3>Layanan Publik Brebes</h3>
-
-                    <p>
-                        Berikan feedback, saran atau
-                        pengaduan untuk meningkatkan
-                        pelayanan publik di Kabupaten Brebes.
-                    </p>
-
-                    <span class="card-link">Kunjungi →</span>
-                </a>
-
-
-                <!-- CARD 4 -->
-                <a href="https://dinbudpar.brebeskab.go.id/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="card"
-                   data-category="semua">
-
-                    <div class="icon">▧</div>
-
-                    <h3>Pariwisata Brebes</h3>
-
-                    <p>
-                        Informasi destinasi wisata,
-                        tempat rekreasi, dan potensi
-                        wisata daerah.
-                    </p>
-
-                    <span class="card-link">Kunjungi →</span>
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================= BAGIAN KANAN ================= -->
-        <div class="right-section">
-
-            <!-- HEADER -->
-            <div class="header">
-
-                <span class="small-title">
-                    ♧ WEBSITE LAYANAN PENGABUNGAN
-                </span>
-
-                <h1>Direktori Website Instansi</h1>
-
-                <p>
-                    Temukan berbagai website resmi instansi
-                    dan lembaga pemerintah di Kabupaten Brebes.
-                </p>
-
-            </div>
-
-
-            <!-- KATEGORI INSTANSI -->
-            <div class="category-section">
-
-                <h4>▌ PILIH KATEGORI INSTANSI</h4>
-
-                <div class="category-list">
-
-
-                    <!-- KATEGORI 1 -->
-                    <a href="dinas-badan.html"
-                       class="category-item">
-
-                        <div class="category-icon">▤</div>
-
-                        <div class="category-text">
-
-                            <h3>Dinas dan Badan</h3>
-
-                            <p>
-                                Website Dinas Pendidikan,
-                                Dinas Kesehatan, Dinas Sosial,
-                                dan lainnya.
-                            </p>
-
-                        </div>
-
-                        <span class="arrow">›</span>
-
-                    </a>
-
-
-                    <!-- KATEGORI 2 -->
-                    <a href="kecamatan.html"
-                       class="category-item">
-
-                        <div class="category-icon">♧</div>
-
-                        <div class="category-text">
-
-                            <h3>Kecamatan</h3>
-
-                            <p>
-                                Website Kecamatan di
-                                Kabupaten Brebes.
-                            </p>
-
-                        </div>
-
-                        <span class="arrow">›</span>
-
-                    </a>
-
-
-                    <!-- KATEGORI 3 -->
-                    <a href="puskesmas.html"
-                       class="category-item">
-
-                        <div class="category-icon">⊕</div>
-
-                        <div class="category-text">
-
-                            <h3>Puskesmas</h3>
-
-                            <p>
-                                Website dan informasi
-                                fasilitas kesehatan.
-                            </p>
-
-                        </div>
-
-                        <span class="arrow">›</span>
-
-                    </a>
-
-
-                    <!-- KATEGORI 4 -->
-                    <a href="keuangan.html"
-                       class="category-item">
-
-                        <div class="category-icon">♙</div>
-
-                        <div class="category-text">
-
-                            <h3>Keuangan</h3>
-
-                            <p>
-                                Informasi anggaran, perencanaan,
-                                laporan keuangan, dan
-                                pertanggungjawaban pemerintah daerah.
-                            </p>
-
-                        </div>
-
-                        <span class="arrow">›</span>
-
-                    </a>
-
-                </div>
-
-
-                <!-- LINK KEUANGAN -->
-                <div class="agency-links">
-    </div>
-</div>
-
-
-            </div>
-
-        </div>
-
     </div>
 
     <script src="./footer.js"></script>
-    </div>
-
     <script src="./brebes.js"></script>
     <script src="./berita.js"></script>
-    <script>
-    (function () {
-        const input = document.getElementById("portalSearchInput");
-        const btn = document.getElementById("btnPortalCari");
-        const dropdown = document.getElementById("portalSearchDropdown");
-        if (!input || !btn || !dropdown) return;
-
-        const quickLinks = [
-            { title: "Transparansi Anggaran & APBD", category: "Halaman", url: "./transparansi.html" },
-            { title: "Direktori Website Instansi", category: "Layanan Publik", selector: "#layanan-publik" },
-            { title: "Sistem Informasi Desa", category: "Layanan Publik", selector: "#layanan-publik" },
-            { title: "Feedback Masyarakat & Pengaduan", category: "Layanan Publik", selector: "#layanan-publik" },
-            { title: "Pariwisata Brebes", category: "Layanan Publik", selector: "#layanan-publik" },
-            { title: "Profil Wilayah & Peta Wisata Brebes", category: "Mengenal Brebes", selector: "#tentang-brebes" },
-            { title: "Data Penduduk, Luas Wilayah & Kecamatan", category: "Statistik Daerah", selector: "#tentang-brebes" },
-            { title: "Berita & Informasi Publik Terkini", category: "Informasi Publik", selector: "#berita" }
-        ];
-
-        function resetHighlight() {
-            document.querySelectorAll("#layanan-publik a, #layanan-publik .card, #layanan-publik .layanan-card, #berita article, #berita .news-card, #berita .featured-main, #tentang-brebes .bento-card")
-                .forEach((el) => {
-                    el.style.outline = "";
-                    el.style.boxShadow = "";
-                    el.style.opacity = "";
-                });
-        }
-
-        function jalankanPencarian(langsungLompat = false) {
-            const q = input.value.trim().toLowerCase();
-            resetHighlight();
-
-            if (!q) {
-                dropdown.hidden = true;
-                dropdown.innerHTML = "";
-                return;
-            }
-
-            const semuaKartu = [
-                ...document.querySelectorAll("#layanan-publik a, #layanan-publik .card, #layanan-publik .layanan-card, #berita article, #berita .news-card, #berita .featured-main, #tentang-brebes .bento-card")
-            ];
-
-            const cocokKartu = [];
-            semuaKartu.forEach((el) => {
-                const teks = (el.innerText || el.textContent || "").toLowerCase();
-                if (teks.includes(q)) {
-                    el.style.outline = "3px solid #e2ba6e";
-                    el.style.boxShadow = "0 0 0 5px rgba(226, 186, 110, 0.35)";
-                    el.style.opacity = "1";
-                    cocokKartu.push(el);
-                } else {
-                    el.style.opacity = "0.45";
-                }
-            });
-
-            const cocokMenu = quickLinks.filter(
-                (item) => item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q)
-            );
-
-            dropdown.innerHTML = "";
-
-            if (cocokMenu.length === 0 && cocokKartu.length === 0) {
-                dropdown.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:#526e68;">Tidak ditemukan hasil untuk "<strong>' + input.value.trim() + '</strong>"</div>';
-            } else {
-                cocokMenu.forEach((item) => {
-                    const row = document.createElement("button");
-                    row.type = "button";
-                    row.style.cssText = "width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-family:inherit;text-align:left;color:#075b53;";
-                    row.innerHTML = '<span style="font-size:12px;font-weight:700;">' + item.title + '</span><span style="font-size:10px;background:#e3efe9;padding:3px 8px;border-radius:10px;font-weight:700;">' + item.category + '</span>';
-                    row.onmouseenter = () => (row.style.background = "#f0f7f4");
-                    row.onmouseleave = () => (row.style.background = "transparent");
-                    row.onclick = () => {
-                        dropdown.hidden = true;
-                        if (item.url) {
-                            window.location.href = item.url;
-                        } else if (item.selector) {
-                            document.querySelector(item.selector)?.scrollIntoView({ behavior: "smooth", block: "center" });
-                        }
-                    };
-                    dropdown.appendChild(row);
-                });
-
-                cocokKartu.slice(0, 4).forEach((card) => {
-                    const judul = card.querySelector("h2, h3, h4, .stat-label")?.innerText.trim() || "Konten Terkait";
-                    const row = document.createElement("button");
-                    row.type = "button";
-                    row.style.cssText = "width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border:0;background:transparent;border-radius:9px;cursor:pointer;font-family:inherit;text-align:left;color:#075b53;";
-                    row.innerHTML = '<span style="font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + judul + '</span><span style="font-size:10px;color:#526e68;flex-shrink:0;">Lihat &rarr;</span>';
-                    row.onmouseenter = () => (row.style.background = "#f0f7f4");
-                    row.onmouseleave = () => (row.style.background = "transparent");
-                    row.onclick = () => {
-                        dropdown.hidden = true;
-                        card.scrollIntoView({ behavior: "smooth", block: "center" });
-                    };
-                    dropdown.appendChild(row);
-                });
-            }
-
-            dropdown.hidden = false;
-
-            if (langsungLompat) {
-                if (cocokMenu[0]?.url) {
-                    window.location.href = cocokMenu[0].url;
-                } else if (cocokKartu[0]) {
-                    dropdown.hidden = true;
-                    cocokKartu[0].scrollIntoView({ behavior: "smooth", block: "center" });
-                }
-            }
-        }
-
-        input.addEventListener("input", () => jalankanPencarian(false));
-        input.addEventListener("keydown", (e) => {
-            if (e.key === "Enter") {
-                e.preventDefault();
-                jalankanPencarian(true);
-            }
-        });
-        btn.addEventListener("click", () => jalankanPencarian(true));
-
-        document.addEventListener("click", (e) => {
-            if (!e.target.closest(".search-wrapper")) {
-                dropdown.hidden = true;
-            }
-        });
-
-        // Pastikan klik navbar INFORMASI PUBLIK (#berita) langsung scroll ke Section 4
-        const navItems = document.querySelectorAll(".navbar .nav-item");
-        const infoLink = [...navItems].find((el) => el.getAttribute("href") === "#berita");
-        const beritaSection = document.getElementById("berita");
-
-        if (infoLink && beritaSection) {
-            infoLink.addEventListener("click", function (e) {
-                e.preventDefault();
-                navItems.forEach((item) => item.classList.remove("active"));
-                infoLink.classList.add("active");
-                beritaSection.scrollIntoView({ behavior: "smooth", block: "start" });
-                history.replaceState(null, "", "#berita");
-            });
-        }
-    })();
-    </script>
-    <script>
-(function () {
-    const btn = document.getElementById("scrollTopBtn");
-    if (!btn) return;
-
-    function cekPosisiGulir() {
-        const posisiY = window.scrollY || document.documentElement.scrollTop || 0;
-        btn.hidden = posisiY < 320;
-    }
-
-    window.addEventListener("scroll", cekPosisiGulir, { passive: true });
-    cekPosisiGulir();
-
-    btn.addEventListener("click", function () {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    });
-})();
-</script>
-   
 </body>
 </html>

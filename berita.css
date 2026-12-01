@@ -773,3 +773,16 @@ body {
     font-weight: 800 !important;
     text-shadow: 0.4px 0 currentColor, -0.4px 0 currentColor !important;
 }
+.berita-lainnya-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.berita-slide-indicator {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-white);
+}
