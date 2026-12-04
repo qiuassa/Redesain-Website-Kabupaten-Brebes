@@ -4,8 +4,6 @@ Redesain antarmuka dan pengalaman pengguna portal web Pemerintah Kabupaten Brebe
 
 ## Anggota Kelompok
 
-## Anggota Kelompok
-
 | Nama | NIM / NRP | Tugas |
 | :--- | :--- | :--- |
 | Najwa Murassa Haq | 3126521043 | Header, navigasi, hero section, watermark ilustrasi bawang, dan sinkronisasi tema/layout |
