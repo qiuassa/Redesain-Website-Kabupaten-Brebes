@@ -27,10 +27,3 @@ Membantu mempercepat perancangan struktur antarmuka, perbaikan tata letak respon
    git clone [https://github.com/qiuassa/Redesain-Website-Kabupaten-Brebes.git](https://github.com/qiuassa/Redesain-Website-Kabupaten-Brebes.git)# Portal Resmi Pemerintah Kabupaten Brebes — Redesign Proyek Akhir
 
 Redesain antarmuka dan pengalaman pengguna portal web Pemerintah Kabupaten Brebes (`brebeskab.go.id`) yang mencakup halaman beranda/berita, transparansi anggaran daerah (TPAD), serta modul layanan interaktif **Aduan & Aspirasi** (pengajuan, sistem tiket, dan pelacakan status).
-
-
-## Cara Menjalankan
-
-1. Clone repository ini:
-   ```bash
-   git clone [https://github.com/qiuassa/Redesain-Website-Kabupaten-Brebes.git](https://github.com/qiuassa/Redesain-Website-Kabupaten-Brebes.git)
