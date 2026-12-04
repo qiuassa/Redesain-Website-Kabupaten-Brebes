@@ -192,3 +192,21 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.target === modal) modal.hidden = true;
     });
 });
+
+(function () {
+    const navbar = document.querySelector(".navbar");
+    const targetBox = document.querySelector(".hero-container");
+    if (!navbar || !targetBox) return;
+
+    function syncNavbarWidth() {
+        const rect = targetBox.getBoundingClientRect();
+        if (rect.width > 0) {
+            navbar.style.setProperty("width", `${Math.round(rect.width)}px`, "important");
+            navbar.style.setProperty("max-width", "none", "important");
+        }
+    }
+
+    window.addEventListener("resize", syncNavbarWidth, { passive: true });
+    window.addEventListener("load", syncNavbarWidth);
+    syncNavbarWidth();
+})();

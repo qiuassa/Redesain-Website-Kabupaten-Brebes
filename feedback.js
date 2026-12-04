@@ -1,170 +1,179 @@
+document.addEventListener("DOMContentLoaded", function () {
+  const complaintForm = document.getElementById("complaintForm");
+  const trackingForm = document.getElementById("trackingForm");
 
-const complaintForm = document.getElementById("complaintForm");
-const trackingForm = document.getElementById("trackingForm");
+  const successMessage = document.getElementById("successMessage");
+  const ticketNumber = document.getElementById("ticketNumber");
+  const newComplaintBtn = document.getElementById("newComplaintBtn");
 
-const successMessage = document.getElementById("successMessage");
-const ticketNumber = document.getElementById("ticketNumber");
-const newComplaintBtn = document.getElementById("newComplaintBtn");
+  const trackingResult = document.getElementById("trackingResult");
+  const trackingEmpty = document.getElementById("trackingEmpty");
 
-const trackingResult = document.getElementById("trackingResult");
-const trackingEmpty = document.getElementById("trackingEmpty");
-
-// Mengambil data aduan yang tersimpan di browser
-function getComplaints() {
-  return JSON.parse(localStorage.getItem("brebesComplaints") || "[]");
-}
-
-// Menyimpan data aduan
-function saveComplaints(data) {
-  localStorage.setItem("brebesComplaints", JSON.stringify(data));
-}
-
-// Membuat nomor tiket otomatis
-function generateTicket() {
-  const randomNumber = Math.floor(100000 + Math.random() * 900000);
-
-  return "ADU-BRS-" + randomNumber;
-}
-
-// Mengubah status menjadi class CSS
-function getStatusClass(status) {
-  const statusMap = {
-    "Menunggu": "status-menunggu",
-    "Diproses": "status-diproses",
-    "Ditanggapi": "status-ditanggapi",
-    "Selesai": "status-selesai",
-    "Ditolak": "status-ditolak"
-  };
-
-  return statusMap[status] || "status-menunggu";
-}
-
-// Mencegah teks pengguna dimasukkan sebagai HTML
-function escapeHTML(text) {
-  return String(text ?? "").replace(/[&<>"']/g, function (char) {
-    const replacements = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-
-    return replacements[char];
-  });
-}
-
-// FORM PENGIRIMAN ADUAN
-complaintForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-
-  const complaints = getComplaints();
-
-  const newComplaint = {
-    ticket: generateTicket(),
-    nama: document.getElementById("nama").value.trim(),
-    kontak: document.getElementById("kontak").value.trim(),
-    kecamatan: document.getElementById("kecamatan").value,
-    desa: document.getElementById("desa").value.trim(),
-    kategori: document.getElementById("kategori").value,
-    lokasi: document.getElementById("lokasi").value.trim(),
-    isi: document.getElementById("isi").value.trim(),
-    tanggal: new Date().toLocaleDateString("id-ID"),
-    status: "Menunggu",
-    tanggapan: "Aduan telah diterima dan menunggu pemeriksaan."
-  };
-
-  complaints.unshift(newComplaint);
-  saveComplaints(complaints);
-
-  // Menampilkan nomor tiket
-  ticketNumber.textContent = newComplaint.ticket;
-
-  // Menyembunyikan form, menampilkan pesan berhasil
-  complaintForm.classList.add("hidden");
-  successMessage.classList.remove("hidden");
-});
-
-// TOMBOL BUAT ADUAN BARU
-newComplaintBtn.addEventListener("click", function () {
-  complaintForm.reset();
-
-  successMessage.classList.add("hidden");
-  complaintForm.classList.remove("hidden");
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-});
-
-// FORM PENCARIAN TIKET
-trackingForm.addEventListener("submit", function (event) {
-  event.preventDefault();
-
-  const ticket = document
-    .getElementById("ticketSearch")
-    .value
-    .trim()
-    .toUpperCase();
-
-  const complaints = getComplaints();
-
-  const complaint = complaints.find(function (item) {
-    return item.ticket.toUpperCase() === ticket;
-  });
-
-  trackingEmpty.classList.add("hidden");
-  trackingResult.classList.add("hidden");
-
-  // Jika nomor tiket tidak ditemukan
-  if (!complaint) {
-    trackingEmpty.classList.remove("hidden");
-
-    trackingEmpty.innerHTML = `
-      <div class="empty-icon">!</div>
-      <h3>Aduan tidak ditemukan</h3>
-      <p>
-        Nomor tiket tidak ditemukan.
-        Pastikan nomor tiket yang dimasukkan sudah benar.
-      </p>
-    `;
-
-    return;
+  function getComplaints() {
+    try {
+      return JSON.parse(localStorage.getItem("brebesComplaints") || "[]");
+    } catch (e) {
+      return [];
+    }
   }
 
-  // Jika nomor tiket ditemukan
-  trackingResult.innerHTML = `
-    <div class="result-top">
-      <h3>Status Aduan</h3>
-      <span class="status-badge ${getStatusClass(complaint.status)}">
-        ${escapeHTML(complaint.status)}
-      </span>
-    </div>
+  function saveComplaints(data) {
+    localStorage.setItem("brebesComplaints", JSON.stringify(data));
+  }
 
-    <span class="result-ticket">
-      ${escapeHTML(complaint.ticket)}
-    </span>
+  function generateTicket() {
+    const randomNumber = Math.floor(100000 + Math.random() * 900000);
+    return "ADU-BRS-" + randomNumber;
+  }
 
-    <div class="result-detail">
-      <p><strong>Tanggal:</strong> ${escapeHTML(complaint.tanggal)}</p>
-      <p><strong>Kategori:</strong> ${escapeHTML(complaint.kategori)}</p>
-      <p><strong>Kecamatan:</strong> ${escapeHTML(complaint.kecamatan)}</p>
-      <p><strong>Desa:</strong> ${escapeHTML(complaint.desa)}</p>
-      <p><strong>Lokasi:</strong> ${escapeHTML(complaint.lokasi)}</p>
-      <p><strong>Isi Aduan:</strong> ${escapeHTML(complaint.isi)}</p>
-    </div>
+  function getStatusClass(status) {
+    const statusMap = {
+      Menunggu: "status-menunggu",
+      Diproses: "status-diproses",
+      Ditanggapi: "status-ditanggapi",
+      Selesai: "status-selesai",
+      Ditolak: "status-ditolak"
+    };
+    return statusMap[status] || "status-menunggu";
+  }
 
-    <div class="result-detail">
-      <p><strong>Tanggapan:</strong></p>
-      <p>${escapeHTML(complaint.tanggapan || "Belum ada tanggapan.")}</p>
-    </div>
-  `;
+  function escapeHTML(text) {
+    return String(text ?? "").replace(/[&<>"']/g, function (char) {
+      const map = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      };
+      return map[char];
+    });
+  }
 
-  trackingResult.classList.remove("hidden");
-});
+  // Kirim aduan baru
+  if (complaintForm) {
+    complaintForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-// Saat nomor tiket baru dibuat, langsung bisa disalin ke kolom lacak
-ticketNumber.addEventListener("click", function () {
-  navigator.clipboard.writeText(ticketNumber.textContent);
+      const buktiInput = document.getElementById("bukti");
+      const namaBukti = buktiInput && buktiInput.files[0] ? buktiInput.files[0].name : "";
+
+      const complaints = getComplaints();
+      const newComplaint = {
+        ticket: generateTicket(),
+        nama: document.getElementById("nama").value.trim(),
+        kontak: document.getElementById("kontak").value.trim(),
+        kecamatan: document.getElementById("kecamatan").value,
+        desa: document.getElementById("desa").value.trim(),
+        kategori: document.getElementById("kategori").value,
+        lokasi: document.getElementById("lokasi").value.trim(),
+        isi: document.getElementById("isi").value.trim(),
+        bukti: namaBukti,
+        tanggal: new Date().toLocaleDateString("id-ID"),
+        status: "Menunggu",
+        tanggapan: "Aduan telah diterima dan menunggu pemeriksaan petugas."
+      };
+
+      complaints.unshift(newComplaint);
+      saveComplaints(complaints);
+
+      if (ticketNumber) {
+        ticketNumber.textContent = newComplaint.ticket;
+      }
+
+      complaintForm.classList.add("hidden");
+      if (successMessage) {
+        successMessage.classList.remove("hidden");
+      }
+    });
+  }
+
+  // Buat aduan baru lagi
+  if (newComplaintBtn && complaintForm) {
+    newComplaintBtn.addEventListener("click", function () {
+      complaintForm.reset();
+      if (successMessage) {
+        successMessage.classList.add("hidden");
+      }
+      complaintForm.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Salin nomor tiket saat diklik
+  if (ticketNumber) {
+    ticketNumber.addEventListener("click", function () {
+      const kode = ticketNumber.textContent.trim();
+      if (!kode) return;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(kode).catch(function () {});
+      }
+
+      const searchInput = document.getElementById("ticketSearch");
+      if (searchInput) {
+        searchInput.value = kode;
+      }
+    });
+  }
+
+  // Lacak aduan berdasarkan nomor tiket
+  if (trackingForm) {
+    trackingForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const ticketInput = document.getElementById("ticketSearch");
+      const query = (ticketInput ? ticketInput.value : "").trim().toUpperCase();
+      const complaints = getComplaints();
+
+      const found = complaints.find(function (item) {
+        return String(item.ticket).toUpperCase() === query;
+      });
+
+      if (trackingEmpty) trackingEmpty.classList.add("hidden");
+      if (trackingResult) trackingResult.classList.add("hidden");
+
+      if (!found) {
+        if (trackingEmpty) {
+          trackingEmpty.classList.remove("hidden");
+          trackingEmpty.innerHTML = `
+            <div class="empty-icon">!</div>
+            <h3>Aduan tidak ditemukan</h3>
+            <p>Periksa kembali nomor tiket yang Anda masukkan.</p>
+          `;
+        }
+        return;
+      }
+
+      if (trackingResult) {
+        trackingResult.innerHTML = `
+          <div class="result-top">
+            <h3>Status Aduan</h3>
+            <span class="status-badge ${getStatusClass(found.status)}">
+              ${escapeHTML(found.status)}
+            </span>
+          </div>
+
+          <span class="result-ticket">${escapeHTML(found.ticket)}</span>
+
+          <div class="result-detail">
+            <p><strong>Tanggal:</strong> ${escapeHTML(found.tanggal)}</p>
+            <p><strong>Pelapor:</strong> ${escapeHTML(found.nama)}</p>
+            <p><strong>Kategori:</strong> ${escapeHTML(found.kategori)}</p>
+            <p><strong>Kecamatan:</strong> ${escapeHTML(found.kecamatan)}</p>
+            <p><strong>Desa:</strong> ${escapeHTML(found.desa)}</p>
+            <p><strong>Lokasi:</strong> ${escapeHTML(found.lokasi)}</p>
+            <p><strong>Isi Aduan:</strong> ${escapeHTML(found.isi)}</p>
+            ${found.bukti ? `<p><strong>Lampiran:</strong> ${escapeHTML(found.bukti)}</p>` : ""}
+          </div>
+
+          <div class="result-detail">
+            <p><strong>Tanggapan:</strong></p>
+            <p>${escapeHTML(found.tanggapan || "Belum ada tanggapan.")}</p>
+          </div>
+        `;
+        trackingResult.classList.remove("hidden");
+      }
+    });
+  }
 });

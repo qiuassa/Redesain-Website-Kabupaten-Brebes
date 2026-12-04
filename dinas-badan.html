@@ -9,13 +9,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- CSS utama (untuk navbar, dashboard-wrapper, dan tema) -->
     <link rel="stylesheet" href="./berita.css">
-    <!-- CSS khusus halaman direktori -->
     <link rel="stylesheet" href="./dinas-badan.css">
+    <link rel="stylesheet" href="./batik-salem.css">
+    <link rel="stylesheet" href="./footer.css">
 
     <style>
-        /* Penyesuaian agar kotak direktori & footer sejajar rapi dengan navbar */
         .container#homeView {
             width: 100%;
             max-width: 100%;
@@ -75,82 +74,68 @@
         <div class="container" id="homeView">
             <main class="directory-container">
                 <header class="directory-header">
-                    <a href="./brebes.html#layanan-publik" class="back-button">← Kembali ke Layanan</a>
+                    <a href="./brebes.html#layanan-publik" class="back-button">
+                        <span class="back-arrow" aria-hidden="true">←</span>
+                        <span>Kembali ke Layanan</span>
+                    </a>
                     <span class="eyebrow">WEBSITE LAYANAN PENGABUNGAN</span>
                     <h1>Direktori Website Instansi</h1>
                     <p>Temukan website resmi instansi dan lembaga pemerintahan di Kabupaten Brebes.</p>
                 </header>
 
                 <section class="directory-content">
-                    <!-- KATEGORI DINAS -->
                     <section class="directory-section active" id="dinas">
                         <div class="agency-detail-grid">
 
-                            <!-- DINAS PENDIDIKAN -->
                             <div class="agency-detail-card">
                                 <div class="agency-detail-icon">▤</div>
                                 <div class="agency-detail-info">
                                     <h3>Dinas Pendidikan</h3>
                                     <p>Informasi pendidikan, sekolah, dan program pendidikan Kabupaten Brebes.</p>
-
                                     <div class="agency-links">
-                                        <a href="https://dindikpora.brebeskab.go.id/"
-                                           target="_blank"
-                                           rel="noopener noreferrer">
+                                        <a href="https://dindikpora.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
                                             Website Dinas Pendidikan ↗
                                         </a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- DINAS KESEHATAN -->
                             <div class="agency-detail-card">
                                 <div class="agency-detail-icon">✚</div>
                                 <div class="agency-detail-info">
                                     <h3>Dinas Kesehatan</h3>
                                     <p>Informasi kesehatan masyarakat, fasilitas, dan program kesehatan daerah.</p>
-
                                     <div class="agency-links">
-                                        <a href="https://dinkesda.brebeskab.go.id/"
-                                           target="_blank"
-                                           rel="noopener noreferrer">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
                                             Website Dinas Kesehatan ↗
                                         </a>
-                                        <a href="./website-puskesmas.html">
+                                        <a href="./puskesmas.html">
                                             Website Puskesmas ↗
                                         </a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- DINAS SOSIAL -->
                             <div class="agency-detail-card">
                                 <div class="agency-detail-icon">♧</div>
                                 <div class="agency-detail-info">
                                     <h3>Dinas Sosial</h3>
                                     <p>Informasi bantuan sosial, kesejahteraan, dan program sosial masyarakat.</p>
-
                                     <div class="agency-links">
-                                        <a href="https://dinsos.brebeskab.go.id/"
-                                           target="_blank"
-                                           rel="noopener noreferrer">
+                                        <a href="https://dinsos.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
                                             Website Dinas Sosial ↗
                                         </a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- DINAS KOMUNIKASI DAN INFORMATIKA -->
                             <div class="agency-detail-card">
                                 <div class="agency-detail-icon">⌂</div>
                                 <div class="agency-detail-info">
                                     <h3>Dinas Komunikasi dan Informatika</h3>
                                     <p>PPID, SKPD, E-Government, dan lainnya.</p>
-
                                     <div class="agency-links">
-                                        <a href="https://dinkominfotik.brebeskab.go.id/index.php/pages/link-eksternal"
-                                           target="_blank"
-                                           rel="noopener noreferrer">
+                                        <a href="https://dinkominfotik.brebeskab.go.id/index.php/pages/link-eksternal" target="_blank" rel="noopener noreferrer">
                                             Website Diskominfotik ↗
                                         </a>
                                     </div>
@@ -165,14 +150,14 @@
                     <p>Direktori Website Instansi Kabupaten Brebes</p>
                 </footer>
             </main>
-        </div><!-- /container -->
+        </div>
 
-        <!-- Footer utama -->
         <div id="footer-placeholder"></div>
 
-    </div><!-- /dashboard-wrapper -->
+    </div>
 
     <script src="./dinas-badan.js"></script>
+    <script src="./footer.js"></script>
     <script src="./footer.js"></script>
 </body>
 </html>

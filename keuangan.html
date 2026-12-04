@@ -1,97 +1,159 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direktori Keuangan Daerah - Kabupaten Brebes</title>
 
-    <title>Transparansi Anggaran dan Keuangan - Layanan Brebes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="keuangan.css">
+    <link rel="stylesheet" href="./berita.css">
+    <link rel="stylesheet" href="./dinas-badan.css">
+    <link rel="stylesheet" href="./batik-salem.css">
+    <link rel="stylesheet" href="./footer.css">
+
+    <style>
+        .container#homeView {
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        .directory-container {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 20px;
+            box-sizing: border-box;
+        }
+        #footer-placeholder {
+            width: 100%;
+            margin-top: 20px;
+        }
+        #footer-placeholder footer {
+            border-radius: 20px;
+            margin: 0;
+        }
+    </style>
 </head>
-
 <body>
+    <div class="dashboard-wrapper">
 
-    <main class="page-container">
+        <!-- Navbar -->
+        <header class="navbar">
+            <div class="logo-container">
+                <img class="logo-img" src="./assets/logo-brebes.webp" alt="Lambang Kabupaten Brebes">
+                <span class="tag-kabupaten">KABUPATEN BREBES</span>
+            </div>
 
-        <!-- HEADER -->
-        <header class="page-header">
+            <nav class="nav-menu" aria-label="Navigasi utama">
+                <a href="./brebes.html#mengenal" class="nav-item">
+                    MENGENAL BREBES <span class="chevron" aria-hidden="true"></span>
+                </a>
 
-            <a href="brebes.html" class="back-link">
-                ← Kembali ke Layanan
-            </a>
+                <a href="./brebes.html#layanan-publik" class="nav-item active">
+                    LAYANAN PUBLIK <span class="chevron" aria-hidden="true"></span>
+                </a>
 
-            <p class="header-label">DIREKTORI LAYANAN KEUANGAN</p>
+                <a href="./berita.html" class="nav-item">
+                    INFORMASI PUBLIK <span class="chevron" aria-hidden="true"></span>
+                </a>
 
-            <h1>Transparansi Anggaran dan Keuangan</h1>
+                <a href="./transparansi.html" class="nav-item">
+                    TRANSPARANSI <span class="chevron" aria-hidden="true"></span>
+                </a>
+            </nav>
 
-            <p class="header-description">
-                Akses informasi TPAD dan IPKD Kabupaten Brebes
-            </p>
-
+            <div class="toggle-container">
+                <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Ganti mode tampilan gelap atau terang">
+                <label for="theme-toggle" class="toggle-switch" title="Ganti Tema"></label>
+            </div>
         </header>
 
-        <!-- KONTEN DIREKTORI -->
-        <section class="directory-content">
+        <div class="container" id="homeView">
+            <main class="directory-container">
+                <header class="directory-header">
+                    <a href="./brebes.html#layanan-publik" class="back-button">
+                        <span class="back-arrow" aria-hidden="true">←</span>
+                        <span>Kembali ke Layanan</span>
+                    </a>
+                    <span class="eyebrow">WEBSITE LAYANAN PENGGABUNGAN</span>
+                    <h1>Direktori Keuangan Daerah</h1>
+                    <p>Informasi anggaran, perencanaan, laporan keuangan, dan transparansi fiskal Kabupaten Brebes.</p>
+                </header>
 
-            <section class="directory-section" id="keuangan">
+                <section class="directory-content">
+                    <section class="directory-section active" id="keuangan">
+                        <div class="agency-detail-grid">
 
-                <div class="agency-detail-grid">
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">▤</div>
+                                <div class="agency-detail-info">
+                                    <h3>Transparansi Anggaran &amp; APBD (TPAD)</h3>
+                                    <p>Akses dokumen RPJMD, RKPD, KUA-PPAS, RKA SKPD, dan laporan keuangan daerah.</p>
+                                    <div class="agency-links">
+                                        <a href="./transparansi.html">
+                                            Buka Dokumen Transparansi ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
 
-                    <!-- CARD TRANSPARANSI ANGGARAN -->
-                    <div class="agency-detail-card">
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">▤</div>
+                                <div class="agency-detail-info">
+                                    <h3>Badan Pengelolaan Keuangan dan Aset Daerah</h3>
+                                    <p>Pengelolaan APBD, kas daerah, aset milik daerah, dan pertanggungjawaban keuangan.</p>
+                                    <div class="agency-links">
+                                        <a href="https://bkad.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Website BPKAD Brebes ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
 
-                        <div class="agency-detail-icon">▤</div>
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">▤</div>
+                                <div class="agency-detail-info">
+                                    <h3>Badan Pendapatan Daerah (Bapenda)</h3>
+                                    <p>Informasi pajak daerah, retribusi daerah, dan layanan pembayaran pajak.</p>
+                                    <div class="agency-links">
+                                        <a href="https://bapenda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Website Bapenda Brebes ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
 
-                        <div class="agency-detail-info">
-
-                            <h3>Transparansi Anggaran &amp; Keuangan</h3>
-
-                            <p>
-                                Informasi anggaran, perencanaan, laporan
-                                keuangan, dan pertanggungjawaban
-                                pemerintah daerah.
-                            </p>
-
-                            <div class="agency-links">
-
-                                <a
-                                    href="https://brebeskab.go.id/index.php/pages/view/viewtpad"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
-                                    TPAD (Transparansi Pengelolaan Anggaran Daerah) ↗
-                                </a>
-
-                                <a
-                                    href="https://brebeskab.go.id/index.php/pages/view/viewipkd"
-                                    target="_blank"
-                                    rel="noopener noreferrer">
-                                    IPKD (Informasi Pengelolaan Keuangan Daerah) ↗
-                                </a>
-
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">▤</div>
+                                <div class="agency-detail-info">
+                                    <h3>Portal Resmi Pemerintah Kabupaten Brebes</h3>
+                                    <p>Informasi umum kebijakan daerah dan layanan terpadu Pemerintah Kabupaten Brebes.</p>
+                                    <div class="agency-links">
+                                        <a href="https://brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Website Brebeskab ↗
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
 
                         </div>
+                    </section>
+                </section>
 
-                    </div>
+                <footer class="directory-footer">
+                    <p>Direktori Website Instansi Kabupaten Brebes</p>
+                </footer>
+            </main>
+        </div>
 
-                </div>
+        <div id="footer-placeholder"></div>
 
-            </section>
+    </div>
 
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="directory-footer">
-            <p>Direktori Website Instansi Kabupaten Brebes</p>
-        </footer>
-
-    </main>
-    <div id="footer-placeholder"></div>
-
-<script src="footer.js"></script>
-</body>
-</html>
-
+    <script src="./dinas-badan.js"></script>
+    <script src="./footer.js"></script>
 </body>
 </html>

@@ -1,429 +1,283 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Puskesmas Kabupaten Brebes</title>
-    <link rel="stylesheet" href="puskesmas.css">
+    <title>Direktori Website Puskesmas - Kabupaten Brebes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./berita.css">
+    <link rel="stylesheet" href="./dinas-badan.css">
+    <link rel="stylesheet" href="./batik-salem.css">
+    <link rel="stylesheet" href="./footer.css">
+
+    <style>
+        .container#homeView {
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        .directory-container {
+            width: 100%;
+            max-width: 100%;
+            border-radius: 20px;
+            box-sizing: border-box;
+        }
+        .puskesmas-slide {
+            display: none;
+        }
+        .puskesmas-slide.active {
+            display: grid;
+        }
+        .puskesmas-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .pkm-page-btn {
+            border: none;
+            background: #ffffff;
+            color: #0b5145;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .pkm-page-btn:hover:not(:disabled) {
+            background: #eaf3ee;
+        }
+        .pkm-page-btn.active {
+            background: #0b5145;
+            color: #ffffff;
+        }
+        .pkm-page-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        #footer-placeholder {
+            width: 100%;
+            margin-top: 20px;
+        }
+        #footer-placeholder footer {
+            border-radius: 20px;
+            margin: 0;
+        }
+    </style>
 </head>
 <body>
+    <div class="dashboard-wrapper">
 
-<main class="directory-container">
-
-    <a href="brebes.html" class="back-link">
-        ← Kembali ke Layanan
-    </a>
-
-    <header class="directory-header">
-        <span class="header-label">DIREKTORI LAYANAN KESEHATAN</span>
-        <h1>Website Puskesmas</h1>
-        <p>
-            Temukan website resmi Puskesmas di Kabupaten Brebes.
-        </p>
-    </header>
-
-    <section class="directory-content">
-
-        <div class="section-heading">
-            <span class="section-number">03</span>
-            <div>
-                <h2>Puskesmas</h2>
-                <p>Daftar website fasilitas kesehatan di Kabupaten Brebes.</p>
+        <!-- Navbar -->
+        <header class="navbar">
+            <div class="logo-container">
+                <img class="logo-img" src="./assets/logo-brebes.webp" alt="Lambang Kabupaten Brebes">
+                <span class="tag-kabupaten">KABUPATEN BREBES</span>
             </div>
+
+            <nav class="nav-menu" aria-label="Navigasi utama">
+                <a href="./brebes.html#mengenal" class="nav-item">
+                    MENGENAL BREBES <span class="chevron" aria-hidden="true"></span>
+                </a>
+
+                <a href="./brebes.html#layanan-publik" class="nav-item active">
+                    LAYANAN PUBLIK <span class="chevron" aria-hidden="true"></span>
+                </a>
+
+                <a href="./berita.html" class="nav-item">
+                    INFORMASI PUBLIK <span class="chevron" aria-hidden="true"></span>
+                </a>
+
+                <a href="./transparansi.html" class="nav-item">
+                    TRANSPARANSI <span class="chevron" aria-hidden="true"></span>
+                </a>
+            </nav>
+
+            <div class="toggle-container">
+                <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Ganti mode tampilan gelap atau terang">
+                <label for="theme-toggle" class="toggle-switch" title="Ganti Tema"></label>
+            </div>
+        </header>
+
+        <div class="container" id="homeView">
+            <main class="directory-container">
+                <header class="directory-header">
+                    <a href="./brebes.html#layanan-publik" class="back-button">
+                        <span class="back-arrow" aria-hidden="true">←</span>
+                        <span>Kembali ke Layanan</span>
+                    </a>
+                    <span class="eyebrow">WEBSITE LAYANAN PENGGABUNGAN</span>
+                    <h1>Direktori Website Puskesmas</h1>
+                    <p>Informasi layanan kesehatan dasar, fasilitas, dan tautan puskesmas di Kabupaten Brebes.</p>
+                </header>
+
+                <section class="directory-content">
+                    <section class="directory-section active" id="puskesmas">
+
+                        <div class="agency-detail-grid puskesmas-slide active" data-slide="1">
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Brebes</h3>
+                                    <p>Pelayanan kesehatan dasar, rawat jalan, imunisasi, dan layanan kesehatan ibu &amp; anak.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Kaligangsa</h3>
+                                    <p>Layanan kesehatan masyarakat, pemeriksaan umum, dan program promotif-preventif.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Jatibarang</h3>
+                                    <p>Pelayanan medis dasar, laboratorium sederhana, dan kesehatan lingkungan wilayah Jatibarang.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Wanasari</h3>
+                                    <p>Layanan kesehatan keluarga, posyandu, dan pembinaan kesehatan masyarakat Wanasari.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="agency-detail-grid puskesmas-slide" data-slide="2">
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Tanjung</h3>
+                                    <p>Pelayanan kesehatan umum, KIA/KB, dan dukungan program kesehatan daerah.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Losari</h3>
+                                    <p>Layanan kesehatan dasar, pencegahan penyakit menular, dan edukasi warga Losari.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Bumiayu</h3>
+                                    <p>Pelayanan kesehatan wilayah selatan, pemeriksaan rawat jalan, dan kesehatan ibu-anak.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="agency-detail-card">
+                                <div class="agency-detail-icon">✚</div>
+                                <div class="agency-detail-info">
+                                    <h3>Puskesmas Paguyangan</h3>
+                                    <p>Layanan kesehatan dasar, pembinaan gizi masyarakat, dan posyandu kawasan Paguyangan.</p>
+                                    <div class="agency-links">
+                                        <a href="https://dinkesda.brebeskab.go.id/" target="_blank" rel="noopener noreferrer">
+                                            Info Layanan Kesehatan ↗
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="puskesmas-pagination" id="puskesmasPagination" aria-label="Navigasi slide puskesmas">
+                            <button type="button" class="pkm-page-btn" id="pkmPrevBtn" disabled>← Sebelumnya</button>
+                            <button type="button" class="pkm-page-btn active" data-pkm-slide="1">Slide 1</button>
+                            <button type="button" class="pkm-page-btn" data-pkm-slide="2">Slide 2</button>
+                            <button type="button" class="pkm-page-btn" id="pkmNextBtn">Berikutnya →</button>
+                        </div>
+
+                    </section>
+                </section>
+
+                <footer class="directory-footer">
+                    <p>Direktori Website Instansi Kabupaten Brebes</p>
+                </footer>
+            </main>
         </div>
 
-        <div class="agency-grid">
+        <div id="footer-placeholder"></div>
 
-            <!-- 01 -->
-            <a href="https://puskesmasbandungsari.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Bandungsari</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
+    </div>
 
-            <!-- 02 -->
-            <a href="https://puskesmasbanjarharjo.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Banjarharjo</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const slides = Array.from(document.querySelectorAll(".puskesmas-slide"));
+            const slideBtns = Array.from(document.querySelectorAll("[data-pkm-slide]"));
+            const prevBtn = document.getElementById("pkmPrevBtn");
+            const nextBtn = document.getElementById("pkmNextBtn");
+            let currentSlide = 1;
 
-            <!-- 03 -->
-            <a href="https://puskesmasbantarkawung.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Bantarkawung</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
+            function showPkmSlide(num) {
+                currentSlide = Math.min(Math.max(1, num), slides.length);
+                slides.forEach((slide, idx) => {
+                    slide.classList.toggle("active", idx + 1 === currentSlide);
+                });
+                slideBtns.forEach((btn) => {
+                    btn.classList.toggle("active", Number(btn.dataset.pkmSlide) === currentSlide);
+                });
+                if (prevBtn) prevBtn.disabled = currentSlide <= 1;
+                if (nextBtn) nextBtn.disabled = currentSlide >= slides.length;
+            }
 
-            <!-- 04 -->
-            <a href="https://puskesmasbentar.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Bentar</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 05 -->
-            <a href="https://puskesmasbojongsari.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Bojongsari</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 06 -->
-            <a href="https://puskesmasbrebes.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Brebes</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 07 -->
-            <a href="https://puskesmasbuaran.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Buaran</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 08 -->
-            <a href="https://puskesmasbulakamba.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Bulakamba</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 09 -->
-            <a href="https://puskesmasbumiayu.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Bumiayu</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 10 -->
-            <a href="https://puskesmascikakak.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Cikakak</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 11 -->
-            <a href="https://puskesmascikeusalkidul.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Cikeusal Kidul</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 12 -->
-            <a href="https://puskesmasjagalempeni.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Jagalempeni</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 13 -->
-            <a href="https://puskesmasjatibarang.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Jatibarang</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 14 -->
-            <a href="https://puskesmasjatirokeh.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Jatirokeh</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 15 -->
-            <a href="https://puskesmaskaligangsa.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kaligangsa</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 16 -->
-            <a href="https://puskesmaskalimati.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kalimati</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 17 -->
-            <a href="https://puskesmaskaliwadas.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kaliwadas</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 18 -->
-            <a href="https://puskesmaskecipir.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kecipir</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 19 -->
-            <a href="https://puskesmaskemurangwetan.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kemurang Wetan</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 20 -->
-            <a href="https://puskesmaskersana.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kersana</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 21 -->
-            <a href="https://puskesmasketanggungan.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Ketanggungan</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 22 -->
-            <a href="https://puskesmasklikiran.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Klikiran</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 23 -->
-            <a href="https://puskesmaskluwut.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kluwut</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 24 -->
-            <a href="https://puskesmaskutamendala.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Kutamendala</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 25 -->
-            <a href="https://puskesmaslarangan.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Larangan</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 26 -->
-            <a href="https://puskesmaslosari.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Losari</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 27 -->
-            <a href="https://puskesmasluwunggede.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Luwunggede</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 28 -->
-            <a href="https://puskesmaspaguyangan.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Paguyangan</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 29 -->
-            <a href="https://puskesmaspemaron.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Pemaron</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 30 -->
-            <a href="https://puskesmassalem.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Salem</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 31 -->
-            <a href="https://puskesmassidamulya.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Sidamulya</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-            <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 32 -->
-            <a href="https://puskesmassirampog.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Sirampog</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 33 -->
-            <a href="https://puskesmassitanggal.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Sitanggal</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 34 -->
-            <a href="https://puskesmassiwuluh.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Siwuluh</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 35 -->
-            <a href="https://puskesmastanjung.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Tanjung</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 36 -->
-            <a href="https://puskesmastonjong.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Tonjong</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-            <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 37 -->
-            <a href="https://puskesmaswanasari.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Wanasari</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-            <!-- 38 -->
-            <a href="https://puskesmaswinduaji.brebeskab.go.id" target="_blank" rel="noopener noreferrer" class="agency-card">
-                <div class="agency-icon">✚</div>
-                <div class="agency-info">
-                    <h3>Puskesmas Winduaji</h3>
-                    <p>Informasi kesehatan dan pelayanan masyarakat.</p>
-                    <span class="website-link">Buka Website ↗</span>
-                </div>
-            </a>
-
-        </div>
-    </section>
-
-</main>
-<div id="footer-placeholder"></div>
-
-<script src="footer.js"></script>
-</body>
-</html>
-
+            slideBtns.forEach((btn) => {
+                btn.addEventListener("click", () => showPkmSlide(Number(btn.dataset.pkmSlide)));
+            });
+            prevBtn?.addEventListener("click", () => showPkmSlide(currentSlide - 1));
+            nextBtn?.addEventListener("click", () => showPkmSlide(currentSlide + 1));
+        });
+    </script>
+    <script src="./dinas-badan.js"></script>
+    <script src="./footer.js"></script>
 </body>
 </html>

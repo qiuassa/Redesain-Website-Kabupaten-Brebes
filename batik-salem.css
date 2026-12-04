@@ -1,0 +1,259 @@
+/* ================= WATERMARK BATIK SALEM DI PINGGIR ================= */
+/* Samakan warna latar luar dengan nuansa hijau utama portal */
+html {
+    background: #075b53 !important;
+}
+
+html:has(#theme-toggle:checked) {
+    background: #0d2b33 !important;
+}
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: clamp(140px, 22vw, 340px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.11;
+    background-repeat: repeat;
+    background-size: 220px 220px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23e6f2ec' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 55 C55 25, 85 95, 135 60 C175 32, 195 85, 220 55' stroke-width='2.4'/%3E%3Cpath d='M0 61 C55 31, 85 101, 135 66 C175 38, 195 91, 220 61' stroke-width='1' stroke-dasharray='3 4'/%3E%3Cpath d='M45 0 C20 55, 95 90, 55 145 C25 185, 80 200, 45 220' stroke-width='2.2'/%3E%3Cpath d='M165 0 C195 50, 125 95, 170 150 C195 182, 140 202, 165 220' stroke-width='2.2'/%3E%3Cpath d='M82 68 Q95 45 112 42' stroke-width='1.4'/%3E%3Ccircle cx='114' cy='41' r='2.3' fill='%23e6f2ec'/%3E%3Ccircle cx='103' cy='38' r='1.8' fill='%23e6f2ec'/%3E%3Ccircle cx='95' cy='52' r='1.8' fill='%23e6f2ec'/%3E%3Cpath d='M132 132 Q115 112 98 116' stroke-width='1.4'/%3E%3Ccircle cx='95' cy='117' r='2.3' fill='%23e6f2ec'/%3E%3Ccircle cx='106' cy='109' r='1.8' fill='%23e6f2ec'/%3E%3Ccircle cx='116' cy='122' r='1.8' fill='%23e6f2ec'/%3E%3C/g%3E%3Cg fill='%23e6f2ec'%3E%3Cpath d='M62 64 L52 54 L56 49 L46 43 L51 38 L42 32 L54 33 L58 27 L64 36 L70 33 L70 43 L76 45 L69 52 L73 58 Z'/%3E%3Cpath d='M154 78 L166 68 L162 62 L173 57 L169 51 L179 46 L167 45 L164 38 L156 46 L151 42 L149 52 L143 53 L149 61 L144 67 Z'/%3E%3Cpath d='M52 156 L40 164 L44 170 L33 175 L37 181 L27 186 L39 187 L42 194 L50 186 L55 190 L57 180 L63 179 L57 171 L62 165 Z'/%3E%3Cpath d='M168 158 L179 167 L175 173 L186 178 L182 184 L192 189 L180 190 L177 197 L169 189 L164 193 L162 183 L156 182 L162 174 L157 168 Z'/%3E%3Cg transform='translate(64 66)'%3E%3Cpath d='M0 -18 L4 -5 L16 -9 L7 0 L16 9 L4 5 L0 18 L-4 5 L-16 9 L-7 0 L-16 -9 L-4 -5 Z'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23134E5E'/%3E%3C/g%3E%3Cg transform='translate(152 80) rotate(22)'%3E%3Cpath d='M0 -17 L4 -5 L15 -8 L6 0 L15 8 L4 5 L0 17 L-4 5 L-15 8 L-6 0 L-15 -8 L-4 -5 Z'/%3E%3Ccircle cx='0' cy='0' r='2.8' fill='%23134E5E'/%3E%3C/g%3E%3Cg transform='translate(54 156) rotate(-18)'%3E%3Cpath d='M0 -17 L4 -5 L15 -8 L6 0 L15 8 L4 5 L0 17 L-4 5 L-15 8 L-6 0 L-15 -8 L-4 -5 Z'/%3E%3Ccircle cx='0' cy='0' r='2.8' fill='%23134E5E'/%3E%3C/g%3E%3Cg transform='translate(166 160) rotate(12)'%3E%3Cpath d='M0 -18 L4 -5 L16 -9 L7 0 L16 9 L4 5 L0 18 L-4 5 L-16 9 L-7 0 L-16 -9 L-4 -5 Z'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23134E5E'/%3E%3C/g%3E%3Cg transform='translate(112 22)'%3E%3Cpath d='M0 -9 L2.2 -2.5 L8.5 -4.5 L3.5 0 L8.5 4.5 L2.2 2.5 L0 9 L-2.2 2.5 L-8.5 4.5 L-3.5 0 L-8.5 -4.5 L-2.2 -2.5 Z'/%3E%3C/g%3E%3Cg transform='translate(110 188)'%3E%3Cpath d='M0 -9 L2.2 -2.5 L8.5 -4.5 L3.5 0 L8.5 4.5 L2.2 2.5 L0 9 L-2.2 2.5 L-8.5 4.5 L-3.5 0 L-8.5 -4.5 L-2.2 -2.5 Z'/%3E%3C/g%3E%3Cg transform='translate(18 112)'%3E%3Cpath d='M0 -8 L2 -2.2 L7.5 -4 L3 0 L7.5 4 L2 2.2 L0 8 L-2 2.2 L-7.5 4 L-3 0 L-7.5 -4 L-2 -2.2 Z'/%3E%3C/g%3E%3Cg transform='translate(202 114)'%3E%3Cpath d='M0 -8 L2 -2.2 L7.5 -4 L3 0 L7.5 4 L2 2.2 L0 8 L-2 2.2 L-7.5 4 L-3 0 L-7.5 -4 L-2 -2.2 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+body::before {
+    left: 0;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%);
+}
+
+body::after {
+    right: 0;
+    transform: scaleX(-1);
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 100%);
+}
+
+.dashboard-wrapper,
+.container,
+main,
+header.navbar,
+footer {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    body::before,
+    body::after {
+        width: 90px;
+        opacity: 0.08;
+    }
+}
+
+:root,
+html {
+    --color-page: #075b53;
+    --color-frame: #075b53;
+    --color-frame-mid: #075b53;
+    --color-frame-end: #075b53;
+    background: #075b53 !important;
+}
+
+html:has(#theme-toggle:checked) {
+    --color-page: #0d2b33;
+    --color-frame: #0d2b33;
+    --color-frame-mid: #0d2b33;
+    --color-frame-end: #0d2b33;
+    background: #0d2b33 !important;
+}
+
+/* ================= FOOTER SERAGAM & FULL KE BAWAH ================= */
+.dashboard-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-footer {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.site-footer-inner {
+    width: 100%;
+    padding: 26px 32px 28px;
+    border-radius: 18px 18px 0 0;
+    background: #c8dcd1;
+    color: #06483f;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.site-footer-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.site-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.site-footer-kicker {
+    font-family: Inter, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #2b5c52;
+}
+
+.site-footer-title {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    color: #06483f;
+}
+
+.site-footer-social {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.site-footer-label {
+    font-family: Inter, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #06483f;
+}
+
+.site-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #3b695f;
+}
+
+.site-footer-links a {
+    color: #075b53;
+    text-decoration: none;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.site-footer-links a:hover {
+    color: #033d37;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 11.5px;
+    color: #2b5c52;
+}
+
+.site-footer-contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.site-footer-contact svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: #075b53;
+}
+
+.site-footer-divider {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid rgba(6, 72, 63, 0.2);
+    margin: 2px 0;
+}
+
+.site-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.site-footer-copyright {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 11.5px;
+    color: #2b5c52;
+}
+
+/* Mode gelap */
+html:has(#theme-toggle:checked) .site-footer-inner {
+    background: #14363d;
+    color: #e6f2ec;
+}
+
+html:has(#theme-toggle:checked) .site-footer-kicker,
+html:has(#theme-toggle:checked) .site-footer-contact,
+html:has(#theme-toggle:checked) .site-footer-copyright {
+    color: #b7cfc6;
+}
+
+html:has(#theme-toggle:checked) .site-footer-title,
+html:has(#theme-toggle:checked) .site-footer-label,
+html:has(#theme-toggle:checked) .site-footer-links a,
+html:has(#theme-toggle:checked) .site-footer-contact svg {
+    color: #e6f2ec;
+}
+
+@media (max-width: 768px) {
+    .site-footer-inner {
+        padding: 20px 18px 24px;
+        border-radius: 14px 14px 0 0;
+    }
+
+    .site-footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-footer-social {
+        align-items: flex-start;
+    }
+
+    .site-footer-contact {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

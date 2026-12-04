@@ -1,4 +1,19 @@
-/* ================= TRANSPARANSI TPAD: BG HIJAU TUA, KONTEN HIJAU MUDA ================= */
+/* ================= TRANSPARANSI TPAD (HIJAU KONSISTEN & JARAK LEGA) ================= */
+:root,
+html {
+    --color-page: #075b53;
+    --color-frame: #075b53;
+    --color-frame-mid: #075b53;
+    --color-frame-end: #075b53;
+}
+
+html:has(#theme-toggle:checked) {
+    --color-page: #0d2b33;
+    --color-frame: #0d2b33;
+    --color-frame-mid: #0d2b33;
+    --color-frame-end: #0d2b33;
+}
+
 .chevron {
     width: 5px;
     height: 5px;
@@ -6,73 +21,86 @@
     display: inline-block;
 }
 
-/* Latar paling belakang (frame luar) -> Hijau Tua */
-html,
-body,
+/* Wrapper tetap transparan agar latar hijau & Batik Salem terlihat */
 .dashboard-wrapper {
-    background: #06483f !important;
-    background-image: none !important;
+    background: transparent !important;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
 }
 
-/* Section & Kartu Konten Utama -> Hijau Muda */
+/* Section & Kartu Konten Utama (lebar seimbang dengan footer, tidak mepet ujung) */
 .transparansi-section {
-    background: #c8dcd1 !important;
-    background-image: none !important;
-    padding: 20px !important;
-    border-radius: 18px !important;
-    color: #06483f !important;
+    width: calc(100% - 72px);
+    max-width: 1368px;
+    margin: 18px auto 0;
+    padding: 24px 32px;
+    border-radius: 18px;
+    background: #c8dcd1;
+    color: #06483f;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
 .transparansi-card,
 .transparansi-panel,
 .transparansi-container {
-    background: #c8dcd1 !important;
-    background-image: none !important;
-    border-radius: 16px !important;
-    padding: 24px 28px !important;
-    box-shadow: none !important;
-    color: #06483f !important;
+    background: transparent;
+    border-radius: 14px;
+    padding: 4px 6px;
+    box-shadow: none;
+    color: #06483f;
 }
 
 .transparansi-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
 }
 
+.transparansi-header > div:first-child {
+    flex: 1 1 520px;
+    min-width: 0;
+}
+
 .transparansi-title {
-    margin: 0 !important;
-    font-family: Inter, Arial, sans-serif !important;
-    font-size: clamp(18px, 2vw, 24px) !important;
-    font-weight: 800 !important;
-    line-height: 1.3 !important;
-    letter-spacing: 0.3px;
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    font-size: clamp(17px, 1.7vw, 21px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: 0.25px;
     text-transform: uppercase;
-    color: #06483f !important;
+    color: #06483f;
 }
 
 .transparansi-subtitle {
-    margin: 6px 0 0 !important;
-    font-family: Inter, Arial, sans-serif !important;
-    font-size: 12px !important;
-    line-height: 1.5 !important;
-    color: #2b5c52 !important;
+    margin: 5px 0 0;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #2b5c52;
 }
 
 .verified-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
+    gap: 7px;
+    padding: 7px 13px;
     border-radius: 999px;
-    background: #d7e7de !important;
-    border: 1px solid #9ec0ae;
-    color: #06483f !important;
+    background: rgba(247, 250, 248, 0.82);
+    border: 1px solid rgba(6, 72, 63, 0.25);
+    color: #06483f;
     font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .verified-badge svg {
@@ -81,26 +109,26 @@ body,
     flex-shrink: 0;
 }
 
-/* Search Dokumen -> Hijau Muda */
+/* Search Dokumen */
 .doc-search-box {
-    width: min(100%, 300px) !important;
-    height: 36px !important;
-    margin: 18px 0 20px !important;
-    padding: 0 12px !important;
+    width: min(100%, 300px);
+    height: 36px;
+    margin: 16px 0 18px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     gap: 8px;
-    border-radius: 8px !important;
-    border: 1px solid #9ec0ae !important;
-    background: #d7e7de !important;
-    box-shadow: none !important;
+    border-radius: 9px;
+    border: 1px solid rgba(6, 72, 63, 0.26);
+    background: rgba(247, 250, 248, 0.82);
+    box-shadow: none;
 }
 
 .doc-search-box svg {
     width: 14px;
     height: 14px;
     flex-shrink: 0;
-    color: #06483f !important;
+    color: #06483f;
 }
 
 .doc-search-box input {
@@ -108,24 +136,24 @@ body,
     height: 100%;
     border: 0;
     outline: 0;
-    background: transparent !important;
-    color: #06483f !important;
+    background: transparent;
+    color: #06483f;
     font-family: Inter, Arial, sans-serif;
     font-size: 12px;
 }
 
 .doc-search-box input::placeholder {
-    color: #3b695f !important;
+    color: #3b695f;
 }
 
-/* Tabel Dokumen -> Hijau Muda */
+/* Tabel Dokumen */
 .table-responsive {
     width: 100%;
     overflow-x: auto;
-    background: #d7e7de !important;
-    border-radius: 10px !important;
-    border: 1px solid #9ec0ae !important;
-    box-shadow: none !important;
+    background: #d7e7de;
+    border-radius: 10px;
+    border: 1px solid rgba(6, 72, 63, 0.24);
+    box-shadow: none;
 }
 
 .doc-table {
@@ -137,33 +165,33 @@ body,
 }
 
 .doc-table thead th {
-    padding: 12px 14px !important;
-    background: #c8dcd1 !important;
-    color: #06483f !important;
-    font-size: 10px !important;
-    font-weight: 700 !important;
+    padding: 11px 13px;
+    background: #c8dcd1;
+    color: #06483f;
+    font-size: 10px;
+    font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    border-bottom: 1px solid #9ec0ae !important;
+    border-bottom: 1px solid rgba(6, 72, 63, 0.24);
     white-space: nowrap;
 }
 
 .doc-table tbody td {
-    padding: 14px !important;
-    background: #d7e7de !important;
-    color: #06483f !important;
-    font-size: 12px;
+    padding: 11px 13px;
+    background: #d7e7de;
+    color: #06483f;
+    font-size: 11.5px;
     line-height: 1.45;
-    border-bottom: 1px solid #b5cfc0 !important;
+    border-bottom: 1px solid rgba(6, 72, 63, 0.14);
     vertical-align: middle;
 }
 
 .doc-table tbody tr:last-child td {
-    border-bottom: 0 !important;
+    border-bottom: 0;
 }
 
 .doc-table tbody tr:hover td {
-    background: #c3dacd !important;
+    background: #c3dacd;
 }
 
 .col-no,
@@ -179,7 +207,7 @@ body,
     gap: 10px;
 }
 
-/* Badge PDF Merah */
+/* Badge PDF */
 .doc-table .pdf-badge,
 .doc-table .badge-pdf,
 .doc-table .doc-type,
@@ -193,8 +221,8 @@ body,
     padding: 2px 6px;
     margin-bottom: 4px;
     border-radius: 4px;
-    background: #e53935 !important;
-    color: #ffffff !important;
+    background: #c62828;
+    color: #ffffff;
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 0.4px;
@@ -206,36 +234,36 @@ body,
     display: block;
     margin-top: 3px;
     font-size: 10.5px;
-    color: #2b5c52 !important;
+    color: #2b5c52;
 }
 
 .year-pill {
     display: inline-block;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #c8dcd1 !important;
-    border: 1px solid #9ec0ae;
-    color: #06483f !important;
+    background: #c8dcd1;
+    border: 1px solid rgba(6, 72, 63, 0.25);
+    color: #06483f;
     font-size: 11px;
     font-weight: 700;
 }
 
-/* Tombol Download Biru */
+/* Tombol Download Hijau Tua */
 .doc-table td.col-action a,
 .doc-table td:last-child a,
 .doc-table td:last-child button,
 .doc-action-btn,
 .btn-download,
 .download-btn {
-    display: inline-flex !important;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 6px 12px !important;
-    border-radius: 6px !important;
-    border: 0 !important;
-    background: #1976d2 !important;
-    color: #ffffff !important;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 0;
+    background: #075b53;
+    color: #ffffff;
     font-family: Inter, Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
@@ -251,13 +279,13 @@ body,
 .doc-action-btn:hover,
 .btn-download:hover,
 .download-btn:hover {
-    background: #125aa3 !important;
+    background: #03443e;
     transform: translateY(-1px);
 }
 
-/* Footer & Pagination -> Hijau Muda */
+/* Footer & Pagination */
 .transparansi-footer {
-    margin-top: 18px;
+    margin-top: 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -267,7 +295,7 @@ body,
 
 .entries-info {
     font-size: 12px;
-    color: #2b5c52 !important;
+    color: #2b5c52;
 }
 
 .pagination-controls {
@@ -280,9 +308,9 @@ body,
 .page-btn {
     padding: 6px 12px;
     border-radius: 6px;
-    border: 1px solid #9ec0ae !important;
-    background: #d7e7de !important;
-    color: #06483f !important;
+    border: 1px solid rgba(6, 72, 63, 0.25);
+    background: #d7e7de;
+    color: #06483f;
     font-family: Inter, Arial, sans-serif;
     font-size: 11.5px;
     font-weight: 600;
@@ -291,13 +319,13 @@ body,
 }
 
 .page-btn:hover {
-    background: #c3dacd !important;
+    background: #c3dacd;
 }
 
 .page-btn.active {
-    background: #06483f !important;
-    color: #e6f2ec !important;
-    border-color: #06483f !important;
+    background: #06483f;
+    color: #e6f2ec;
+    border-color: #06483f;
 }
 
 .transparansi-section svg {
@@ -307,26 +335,106 @@ body,
 /* Responsif */
 @media (max-width: 768px) {
     .transparansi-section {
-        padding: 14px !important;
+        width: calc(100% - 28px);
+        max-width: 100%;
+        margin: 14px auto 0;
+        padding: 18px 16px;
+        gap: 14px;
     }
 
-    .transparansi-card,
-    .transparansi-panel,
-    .transparansi-container {
-        padding: 18px 16px !important;
+    .transparansi-header {
+        align-items: flex-start;
     }
 
     .doc-search-box {
-        width: 100% !important;
+        width: 100%;
     }
 
     .doc-table thead th,
     .doc-table tbody td {
-        padding: 11px 12px !important;
+        padding: 10px 11px;
     }
 
     .transparansi-footer {
         flex-direction: column;
         align-items: flex-start;
+    }
+}
+
+/* ================= RAPIKAN NAVBAR DI HALAMAN TRANSPARANSI ================= */
+.dashboard-wrapper {
+    padding-top: 94px !important;
+}
+
+.navbar,
+header.navbar {
+    position: fixed !important;
+    top: 12px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 72px) !important;
+    max-width: 1368px !important;
+    min-height: 60px !important;
+    padding: 10px 24px !important;
+    border-radius: 999px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    background: #043b35 !important;
+    border: 1px solid rgba(238, 247, 242, 0.24) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22) !important;
+    z-index: 1000 !important;
+    box-sizing: border-box !important;
+}
+
+/* Pastikan logo, menu tengah, dan toggle tetap sejajar 1 baris */
+.navbar .logo-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+}
+
+.navbar .nav-menu {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 22px !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+    margin: 0 auto !important;
+}
+
+.navbar .theme-switch,
+.navbar .toggle-wrapper,
+.navbar label:has(#theme-toggle) {
+    flex-shrink: 0 !important;
+    margin-left: 0 !important;
+}
+
+/* Mode gelap */
+:root.dark-theme .navbar,
+:root:has(#theme-toggle:checked) .navbar {
+    background: #0b2126 !important;
+    border-color: rgba(211, 233, 225, 0.2) !important;
+}
+
+@media (max-width: 900px) {
+    .dashboard-wrapper {
+        padding-top: 84px !important;
+    }
+
+    .navbar,
+    header.navbar {
+        top: 10px !important;
+        width: calc(100% - 24px) !important;
+        padding: 8px 16px !important;
+        border-radius: 18px !important;
+    }
+
+    .navbar .nav-menu {
+        gap: 12px !important;
     }
 }

@@ -32,18 +32,81 @@ html {
 }
 
 .back-button {
-    display: inline-block;
-    text-decoration: none;
-    color: #164c42;
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 8px 10px;
     margin-bottom: 20px;
-    font-weight: 600;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid rgba(11, 81, 69, 0.22);
+    color: #0b5145;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(11, 81, 69, 0.08);
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.back-button::before,
+.back-button::after {
+    content: none !important;
+    display: none !important;
+}
+
+.back-button .back-arrow {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e3efe9;
+    color: #075b53;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
 }
 
 .back-button:hover {
-    text-decoration: underline;
+    background: #0b5145;
+    border-color: #0b5145;
+    color: #ffffff;
+    transform: translateX(-3px);
+    box-shadow: 0 8px 18px rgba(11, 81, 69, 0.18);
 }
 
+.back-button:hover .back-arrow {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    transform: translateX(-2px);
+}
+
+:root:has(#theme-toggle:checked) .back-button {
+    background: #18342f;
+    border-color: rgba(139, 203, 187, 0.28);
+    color: #d3e9e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+:root:has(#theme-toggle:checked) .back-button .back-arrow {
+    background: #234740;
+    color: #8bcbbb;
+}
+
+:root:has(#theme-toggle:checked) .back-button:hover {
+    background: #8bcbbb;
+    border-color: #8bcbbb;
+    color: #102b26;
+}
+
+:root:has(#theme-toggle:checked) .back-button:hover .back-arrow {
+    background: rgba(16, 43, 38, 0.16);
+    color: #102b26;
+}
 .eyebrow {
     display: block;
     font-size: 10px;

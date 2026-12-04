@@ -685,3 +685,98 @@
 
     closeBtn?.addEventListener("click", tutupModal);
 })();
+document.querySelectorAll('.nav-menu a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href");
+        const targetEl = targetId ? document.querySelector(targetId) : null;
+        if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.pushState(null, "", targetId);
+        }
+    });
+});
+
+(function syncNavbarActiveState() {
+    const navLinks = Array.from(document.querySelectorAll(".navbar .nav-item"));
+    if (!navLinks.length) return;
+
+    const hashLinks = navLinks.filter((link) => {
+        const href = link.getAttribute("href") || "";
+        return href.startsWith("#");
+    });
+
+    function setActiveLink(targetLink) {
+        if (!targetLink) return;
+        navLinks.forEach((item) => item.classList.remove("active"));
+        targetLink.classList.add("active");
+    }
+
+    // Sinkronkan saat halaman pertama kali dibuka jika sudah ada hash
+    if (window.location.hash) {
+        const matched = hashLinks.find((link) => link.getAttribute("href") === window.location.hash);
+        if (matched) setActiveLink(matched);
+    }
+
+    // Pindahkan garis aktif saat link hash diklik
+    hashLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const targetId = link.getAttribute("href");
+            const targetEl = targetId ? document.querySelector(targetId) : null;
+            if (targetEl) {
+                e.preventDefault();
+                setActiveLink(link);
+                targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                history.pushState(null, "", targetId);
+            }
+        });
+    });
+
+    // Update otomatis garis aktif sesuai section yang sedang terlihat saat di-scroll
+    const sections = [
+        { el: document.getElementById("mengenal"), href: "#mengenal" },
+        { el: document.getElementById("layanan-publik"), href: "#layanan-publik" },
+        { el: document.getElementById("berita"), href: "#berita" }
+    ].filter((s) => s.el);
+
+    if (sections.length && hashLinks.length) {
+        let scrollTicking = false;
+
+        function updateActiveByScroll() {
+            const scrollPos = window.scrollY + 140;
+            let currentHref = "#mengenal";
+
+            sections.forEach((sec) => {
+                if (sec.el.offsetTop <= scrollPos) {
+                    currentHref = sec.href;
+                }
+            });
+
+            const activeLink = hashLinks.find((link) => link.getAttribute("href") === currentHref);
+            if (activeLink) setActiveLink(activeLink);
+            scrollTicking = false;
+        }
+
+        window.addEventListener(
+            "scroll",
+            () => {
+                if (!scrollTicking) {
+                    window.requestAnimationFrame(updateActiveByScroll);
+                    scrollTicking = true;
+                }
+            },
+            { passive: true }
+        );
+    }
+})();
+(function () {
+    const navbar = document.querySelector(".navbar");
+    if (!navbar) return;
+
+    function updateNavbarScroll() {
+        navbar.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+
+    window.addEventListener("scroll", updateNavbarScroll, { passive: true });
+    updateNavbarScroll();
+})();

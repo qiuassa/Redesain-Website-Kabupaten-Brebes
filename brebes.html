@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./brebes.css">
     <link rel="stylesheet" href="./berita.css">
     <link rel="stylesheet" href="./footer.css">
+    <link rel="stylesheet" href="./batik-salem.css">
 </head>
 <body>
 
@@ -103,7 +104,78 @@
                     <div class="map-placeholder">
                         <div class="map-header-overlay">
                             <span class="map-badge-top">Peta Wisata<br><strong>Kabupaten Brebes</strong></span>
-                            <span class="map-compass" title="Arah Utara">U</span>
+                            <div class="map-compass" title="Arah Mata Angin (U / N)" aria-label="Kompas arah mata angin">
+    <svg class="compass-rose-svg" viewBox="-52 -52 104 104" role="img" aria-hidden="true">
+        <!-- Cincin luar & dalam kompas -->
+        <circle class="rose-ring-outer" cx="0" cy="0" r="27" />
+        <circle class="rose-ring-inner" cx="0" cy="0" r="24" />
+        <circle class="rose-ring-core" cx="0" cy="0" r="11" />
+
+        <!-- Garis pembagi cincin & titik derajat -->
+        <g class="rose-ticks">
+            <line x1="0" y1="-27" x2="0" y2="-24" />
+            <line x1="27" y1="0" x2="24" y2="0" />
+            <line x1="0" y1="27" x2="0" y2="24" />
+            <line x1="-27" y1="0" x2="-24" y2="0" />
+            <circle cx="0" cy="-31" r="1.4" />
+            <circle cx="22" cy="-22" r="1.4" />
+            <circle cx="31" cy="0" r="1.4" />
+            <circle cx="22" cy="22" r="1.4" />
+            <circle cx="0" cy="31" r="1.4" />
+            <circle cx="-22" cy="22" r="1.4" />
+            <circle cx="-31" cy="0" r="1.4" />
+            <circle cx="-22" cy="-22" r="1.4" />
+        </g>
+
+        <!-- Jarum 4 arah diagonal (TL, TR, BR, BL) -->
+        <g class="rose-intercardinal">
+            <polygon points="0,0 -4,-4 -20,-20" class="rose-dark" />
+            <polygon points="0,0 4,-4 -20,-20" class="rose-light" />
+
+            <polygon points="0,0 4,-4 20,-20" class="rose-dark" />
+            <polygon points="0,0 4,4 20,-20" class="rose-light" />
+
+            <polygon points="0,0 4,4 20,20" class="rose-dark" />
+            <polygon points="0,0 -4,4 20,20" class="rose-light" />
+
+            <polygon points="0,0 -4,4 -20,20" class="rose-dark" />
+            <polygon points="0,0 -4,-4 -20,20" class="rose-light" />
+        </g>
+
+        <!-- Jarum 4 arah utama (U/N, T/E, S, B/W) -->
+        <g class="rose-cardinal">
+            <!-- Utara (Atas) -->
+            <polygon points="0,0 -5.5,-5.5 0,-34" class="rose-dark" />
+            <polygon points="0,0 5.5,-5.5 0,-34" class="rose-light" />
+
+            <!-- Timur (Kanan) -->
+            <polygon points="0,0 5.5,-5.5 34,0" class="rose-dark" />
+            <polygon points="0,0 5.5,5.5 34,0" class="rose-light" />
+
+            <!-- Selatan (Bawah) -->
+            <polygon points="0,0 5.5,5.5 0,34" class="rose-dark" />
+            <polygon points="0,0 -5.5,5.5 0,34" class="rose-light" />
+
+            <!-- Barat (Kiri) -->
+            <polygon points="0,0 -5.5,5.5 -34,0" class="rose-dark" />
+            <polygon points="0,0 -5.5,-5.5 -34,0" class="rose-light" />
+        </g>
+
+        <!-- Titik pusat -->
+        <circle cx="0" cy="0" r="2.6" class="rose-center-dot" />
+
+        <!-- Label arah mata angin -->
+        <text x="0" y="-38" class="rose-label-main">U</text>
+        <text x="0" y="47" class="rose-label-main">S</text>
+        <text x="43" y="3.5" class="rose-label-main">T</text>
+        <text x="-43" y="3.5" class="rose-label-main">B</text>
+
+        <text x="25" y="-25" class="rose-label-sub">TL</text>
+        <text x="25" y="30" class="rose-label-sub">TG</text>
+        <text x="-25" y="30" class="rose-label-sub">BD</text>
+        <text x="-25" y="-25" class="rose-label-sub">BL</text>
+    </svg>
+</div>
                         </div>
 
                         <div class="map-legend">
@@ -636,7 +708,8 @@
             </div>
 
             <div class="berita-grid berita-halaman is-active" id="halaman-1">
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/panen-raya-jagung-di-wlahar-petani-didorong-tingkatkan-produktivitas-dan-pendapatan">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/panenraya.png" alt="Panen Raya Jagung di Wlahar" loading="lazy">
                     </div>
@@ -654,7 +727,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/digitalisasi-pembayaran-daerah-brebes-diperluas-warga-didorong-nikmati-layanan-yang-lebih-mudah-dan-transparan">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/digitalisasi.png" alt="Digitalisasi Pembayaran Daerah Brebes Diperluas" loading="lazy">
                     </div>
@@ -672,7 +746,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/libatkan-komunitas-kreatif-dinkominfotik-brebes-perluas-edukasi-pencegahan-rokok-ilegal">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/komunitaskreatif.png" alt="Dinkominfotik Brebes Perluas Edukasi Pencegahan Rokok Ilegal" loading="lazy">
                     </div>
@@ -690,7 +765,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/becak-listrik-bawa-harapan-baru-bagi-sugiman-pengayuh-becak-berusia-70-tahun-di-brebes">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/becaklistrik.png" alt="Bantuan Becak Listrik di Brebes" loading="lazy">
                     </div>
@@ -708,7 +784,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/hari-sumpah-pemuda-di-brebes-pengabdian-linmas-hingga-ketahanan-pangan-diperkuat">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/sumpahpemuda.png" alt="Hari Sumpah Pemuda di Brebes" loading="lazy">
                     </div>
@@ -726,7 +803,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/pemkab-brebes-perkuat-pembangunan-responsif-gender-pastikan-manfaatnya-dirasakan-masyarakat">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/pemkabbrebes.png" alt="Pemkab Brebes Perkuat Pembangunan Responsif Gender" loading="lazy">
                     </div>
@@ -746,7 +824,8 @@
             </div>
 
             <div class="berita-grid berita-halaman" id="halaman-2" hidden>
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/senyum-siti-hanifah-hingga-harapan-mahasiswa-bantuan-baznas-brebes-menjangkau-warga">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/berita-lainnya-7.png" alt="Bantuan Baznas Brebes" loading="lazy">
                     </div>
@@ -763,7 +842,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/bukan-sekadar-unggah-kegiatan-medsos-pemkab-brebes-didorong-jadi-sumber-informasi-yang-berguna-bagi-warga">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/berita-lainnya-8.png" alt="Medsos Pemkab Brebes" loading="lazy">
                     </div>
@@ -780,7 +860,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/aset-bank-brebes-tumbuh-21-persen-perkuat-dukungan-bagi-ekonomi-masyarakat">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/berita-lainnya-9.png" alt="Aset Bank Brebes" loading="lazy">
                     </div>
@@ -797,7 +878,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/267-ribu-batang-rokok-ilegal-ditindak-di-brebes-masyarakat-diajak-aktif-melapor">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/berita-lainnya-10.png" alt="Penindakan Rokok Ilegal di Brebes" loading="lazy">
                     </div>
@@ -814,7 +896,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/respons-aspirasi-warga-pemkab-brebes-kawal-penanganan-titik-kritis-banjir-sungai-babakan">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/berita-lainnya-11.png" alt="Penanganan Banjir Sungai Babakan" loading="lazy">
                     </div>
@@ -831,7 +914,8 @@
                     </div>
                 </article>
 
-                <article class="news-card" tabindex="0" role="button">
+                <article class="news-card" tabindex="0" role="button"
+                         data-sumber="https://brebeskab.go.id/index.php/content/1/cegah-perundungan-dari-rumah-pkk-brebes-diajak-jadi-penggerak-perlindungan-anak-dan-ketahanan-keluarga">
                     <div class="news-thumb-box">
                         <img src="./assets/laman%20berita/berita-lainnya-12.png" alt="Cegah Perundungan dari Rumah" loading="lazy">
                     </div>
@@ -883,6 +967,7 @@
             </div>
         </div>
     </div>
+    
 
     <script src="./footer.js"></script>
     <script src="./brebes.js"></script>
