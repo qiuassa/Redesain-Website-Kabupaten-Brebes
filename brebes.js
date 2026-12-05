@@ -780,3 +780,38 @@ document.querySelectorAll('.nav-menu a[href^="#"]').forEach((link) => {
     window.addEventListener("scroll", updateNavbarScroll, { passive: true });
     updateNavbarScroll();
 })();
+(function () {
+  const navbar = document.querySelector(".navbar");
+  const toggleBtn = document.querySelector(".nav-toggle");
+  const navMenu = document.querySelector("#main-nav-menu") || document.querySelector(".navbar .nav-menu");
+  if (!navbar || !toggleBtn || !navMenu) return;
+
+  function setMenuState(isOpen) {
+    navbar.classList.toggle("is-menu-open", isOpen);
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    const nextState = toggleBtn.getAttribute("aria-expanded") !== "true";
+    setMenuState(nextState);
+  });
+
+  navMenu.addEventListener("click", function (event) {
+    const link = event.target.closest("a");
+    if (link && window.innerWidth <= 768) {
+      setMenuState(false);
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!navbar.contains(event.target)) {
+      setMenuState(false);
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 768) {
+      setMenuState(false);
+    }
+  }, { passive: true });
+})();

@@ -3,28 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aduan & Aspirasi | Kabupaten Brebes</title>
+  <link rel="icon" type="image/webp" href="./assets/logo-brebes.webp">
+  <title>Aduan & Aspirasi | Pemerintah Kabupaten Brebes</title>
+  <link rel="stylesheet" href="./brebes.css">
   <link rel="stylesheet" href="./feedback.css">
   <link rel="stylesheet" href="./footer.css">
   <link rel="stylesheet" href="./batik-salem.css">
+  <link rel="stylesheet" href="./mobile.css">
   <script src="./feedback.js" defer></script>
   <script src="./footer.js" defer></script>
-  <link rel="stylesheet" href="./mobile.css">
 </head>
 <body>
 
   <div class="dashboard-wrapper">
-    <header class="header">
-      <div class="container header-content">
-        <a href="./brebes.html" class="logo">
-          <span class="logo-icon">B</span>
-          <span>BREBES<span class="logo-light"> DIGITAL</span></span>
-        </a>
+    <!-- HEADER DISAMAKAN DENGAN PORTAL UTAMA KABUPATEN BREBES -->
+    <header class="navbar">
+      <a href="./brebes.html" class="logo-container" style="text-decoration: none;">
+        <img src="./assets/logo-brebes.webp" alt="Lambang Kabupaten Brebes" class="logo-img">
+        <span class="logo-text">KABUPATEN BREBES</span>
+      </a>
 
-        <a href="./brebes.html" class="back-link">
-          ← Kembali ke Beranda
-        </a>
-      </div>
+      <nav class="nav-menu" id="main-nav-menu">
+        <a href="./brebes.html#mengenal" class="nav-link">MENGENAL BREBES</a>
+        <a href="./brebes.html#layanan-publik" class="nav-link active">LAYANAN PUBLIK</a>
+        <a href="./brebes.html#berita" class="nav-link">INFORMASI PUBLIK</a>
+        <a href="./transparansi.html" class="nav-link">TRANSPARANSI</a>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Menu"
+        onclick="document.querySelector('.navbar').classList.toggle('mobile-open')"
+      >
+        &#9776;
+      </button>
+
+      <a href="./brebes.html" class="back-link">
+        ← Beranda
+      </a>
     </header>
 
     <main class="container">

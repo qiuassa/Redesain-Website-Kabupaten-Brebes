@@ -1,14 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   --green: #075b53;
-  --green-dark: #04413b;
+  --green-dark: #043b35;
   --green-soft: #d7e7de;
+  --gold: #e6c478;
+  --cream: #f3e6c8;
   --text: #06483f;
   --muted: #3b695f;
   --border: rgba(6, 72, 63, 0.18);
   --surface: #c8dcd1;
   --white: #ffffff;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
 }
 
 * {
@@ -18,7 +22,7 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   background: #075b53;
   color: var(--text);
 }
@@ -27,6 +31,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-top: 94px; /* Memberi ruang untuk floating navbar */
 }
 
 .container {
@@ -36,54 +41,105 @@ body {
   z-index: 2;
 }
 
-/* HEADER */
-.header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  position: relative;
-  z-index: 3;
-}
-
-.header-content {
-  min-height: 72px;
+/* FLOATING NAVBAR SERAGAM DENGAN HALAMAN UTAMA */
+.navbar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1160px, 92%);
+  min-height: 60px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--green-dark);
+  border: 1px solid rgba(238, 247, 242, 0.24);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  z-index: 1000;
 }
 
-.logo {
-  text-decoration: none;
+.navbar .logo-container {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--green-dark);
-  font-weight: 800;
-  font-size: 17px;
+  flex-shrink: 0;
 }
 
-.logo-icon {
-  background: var(--green);
-  color: var(--white);
+.navbar .logo-img {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
+  object-fit: contain;
 }
 
-.logo-light {
-  font-weight: 600;
-  color: var(--muted);
+.navbar .logo-text {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.6px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.navbar .nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0 auto;
+}
+
+.navbar .nav-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding-bottom: 6px;
+}
+
+.navbar .nav-link.active::after,
+.navbar .nav-link:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--cream));
 }
 
 .back-link {
   text-decoration: none;
-  color: var(--green);
-  font-size: 13px;
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(243, 230, 200, 0.3);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: 0.2s;
 }
 
+.back-link:hover {
+  background: var(--gold);
+  color: var(--green-dark);
+}
+
+/* PENYERAGAMAN TIPOGRAFI JUDUL ANTARHALAMAN */
+.hero h1,
+.panel-heading h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.3px;
+}
 .back-link:hover {
   color: var(--green-dark);
   text-decoration: underline;
@@ -503,4 +559,221 @@ textarea {
 .done { background: #2e8b57; }
 .rejected { background: #d56d6d; }
 
+/* ================= DRAWER HAMBURGER ALA PORTAL BREBES ================= */
+.mobile-burger-btn {
+  display: none;
+}
 
+.brebes-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.brebes-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.brebes-drawer {
+  width: min(84vw, 340px);
+  height: 100%;
+  background: #ffffff;
+  color: #0b2d39;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22);
+}
+
+.brebes-drawer-backdrop.is-open .brebes-drawer {
+  transform: translateX(0);
+}
+
+.brebes-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brebes-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #0b2d39;
+}
+
+.brebes-drawer-brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brebes-drawer-close {
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #334155;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.brebes-drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.brebes-drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f4c5c;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brebes-drawer-item:hover {
+  background: #f1f5f9;
+}
+
+.brebes-drawer-item .chevron {
+  font-size: 18px;
+  color: #475569;
+}
+
+.brebes-drawer-footer {
+  padding: 18px 20px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.brebes-drawer-footer strong {
+  display: block;
+  color: #0b2d39;
+  margin-bottom: 4px;
+}
+
+.brebes-drawer-footer p {
+  margin: 0;
+}
+
+/* Mode gelap */
+:root.dark-theme .brebes-drawer,
+:root:has(#theme-toggle:checked) .brebes-drawer {
+  background: #0d262b;
+  color: #eef7f2;
+}
+
+:root.dark-theme .brebes-drawer-brand,
+:root.dark-theme .brebes-drawer-close,
+:root.dark-theme .brebes-drawer-item,
+:root.dark-theme .brebes-drawer-footer strong,
+:root:has(#theme-toggle:checked) .brebes-drawer-brand,
+:root:has(#theme-toggle:checked) .brebes-drawer-close,
+:root:has(#theme-toggle:checked) .brebes-drawer-item,
+:root:has(#theme-toggle:checked) .brebes-drawer-footer strong {
+  color: #eef7f2;
+}
+
+:root.dark-theme .brebes-drawer-item,
+:root.dark-theme .brebes-drawer-header,
+:root.dark-theme .brebes-drawer-footer,
+:root:has(#theme-toggle:checked) .brebes-drawer-item,
+:root:has(#theme-toggle:checked) .brebes-drawer-header,
+:root:has(#theme-toggle:checked) .brebes-drawer-footer {
+  border-color: rgba(238, 247, 242, 0.16);
+}
+
+:root.dark-theme .brebes-drawer-footer,
+:root:has(#theme-toggle:checked) .brebes-drawer-footer {
+  color: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+  .navbar .nav-menu {
+    display: none !important;
+  }
+
+  .mobile-burger-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    margin-right: 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 230, 200, 0.45);
+    background: rgba(255, 255, 255, 0.1);
+    color: #f3e6c8;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}
+
+/* ================= JARAK & KERAPIAN FOOTER AGAR TIDAK NABRAK ================= */
+main.container {
+  margin-bottom: 17px !important;
+  padding-bottom: 12px !important;
+}
+
+.content-grid {
+  margin-bottom: 24px !important;
+}
+
+#footer-placeholder,
+footer,
+.footer {
+  position: relative !important;
+  z-index: 5 !important;
+  clear: both !important;
+  width: 100% !important;
+  margin-top: 32px !important;
+  box-sizing: border-box !important;
+}
+
+/* Pastikan isi footer punya ruang napas & tata letak rapi di layar lebar maupun HP */
+#footer-placeholder > *,
+footer > * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  main.container {
+    margin-bottom: 36px !important;
+  }
+
+  #footer-placeholder,
+  footer,
+  .footer {
+    margin-top: 24px !important;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

@@ -18,11 +18,20 @@
     <link rel="stylesheet" href="./batik-salem.css">
   <link rel="stylesheet" href="./mobile.css">
 </head>
+<script src="./mobile-drawer.js"></script>
 <body>
 
     <div class="dashboard-wrapper">
         <!-- Navbar -->
         <header class="navbar">
+            <button
+  type="button"
+  class="nav-toggle"
+  aria-label="Menu"
+  onclick="document.querySelector('.navbar').classList.toggle('mobile-open')"
+>
+  &#9776;
+</button>
             <div class="logo-container">
                 <img class="logo-img" src="./assets/logo-brebes.webp" alt="Lambang Kabupaten Brebes">
                 <span class="tag-kabupaten">KABUPATEN BREBES</span>

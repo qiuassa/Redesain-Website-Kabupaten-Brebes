@@ -2035,3 +2035,377 @@ main#mengenal.hero-container {
     border-radius: 999px;
     background: rgba(243, 230, 200, 0.75);
 }
+/* ================= DRAWER HAMBURGER ALA PORTAL BREBES ================= */
+.mobile-burger-btn {
+  display: none;
+}
+
+.brebes-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.brebes-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.brebes-drawer {
+  width: min(84vw, 340px);
+  height: 100%;
+  background: #ffffff;
+  color: #0b2d39;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.22);
+}
+
+.brebes-drawer-backdrop.is-open .brebes-drawer {
+  transform: translateX(0);
+}
+
+.brebes-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.brebes-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #0b2d39;
+}
+
+.brebes-drawer-brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brebes-drawer-close {
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: #334155;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.brebes-drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.brebes-drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #cbd5e1;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f4c5c;
+  text-align: left;
+  cursor: pointer;
+}
+
+.brebes-drawer-item:hover {
+  background: #f1f5f9;
+}
+
+.brebes-drawer-item .chevron {
+  font-size: 18px;
+  color: #475569;
+}
+
+.brebes-drawer-footer {
+  padding: 18px 20px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.brebes-drawer-footer strong {
+  display: block;
+  color: #0b2d39;
+  margin-bottom: 4px;
+}
+
+.brebes-drawer-footer p {
+  margin: 0;
+}
+
+/* Mode gelap */
+:root.dark-theme .brebes-drawer,
+:root:has(#theme-toggle:checked) .brebes-drawer {
+  background: #0d262b;
+  color: #eef7f2;
+}
+
+:root.dark-theme .brebes-drawer-brand,
+:root.dark-theme .brebes-drawer-close,
+:root.dark-theme .brebes-drawer-item,
+:root.dark-theme .brebes-drawer-footer strong,
+:root:has(#theme-toggle:checked) .brebes-drawer-brand,
+:root:has(#theme-toggle:checked) .brebes-drawer-close,
+:root:has(#theme-toggle:checked) .brebes-drawer-item,
+:root:has(#theme-toggle:checked) .brebes-drawer-footer strong {
+  color: #eef7f2;
+}
+
+:root.dark-theme .brebes-drawer-item,
+:root.dark-theme .brebes-drawer-header,
+:root.dark-theme .brebes-drawer-footer,
+:root:has(#theme-toggle:checked) .brebes-drawer-item,
+:root:has(#theme-toggle:checked) .brebes-drawer-header,
+:root:has(#theme-toggle:checked) .brebes-drawer-footer {
+  border-color: rgba(238, 247, 242, 0.16);
+}
+
+:root.dark-theme .brebes-drawer-footer,
+:root:has(#theme-toggle:checked) .brebes-drawer-footer {
+  color: #cbd5e1;
+}
+
+@media (max-width: 768px) {
+  .navbar .nav-menu {
+    display: none !important;
+  }
+
+  .mobile-burger-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    margin-right: 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 230, 200, 0.45);
+    background: rgba(255, 255, 255, 0.1);
+    color: #f3e6c8;
+    font-size: 18px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+}
+.nav-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar .logo-container {
+    order: 1 !important;
+    margin-right: auto !important;
+  }
+
+  .navbar .nav-toggle {
+    order: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin-left: 0 !important;
+    margin-right: 10px !important;
+    border-radius: 999px !important;
+    border: 1px solid #f3e6c8 !important;
+    background: #043b35 !important;
+    color: #f3e6c8 !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar .theme-switch,
+  .navbar .toggle-wrapper,
+  .navbar label:has(#theme-toggle),
+  .navbar > *:last-child:not(.nav-menu):not(.nav-toggle) {
+    order: 3 !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* ================= DESKTOP (> 768px): BRAND KIRI, MENU TENGAH, TOGGLE KANAN ================= */
+@media (min-width: 769px) {
+  .navbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .navbar > a:first-child,
+  .navbar > .logo-container,
+  .navbar > .brand,
+  .navbar > div:first-child:not(.nav-menu):not(.nav-toggle) {
+    order: 1 !important;
+    margin-right: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar .nav-menu {
+    order: 2 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .navbar .nav-toggle {
+    display: none !important;
+  }
+
+  .navbar .theme-switch,
+  .navbar .toggle-wrapper,
+  .navbar label:has(#theme-toggle),
+  .navbar > *:last-child:not(.nav-menu):not(.nav-toggle) {
+    order: 3 !important;
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+/* ================= HP (<= 768px): BRAND KIRI, HAMBURGER + TOGGLE KANAN ================= */
+@media (max-width: 768px) {
+  .navbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .navbar > a:first-child,
+  .navbar > .logo-container,
+  .navbar > .brand,
+  .navbar > div:first-child:not(.nav-menu):not(.nav-toggle) {
+    order: 1 !important;
+    margin-right: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar .nav-toggle {
+    order: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin-left: 0 !important;
+    margin-right: 10px !important;
+    border-radius: 999px !important;
+    border: 1px solid #f3e6c8 !important;
+    background: #043b35 !important;
+    color: #f3e6c8 !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar .theme-switch,
+  .navbar .toggle-wrapper,
+  .navbar label:has(#theme-toggle),
+  .navbar > *:last-child:not(.nav-menu):not(.nav-toggle) {
+    order: 3 !important;
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .navbar .nav-menu {
+    order: 99 !important;
+  }
+}
+
+/* ================= HP (<= 768px): BRAND KIRI, HAMBURGER + TOGGLE KANAN (GRID) ================= */
+@media (max-width: 768px) {
+  .navbar,
+  header.navbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 0 !important;
+  }
+
+  /* Kolom 1 (paling kiri): logo + teks KABUPATEN BREBES */
+  .navbar > *:not(.nav-menu):not(.nav-toggle):not(.theme-switch):not(.toggle-wrapper):not(:has(#theme-toggle)) {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+  }
+
+  /* Kolom 2 (kanan, sebelah toggle): tombol hamburger */
+  .navbar .nav-toggle {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    margin: 0 !important;
+    border-radius: 999px !important;
+    border: 1px solid #f3e6c8 !important;
+    background: #043b35 !important;
+    color: #f3e6c8 !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Kolom 3 (paling ujung kanan): toggle tema */
+  .navbar .theme-switch,
+  .navbar .toggle-wrapper,
+  .navbar > *:has(#theme-toggle) {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Menu disembunyikan di mobile, lalu turun di baris ke-2 saat .mobile-open aktif */
+  .navbar .nav-menu {
+    display: none !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+  }
+
+  .navbar.mobile-open .nav-menu {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding-top: 10px !important;
+    margin-top: 8px !important;
+    border-top: 1px solid rgba(243, 230, 200, 0.25) !important;
+  }
+}
