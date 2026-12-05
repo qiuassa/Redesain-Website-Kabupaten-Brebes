@@ -438,3 +438,40 @@ header.navbar {
         gap: 12px !important;
     }
 }
+
+/* ================= GARIS BAWAH KONTRAST MENU NAVBAR (GOLD / CREAM) ================= */
+.navbar .nav-item,
+.navbar .nav-link {
+    position: relative;
+    padding-bottom: 6px !important;
+    text-decoration: none !important;
+}
+
+/* Garis indikator untuk menu aktif / terbuka */
+.navbar .nav-item.active::after,
+.navbar .nav-link.active::after,
+.navbar .nav-item[aria-expanded="true"]::after,
+.navbar .nav-link[aria-expanded="true"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e6c478, #f3e6c8);
+    box-shadow: 0 0 8px rgba(230, 196, 120, 0.35);
+}
+
+/* Garis halus saat di-hover pada menu lainnya */
+.navbar .nav-item:hover::after,
+.navbar .nav-link:hover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2.5px;
+    border-radius: 999px;
+    background: rgba(243, 230, 200, 0.75);
+}
