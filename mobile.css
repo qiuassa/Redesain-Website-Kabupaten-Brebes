@@ -1,0 +1,37 @@
+/* ===== Perbaikan tampilan HP. Muat file ini PALING AKHIR di <head>. ===== */
+@media (max-width: 768px) {
+  /* Beranda: kartu foto jadi grid 2x2 */
+  .gallery-cards { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; height: auto !important; margin-left: 0; margin-right: 0; padding: 0; }
+  .gallery-cards .card,
+  .gallery-cards .card:hover { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 3 / 4; margin: 0 !important; transform: none !important; }
+
+  /* Aduan & Aspirasi: semua jadi satu kolom */
+  .info-grid, .info-section, .content-grid, .form-row { grid-template-columns: minmax(0, 1fr) !important; }
+  :has(> .info-item) { grid-template-columns: minmax(0, 1fr) !important; }
+  .content-grid > *, .info-item { min-width: 0; }
+
+  /* Transparansi: navbar 2 baris, menu 2 kolom */
+  body:has(#transparansi) .dashboard-wrapper { padding-top: 150px !important; }
+  body:has(#transparansi) header.navbar { flex-wrap: wrap !important; row-gap: 8px !important; }
+  body:has(#transparansi) .navbar .nav-menu { order: 3; width: 100%; display: grid !important; grid-template-columns: auto auto; justify-content: center; gap: 4px 18px !important; font-size: 11px; }
+
+  /* Transparansi: kotak cari tidak keluar, tabel jadi kartu */
+  .doc-search-box, .doc-search-box input { box-sizing: border-box; max-width: 100%; min-width: 0; }
+  .table-responsive { overflow: visible !important; border: 0 !important; }
+  .doc-table, .doc-table tbody { display: block; width: 100% !important; min-width: 0 !important; }
+  .doc-table thead { display: none; }
+  .doc-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 4px; border-bottom: 1px solid rgba(4, 59, 53, 0.2); }
+  .doc-table tbody td { display: block; width: auto !important; padding: 0 !important; border: 0 !important; text-align: left !important; }
+  .doc-table tbody td:nth-child(1) { display: none; }
+  .doc-table tbody td:nth-child(2), .doc-table tbody td:nth-child(5) { flex: 0 0 100%; overflow-wrap: anywhere; }
+  .doc-table tbody td:last-child { margin-left: auto; }
+  .doc-table tbody td[colspan] { display: block; flex: 0 0 100%; }
+
+  /* Beranda: judul tidak tertutup navbar */
+  body:has(.gallery-cards) .dashboard-wrapper { padding-top: 80px !important; }
+  .subtitle-text { min-width: 0; text-align: center; }
+
+  /* Layar sangat kecil (320px) */
+  body:has(#transparansi) .dashboard-wrapper { box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; margin-left: 0; margin-right: 0; }
+  body:has(#transparansi) #transparansi { box-sizing: border-box; width: 100% !important; min-width: 0; margin-left: 0; margin-right: 0; }
+}
